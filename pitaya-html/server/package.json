@@ -4,7 +4,8 @@
   "type": "commonjs",
   "engines": { "node": ">=22.9" },
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@lovable.dev/ai-gateway": "^0.3.6",
