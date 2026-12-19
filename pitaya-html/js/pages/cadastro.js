@@ -79,7 +79,6 @@ Pitaya.page({
         register();
       },
       signInWithGoogle: () => social("google"),
-      signInWithLovable: () => social("lovable"),
     });
   },
 });

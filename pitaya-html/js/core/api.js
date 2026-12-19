@@ -58,19 +58,15 @@
       await supabase().auth.signOut();
       location.replace("entrar.html");
     },
-    /** Google and Lovable sign-in go through Lovable's broker, as in the original app. */
+    /** Standard OAuth sign-in via Supabase (no third-party broker). */
     async social(provider) {
-      const { createLovableAuth } = await import(
-        "https://esm.sh/@lovable.dev/cloud-auth-js@1.3.0"
-      );
-      const result = await createLovableAuth().signInWithOAuth(provider, {
-        redirect_uri: P.auth.pageUrl("confirmar-conta.html"),
+      const { error } = await supabase().auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: P.auth.pageUrl("confirmar-conta.html"),
+        },
       });
-      if (result.error) throw result.error;
-      if (result.redirected) return;
-      const { error } = await supabase().auth.setSession(result.tokens);
       if (error) throw error;
-      P.go("confirmar-conta.html");
     },
     pageUrl: (page) => new URL(page, location.href).href,
     /** After signing in: continue learning, or start with the questionnaire. */

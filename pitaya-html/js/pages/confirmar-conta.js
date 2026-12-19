@@ -1,4 +1,4 @@
-// Arrival page after an email confirmation or a Google/Lovable sign-in.
+// Arrival page after an email confirmation, magic link, or Google sign-in.
 Pitaya.page({
   async load() {
     const { data, error } = await Pitaya.auth.client.getUser();
