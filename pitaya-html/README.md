@@ -59,6 +59,12 @@ npm install
 npm test
 ```
 
+## Verificação de equidade por idade
+
+`npm run fairness` (em `server/`) compara 48 casos sintéticos e escreve `server/fairness/RESULTS.md`.
+As chamadas reais à IA exigem orçamento aprovado: veja o início de `server/fairness/ai-runs.js`.
+Se houver efeito da idade, use `AI_PATHWAYS=off` em `server/.env`: as trilhas passam a vir só das regras.
+
 ## Ligar as páginas com conta
 
 Requer Node.js 22.9 ou mais novo e o mesmo projeto Supabase do app original.
