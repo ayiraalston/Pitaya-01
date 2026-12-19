@@ -394,6 +394,8 @@ async function generateLearningPath(input, { supabase, userId }) {
   };
   let aiGenerated = false;
   try {
+    // Set this if the age-fairness check finds an effect: see fairness/RESULTS.md.
+    if (process.env.AI_PATHWAYS === "off") throw new Error("AI pathways are turned off");
     const text = { type: "string" };
     result = await ai.generateStructured({
       instructions: ai.educatorInstructions,

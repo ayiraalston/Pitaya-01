@@ -5,7 +5,9 @@
   "engines": { "node": ">=22.9" },
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "fairness": "node fairness/report.js",
+    "fairness:ai": "node --env-file-if-exists=.env fairness/ai-runs.js"
   },
   "dependencies": {
     "@lovable.dev/ai-gateway": "^0.3.6",
