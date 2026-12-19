@@ -19,6 +19,7 @@ module.exports = function memoryDatabase() {
     const filters = [];
     let action = "select";
     let value;
+    let ignoreDuplicates;
     let single;
     let columns;
     let order;
@@ -31,14 +32,15 @@ module.exports = function memoryDatabase() {
       if (action === "insert") return add();
       if (action === "upsert") {
         const old = rows.find((row) => keys[name].every((key) => row[key] === value[key]));
-        return old ? [Object.assign(old, value)] : add();
+        return old ? [ignoreDuplicates ? old : Object.assign(old, value)] : add();
       }
-      const found = rows.filter((row) => filters.every(([key, wanted]) => row[key] === wanted));
+      const found = rows.filter((row) => filters.every(([key, wanted, negate]) => negate ? row[key] !== wanted : row[key] === wanted));
       if (action === "update") found.forEach((row) => Object.assign(row, value));
       if (order) found.sort((a, b) => (a[order] < b[order] ? 1 : -1)); // Always newest first.
       return found;
     }
-    const write = (kind) => (data) => {
+    const write = (kind) => (data, options) => {
+      ignoreDuplicates = options?.ignoreDuplicates;
       action = kind;
       value = structuredClone(data);
       return query;
@@ -51,6 +53,7 @@ module.exports = function memoryDatabase() {
       insert: write("insert"),
       upsert: write("upsert"),
       update: write("update"),
+      neq: (key, wanted) => (filters.push([key, wanted, true]), query),
       eq: (key, wanted) => (filters.push([key, wanted]), query),
       order: (key) => ((order = key), query),
       single: () => ((single = true), query),

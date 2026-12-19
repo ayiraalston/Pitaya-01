@@ -8,6 +8,7 @@ const content = require("./content.js");
 const check = require("./check.js");
 const ai = require("./ai.js");
 const grading = require("./grading.js");
+const diagnostic = require("./diagnostic.js");
 const engine = require("./engine.js");
 
 const ASSESSMENTS = ["EML-03", "XLS-03"];
@@ -185,17 +186,41 @@ async function removeSavedJob(input, { supabase, userId }) {
 
 // ---------- Diagnostic ----------
 
-function diagnosticView(attempt) {
+function readResponses(supabase, userId, attemptId) {
+  return must(supabase.from("diagnostic_responses")
+    .select("question_id,is_correct,selected_option")
+    .eq("user_id", userId).eq("attempt_id", attemptId));
+}
+
+async function diagnosticView(attempt, supabase, userId) {
+  const [answers, responses] = await Promise.all([
+    readAnswers(supabase, userId), readResponses(supabase, userId, attempt.id),
+  ]);
+  const tools = content.onboardingQuestions.find(q => q.id === "q6").options;
+  const reported = tools.filter(tool => !["none", "unsure"].includes(tool.id)
+    && answers.q6?.includes(tool.id)).map(tool => tool.label);
+  const areas = {
+    documents: { pt: "Documentos", en: "Documents" },
+    spreadsheets: { pt: "Planilhas", en: "Spreadsheets" },
+    meetings: { pt: "Reuniões", en: "Meetings" },
+    files: { pt: "Arquivos", en: "Files" },
+  };
+  for (const [area, label] of Object.entries(areas))
+    if (answers.familiarity?.some(value => value === area + ":some" || value === area + ":confident"))
+      reported.push(label);
   const questionId = attempt.question_ids[attempt.current_index];
+  const current = diagnostic.questions.find(q => q.id === questionId);
+  const question = current && { ...current };
+  if (question) delete question.explanation;
   return {
     attemptId: attempt.id,
     pathway: attempt.pathway,
     status: attempt.status,
     currentIndex: attempt.current_index,
     total: attempt.question_ids.length,
-    question: attempt.status === "completed" ? null : content.getQuestion(questionId) || null,
-    strengths: attempt.strengths,
-    focus: attempt.focus,
+    question: attempt.status === "completed" ? null : question || null,
+    reported,
+    ...diagnostic.summarize(attempt, responses),
   };
 }
 
@@ -206,7 +231,7 @@ async function readAnswers(supabase, userId) {
   return check.storedAnswers(row && row.answers);
 }
 
-async function getOrStartDiagnostic(input, { supabase, userId }) {
+async function getOrStartDiagnostic(input, { supabase, userId, diagnosticRandom }) {
   const latest = await must(
     supabase
       .from("diagnostic_attempts")
@@ -216,7 +241,7 @@ async function getOrStartDiagnostic(input, { supabase, userId }) {
       .limit(1)
       .maybeSingle(),
   );
-  if (latest) return diagnosticView(latest);
+  if (latest) return diagnosticView(latest, supabase, userId);
   const answers = await readAnswers(supabase, userId);
   const pathway = engine.inferPathway(answers);
   const familiar =
@@ -228,12 +253,12 @@ async function getOrStartDiagnostic(input, { supabase, userId }) {
       .insert({
         user_id: userId,
         pathway,
-        question_ids: engine.buildDiagnosticQueue(pathway, familiar),
+        question_ids: engine.buildDiagnosticQueue(pathway, familiar, diagnosticRandom),
       })
       .select("*")
       .single(),
   );
-  return diagnosticView(attempt);
+  return diagnosticView(attempt, supabase, userId);
 }
 
 async function submitDiagnosticResponse(input, { supabase, userId }) {
@@ -251,66 +276,43 @@ async function submitDiagnosticResponse(input, { supabase, userId }) {
       new Error("Esta pergunta não está ativa. Atualize a página para continuar."),
       { status: 409 },
     );
-  const question = content.getQuestion(active);
+  const question = diagnostic.questions.find(q => q.id === active);
   const option = question && question.options.find((item) => item.id === input.selectedOption);
   if (!option) throw check.invalid("selectedOption");
 
-  const correct = grading.isCorrectAnswer(question.id, option.id);
-  await must(
-    supabase.from("diagnostic_responses").insert({
-      attempt_id: attempt.id,
-      user_id: userId,
-      question_id: question.id,
-      competency_id: question.competencyId,
-      selected_option: option.id,
-      is_correct: correct,
-      knowledge_state:
-        option.label.pt === "Ainda não sei"
-          ? "learning_opportunity"
-          : correct
-            ? "correct"
-            : "practice",
-    }),
-  );
-
-  const existing = await must(
-    supabase
-      .from("user_competencies")
-      .select("*")
-      .eq("user_id", userId)
-      .eq("competency_id", question.competencyId)
-      .maybeSingle(),
-  );
-  const evidence = (existing ? existing.evidence_count : 0) + 1;
-  const correctCount = (existing ? existing.correct_count : 0) + (correct ? 1 : 0);
-  await must(
-    supabase.from("user_competencies").upsert(
-      {
-        user_id: userId,
-        competency_id: question.competencyId,
-        status: engine.knowledgeState(evidence, correctCount),
-        evidence_count: evidence,
-        correct_count: correctCount,
-        source: "diagnostic",
-        updated_at: now(),
-      },
-      { onConflict: "user_id,competency_id" },
-    ),
-  );
+  const responses = await readResponses(supabase, userId, attempt.id);
+  // Resume a partially saved submission without replacing its first answer.
+  let response = responses.find(row => row.question_id === active);
+  if (!response) {
+    const correct = grading.isCorrectAnswer(active, option.id);
+    response = {
+      attempt_id: attempt.id, user_id: userId, question_id: active,
+      competency_id: question.competencyId, selected_option: option.id, is_correct: correct,
+      knowledge_state: option.label.pt === "Ainda não sei" ? "learning_opportunity"
+        : correct ? "correct" : "practice",
+    };
+    await must(supabase.from("diagnostic_responses").insert(response));
+    responses.push(response);
+  }
 
   const nextIndex = attempt.current_index + 1;
   const completed = nextIndex >= attempt.question_ids.length;
-  let { strengths, focus } = attempt;
-  if (completed) {
-    const all = await must(
-      supabase
-        .from("user_competencies")
-        .select("competency_id,correct_count")
-        .eq("user_id", userId),
-    );
-    strengths = all.filter((item) => item.correct_count > 0).map((item) => item.competency_id);
-    focus = all.filter((item) => item.correct_count === 0).map((item) => item.competency_id);
-  }
+  const { strengths, focus, evidence } = diagnostic.summarize({
+    ...attempt, current_index: nextIndex, status: completed ? "completed" : "in_progress",
+  }, responses);
+  const { answered, correct } = evidence[question.competencyId];
+  const values = {
+    status: engine.knowledgeState(answered, correct),
+    evidence_count: answered, correct_count: correct, source: "diagnostic", updated_at: now(),
+  };
+  // Create missing rows without replacing credentials, including concurrent awards.
+  await must(supabase.from("user_competencies").upsert({
+    user_id: userId, competency_id: question.competencyId, ...values,
+  }, { onConflict: "user_id,competency_id", ignoreDuplicates: true }));
+  await must(supabase.from("user_competencies").update(values)
+    .eq("user_id", userId).eq("competency_id", question.competencyId)
+    .neq("status", "credential_earned"));
+
   const updated = await must(
     supabase
       .from("diagnostic_attempts")
@@ -318,8 +320,8 @@ async function submitDiagnosticResponse(input, { supabase, userId }) {
         question_ids: engine.adaptDiagnosticQueue(
           attempt.question_ids,
           attempt.current_index,
-          correct,
-          content.diagnosticQuestions,
+          response.is_correct,
+          diagnostic.questions,
         ),
         current_index: nextIndex,
         status: completed ? "completed" : "in_progress",
@@ -328,10 +330,12 @@ async function submitDiagnosticResponse(input, { supabase, userId }) {
         completed_at: completed ? now() : null,
       })
       .eq("id", attempt.id)
+      .eq("user_id", userId)
+      .eq("current_index", attempt.current_index)
       .select("*")
       .single(),
   );
-  return diagnosticView(updated);
+  return diagnosticView(updated, supabase, userId);
 }
 
 // ---------- Pathway ----------
