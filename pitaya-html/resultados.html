@@ -37,8 +37,16 @@
         </div>
         <div class="grid gap-5 md:grid-cols-2">
           <section class="card-botanical p-6">
+            <h2 class="text-2xl text-primary" data-en="Self-reported skills">Competências autodeclaradas</h2>
+            <p class="mt-3 text-muted-foreground" data-en="Tools and areas you reported using. Your answers to two tasks determine what you demonstrated.">Ferramentas e áreas que você informou conhecer. Suas respostas a duas tarefas determinam o que você demonstrou.</p>
+            <ul class="mt-4 space-y-2">
+              <li data-each="reported" class="rounded-xl bg-secondary p-3" data-text="name"></li>
+            </ul>
+            <p data-if="!hasReported" data-en="None reported.">Nenhuma informada.</p>
+          </section>
+          <section class="card-botanical p-6">
             <svg data-icon="leaf" class="mb-4 size-7 text-leaf-dark"></svg>
-            <h2 class="text-2xl text-primary" data-en="Knowledge found">Conhecimentos encontrados</h2>
+            <h2 class="text-2xl text-primary" data-en="Demonstrated competencies">Competências demonstradas</h2>
             <ul data-if="hasStrengths" class="mt-4 space-y-2">
               <li data-each="strengths" class="rounded-xl bg-accent p-3" data-text="name"></li>
             </ul>
@@ -46,11 +54,17 @@
           </section>
           <section class="card-botanical p-6">
             <svg data-icon="sprout" class="mb-4 size-7 text-pitaya"></svg>
-            <h2 class="text-2xl text-primary" data-en="Opportunities to grow">Oportunidades para crescer</h2>
+            <h2 class="text-2xl text-primary" data-en="Skills gaps">Competências a desenvolver</h2>
             <ul data-if="hasFocus" class="mt-4 space-y-2">
               <li data-each="focus" class="rounded-xl bg-secondary p-3" data-text="name"></li>
             </ul>
             <p data-if="!hasFocus" class="mt-3 text-muted-foreground" data-en="Your pathway will deepen competencies related to your goals.">Sua trilha vai aprofundar as competências relacionadas aos seus objetivos.</p>
+          </section>
+          <section data-if="hasPending" class="card-botanical p-6">
+            <h2 class="text-2xl text-primary" data-en="Pending or not assessed">Pendentes ou não avaliadas</h2>
+            <ul class="mt-4 space-y-2">
+              <li data-each="pending" class="rounded-xl p-3" data-text="name"></li>
+            </ul>
           </section>
         </div>
         <section class="card-botanical mt-6 p-6">

@@ -14,7 +14,8 @@ const memoryDatabase = require("./memory-database.js");
  */
 async function runJourney(person, extraAnswers = {}) {
   const supabase = memoryDatabase();
-  const account = { supabase, userId: "synthetic-person" };
+  // Hold question sampling constant across matched profiles.
+  const account = { supabase, diagnosticRandom: () => 0.42, userId: "synthetic-person" };
   const requests = [];
   const original = { generate: ai.generateStructured, error: console.error };
   ai.generateStructured = async (request) => {

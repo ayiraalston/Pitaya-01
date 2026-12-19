@@ -55,11 +55,8 @@ function recommendLessons(pathLessons, answers) {
   return chosen;
 }
 
-function buildDiagnosticQueue(pathway, familiar = false) {
-  const foundation = familiar
-    ? ["DIG-03-Q001", "EML-03-Q001", "SEC-01-Q001", "CLD-04-Q001", "JOB-04-Q001", "SEC-05-Q001"]
-    : ["DIG-02-Q001", "EML-03-Q001", "SEC-01-Q001", "CLD-04-Q001", "JOB-04-Q001", "DIG-03-Q001"];
-  return [...foundation, ...(careerQuestions[pathway] ?? careerQuestions.general)];
+function buildDiagnosticQueue(pathway, familiar = false, random = Math.random) {
+  return require("./diagnostic.js").buildQueue(pathway, careerQuestions[pathway] ?? careerQuestions.general, familiar, random);
 }
 
 /** Adapt only the upcoming question: a correct answer brings a harder related item forward;
@@ -108,7 +105,8 @@ function gradeAnswers(
 
 function knowledgeState(evidenceCount, correctCount) {
   if (evidenceCount === 0) return "not_assessed";
-  if (correctCount >= 2 && correctCount / evidenceCount >= 0.8) return "demonstrated";
+  if (evidenceCount < 2) return "developing";
+  if (correctCount >= 2) return "demonstrated";
   if (correctCount >= 1) return "developing";
   return "foundational";
 }
