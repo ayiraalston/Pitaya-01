@@ -1,0 +1,418 @@
+/* Estilos de demo/inicio.html (e das versões em inglês). Cores, fontes e botões ficam em global.css. */
+@layer utilities {
+  .fixed {
+    position: fixed;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .inset-x-0 {
+    left: 0;
+    right: 0;
+  }
+  .inset-y-0 {
+    top: 0;
+    bottom: 0;
+  }
+  .bottom-0 {
+    bottom: 0;
+  }
+  .bottom-24 {
+    bottom: 6rem;
+  }
+  .left-0 {
+    left: 0;
+  }
+  .right-4 {
+    right: 1rem;
+  }
+  .top-0 {
+    top: 0;
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-40 {
+    z-index: 40;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mb-10 {
+    margin-bottom: 2.5rem;
+  }
+  .mb-2 {
+    margin-bottom: 0.5rem;
+  }
+  .mb-3 {
+    margin-bottom: 0.75rem;
+  }
+  .mt-1 {
+    margin-top: 0.25rem;
+  }
+  .mt-2 {
+    margin-top: 0.5rem;
+  }
+  .mt-3 {
+    margin-top: 0.75rem;
+  }
+  .mt-4 {
+    margin-top: 1rem;
+  }
+  .mt-5 {
+    margin-top: 1.25rem;
+  }
+  .mt-6 {
+    margin-top: 1.5rem;
+  }
+  .mt-7 {
+    margin-top: 1.75rem;
+  }
+  .mt-8 {
+    margin-top: 2rem;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .size-11 {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .size-12 {
+    width: 3rem;
+    height: 3rem;
+  }
+  .size-16 {
+    width: 4rem;
+    height: 4rem;
+  }
+  .size-4 {
+    width: 1rem;
+    height: 1rem;
+  }
+  .size-5 {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .size-6 {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .size-7 {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .h-0\.5 {
+    height: 0.125rem;
+  }
+  .\!min-h-11 {
+    min-height: 2.75rem !important;
+  }
+  .min-h-12 {
+    min-height: 3rem;
+  }
+  .min-h-13 {
+    min-height: 3.25rem;
+  }
+  .min-h-20 {
+    min-height: 5rem;
+  }
+  .min-h-\[72px\] {
+    min-height: 72px;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-28 {
+    width: 7rem;
+  }
+  .w-72 {
+    width: 18rem;
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-7xl {
+    max-width: 80rem;
+  }
+  .min-w-0 {
+    min-width: 0;
+  }
+  .min-w-24 {
+    min-width: 6rem;
+  }
+  .min-w-\[620px\] {
+    min-width: 620px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-0 {
+    gap: 0;
+  }
+  .gap-1 {
+    gap: 0.25rem;
+  }
+  .gap-2 {
+    gap: 0.5rem;
+  }
+  .gap-3 {
+    gap: 0.75rem;
+  }
+  .gap-4 {
+    gap: 1rem;
+  }
+  .gap-6 {
+    gap: 1.5rem;
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    margin-bottom: 0.5rem;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .\!rounded-full {
+    border-radius: 9999px !important;
+  }
+  .rounded-2xl {
+    border-radius: calc(var(--radius) + 8px);
+  }
+  .rounded-full {
+    border-radius: 9999px;
+  }
+  .border-2 {
+    border-width: 2px;
+  }
+  .border-b {
+    border-bottom-width: 1px;
+  }
+  .border-r {
+    border-right-width: 1px;
+  }
+  .border-t {
+    border-top-width: 1px;
+  }
+  .border-border {
+    border-color: var(--border);
+  }
+  .border-leaf {
+    border-color: var(--leaf);
+  }
+  .border-pitaya {
+    border-color: var(--pitaya);
+  }
+  .bg-accent {
+    background-color: var(--accent);
+  }
+  .bg-background {
+    background-color: var(--background);
+  }
+  .bg-background\/95 {
+    background-color: color-mix(in oklab, var(--background) 95%, transparent);
+  }
+  .bg-border {
+    background-color: var(--border);
+  }
+  .bg-card {
+    background-color: var(--card);
+  }
+  .bg-leaf {
+    background-color: var(--leaf);
+  }
+  .bg-secondary {
+    background-color: var(--secondary);
+  }
+  .object-contain {
+    object-fit: contain;
+  }
+  .\!p-0 {
+    padding: 0 !important;
+  }
+  .p-4 {
+    padding: 1rem;
+  }
+  .p-5 {
+    padding: 1.25rem;
+  }
+  .p-6 {
+    padding: 1.5rem;
+  }
+  .p-7 {
+    padding: 1.75rem;
+  }
+  .\!px-3 {
+    padding-inline: 0.75rem !important;
+  }
+  .\!px-4 {
+    padding-inline: 1rem !important;
+  }
+  .px-1 {
+    padding-inline: 0.25rem;
+  }
+  .px-4 {
+    padding-inline: 1rem;
+  }
+  .py-2 {
+    padding-block: 0.5rem;
+  }
+  .pb-2 {
+    padding-bottom: 0.5rem;
+  }
+  .pb-32 {
+    padding-bottom: 8rem;
+  }
+  .pt-8 {
+    padding-top: 2rem;
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .text-2xl {
+    font-size: 1.5rem;
+    line-height: var(--leading, calc(2 / 1.5));
+  }
+  .text-3xl {
+    font-size: 1.875rem;
+    line-height: var(--leading, 1.2);
+  }
+  .text-4xl {
+    font-size: 2.25rem;
+    line-height: var(--leading, calc(2.5 / 2.25));
+  }
+  .text-sm {
+    font-size: 0.875rem;
+    line-height: var(--leading, calc(1.25 / 0.875));
+  }
+  .text-xl {
+    font-size: 1.25rem;
+    line-height: var(--leading, 1.4);
+  }
+  .text-xs {
+    font-size: 0.75rem;
+    line-height: var(--leading, calc(1 / 0.75));
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .leading-tight {
+    --leading: 1.25;
+    line-height: 1.25;
+  }
+  .font-bold {
+    font-weight: 700;
+  }
+  .font-semibold {
+    font-weight: 600;
+  }
+  .tracking-tight {
+    letter-spacing: -0.025em;
+  }
+  .tracking-widest {
+    letter-spacing: 0.1em;
+  }
+  .text-foreground {
+    color: var(--foreground);
+  }
+  .text-leaf-dark {
+    color: var(--leaf-dark);
+  }
+  .text-muted-foreground {
+    color: var(--muted-foreground);
+  }
+  .text-pitaya {
+    color: var(--pitaya);
+  }
+  .text-primary {
+    color: var(--primary);
+  }
+  .text-success-foreground {
+    color: var(--success-foreground);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .backdrop-blur {
+    backdrop-filter: blur(8px);
+  }
+  .last\:flex-none:last-child {
+    flex: none;
+  }
+  @media (hover: hover) {
+    .hover\:bg-muted:hover {
+      background-color: var(--muted);
+    }
+  }
+  @media (min-width: 40rem) {
+    .sm\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .sm\:px-8 {
+      padding-inline: 2rem;
+    }
+    .sm\:text-5xl {
+      font-size: 3rem;
+      line-height: var(--leading, 1);
+    }
+  }
+  @media (min-width: 64rem) {
+    .lg\:bottom-8 {
+      bottom: 2rem;
+    }
+    .lg\:right-8 {
+      right: 2rem;
+    }
+    .lg\:block {
+      display: block;
+    }
+    .lg\:flex {
+      display: flex;
+    }
+    .lg\:hidden {
+      display: none;
+    }
+    .lg\:grid-cols-\[1\.5fr_1fr\] {
+      grid-template-columns: 1.5fr 1fr;
+    }
+    .lg\:pb-16 {
+      padding-bottom: 4rem;
+    }
+    .lg\:pl-72 {
+      padding-left: 18rem;
+    }
+  }
+}
+
+/* Escreva abaixo as regras só desta página. Elas valem mais que as classes acima. */

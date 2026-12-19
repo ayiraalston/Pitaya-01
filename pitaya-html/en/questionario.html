@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Questionnaire | Pitaya</title>
+    <meta name="description" content="Share your goals to personalize your learning.">
+    <meta property="og:site_name" content="Pitaya">
+    <meta property="og:title" content="Questionnaire | Pitaya">
+    <meta property="og:description" content="Share your goals to personalize your learning.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/pages/questionario.css">
+  </head>
+  <body>
+    <div class="min-h-screen bg-background">
+      <a class="fixed left-3 top-3 z-[100] -translate-y-24 rounded-lg bg-primary p-3 text-primary-foreground focus:translate-y-0" href="#main-content">Skip to content</a>
+      <p class="aviso">PROTOTYPE · Marlene’s sample data. Nothing you type is sent or saved.</p>
+      <aside class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r bg-card p-6 lg:flex">
+        <a href="inicio.html" aria-label="Pitaya — Home">
+          <span class="inline-flex items-center gap-3 text-primary">
+            <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="../img/pitaya-logo.svg" width="48" height="48">
+            <span class="font-display text-3xl tracking-tight">Pitaya</span>
+          </span>
+        </a>
+        <p class="mt-3 text-sm text-muted-foreground">Experience that keeps blooming.</p>
+        <nav class="mt-10 flex-1 space-y-2" aria-label="Main navigation">
+          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="inicio.html">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            <span>Home</span>
+          </a>
+          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="aprender.html">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+            <span>Learn</span>
+          </a>
+          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="jardim.html">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
+            <span>My Garden</span>
+          </a>
+          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="oportunidades.html">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M22 13a18.15 18.15 0 0 1-20 0"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
+            <span>Opportunities</span>
+          </a>
+          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="perfil.html">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+            <span>Profile</span>
+          </a>
+        </nav>
+        <a class="mb-3 flex min-h-13 items-center gap-3 rounded-2xl bg-accent px-4 font-semibold text-success-foreground" href="passaporte.html">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
+          <span>Digital Passport</span>
+        </a>
+        <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 text-left font-semibold text-muted-foreground hover:bg-muted" href="entrar.html">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg>
+          <span>Sign out</span>
+        </a>
+      </aside>
+      <div class="lg:pl-72">
+        <header class="sticky top-0 z-30 flex min-h-20 items-center justify-between border-b bg-background/95 px-4 backdrop-blur sm:px-8">
+          <a class="lg:hidden" href="inicio.html" aria-label="Pitaya — Home">
+            <span class="inline-flex items-center gap-3 text-primary">
+              <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="../img/pitaya-logo.svg" width="48" height="48">
+            </span>
+          </a>
+          <div class="hidden text-sm text-muted-foreground lg:block">Learning at your pace, with no rush or comparison.</div>
+          <div class="flex items-center gap-2">
+            <label class="button-secondary !min-h-11 !px-3 botao-marcavel">
+              <input class="oculto" type="checkbox" id="texto-grande" aria-label="Increase text">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+              <span class="font-display text-xl">A</span>
+            </label>
+            <a class="button-secondary !min-h-11 !px-4" aria-label="PT — Switch to Portuguese" href="../questionario.html" hreflang="pt-BR">PT</a>
+          </div>
+        </header>
+        <main id="main-content" class="mx-auto max-w-7xl px-4 pb-32 pt-8 sm:px-8 lg:pb-16">
+          <div class="mx-auto max-w-4xl">
+            <nav class="overflow-x-auto pb-2" aria-label="Your journey stages">
+              <ol class="flex min-w-[620px] items-center gap-0">
+                <li class="flex flex-1 items-center last:flex-none">
+                  <div class="flex min-w-24 flex-col items-center text-center" aria-current="step">
+                    <span class="mb-2 flex size-11 items-center justify-center rounded-full border-2 border-pitaya bg-secondary text-primary">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"></path><path d="M10 20c5.5-2.5.8-6.4 3-10"></path><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path></svg>
+                    </span>
+                    <span class="text-sm font-bold text-primary">Seed</span>
+                  </div>
+                  <span class="mb-10 h-0.5 flex-1 bg-border" aria-hidden="true"></span>
+                </li>
+                <li class="flex flex-1 items-center last:flex-none">
+                  <div class="flex min-w-24 flex-col items-center text-center">
+                    <span class="mb-2 flex size-11 items-center justify-center rounded-full border-2 border-border bg-card text-muted-foreground">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                    </span>
+                    <span class="text-sm font-bold text-foreground">Care</span>
+                  </div>
+                  <span class="mb-10 h-0.5 flex-1 bg-border" aria-hidden="true"></span>
+                </li>
+                <li class="flex flex-1 items-center last:flex-none">
+                  <div class="flex min-w-24 flex-col items-center text-center">
+                    <span class="mb-2 flex size-11 items-center justify-center rounded-full border-2 border-border bg-card text-muted-foreground">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
+                    </span>
+                    <span class="text-sm font-bold text-foreground">Bud</span>
+                  </div>
+                  <span class="mb-10 h-0.5 flex-1 bg-border" aria-hidden="true"></span>
+                </li>
+                <li class="flex flex-1 items-center last:flex-none">
+                  <div class="flex min-w-24 flex-col items-center text-center">
+                    <span class="mb-2 flex size-11 items-center justify-center rounded-full border-2 border-border bg-card text-muted-foreground">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
+                    </span>
+                    <span class="text-sm font-bold text-foreground">Flower</span>
+                  </div>
+                  <span class="mb-10 h-0.5 flex-1 bg-border" aria-hidden="true"></span>
+                </li>
+                <li class="flex flex-1 items-center last:flex-none">
+                  <div class="flex min-w-24 flex-col items-center text-center">
+                    <span class="mb-2 flex size-11 items-center justify-center rounded-full border-2 border-border bg-card text-muted-foreground">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.5 5 8.8 5 7.5 5.4 5 6.2 3.5 8.7 3.5 12c0 4.5 3 9 5.8 9 1.2 0 1.6-.6 2.7-.6s1.5.6 2.7.6c2.8 0 5.8-4.5 5.8-9 0-3.3-1.5-5.8-4-6.6C15.2 5 13.5 5 12 6.5Z"></path><path d="M12 6.5c0-2 1-3.5 3-4.5"></path></svg>
+                    </span>
+                    <span class="text-sm font-bold text-foreground">Fruit</span>
+                  </div>
+                </li>
+              </ol>
+            </nav>
+            <div class="passos">
+              <div class="passo" id="pergunta-1">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>1</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 7.142857142857142%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">What brings you to Pitaya today?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one or more options.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="group" aria-label="What brings you to Pitaya today?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q1" value="find-job">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I need to find a job</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q1" value="return">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I want to return to the workforce</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q1" value="current-job">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I want to improve in my current job</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q1" value="change">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I want to change careers</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q1" value="business">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I want to improve my business</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q1" value="future">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I want to prepare for future opportunities</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q1" value="technology">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I want to learn how to use technology</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <span></span>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-main seguinte" href="#pergunta-2">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-2">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>2</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 14.285714285714285%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">What is your current employment situation?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one option.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="What is your current employment situation?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q2" value="formal">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Formally employed</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q2" value="informal">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Informally employed</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q2" value="business">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Self-employed or business owner</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q2" value="unemployed">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Currently unemployed</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q2" value="retired">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Retired and interested in working</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q2" value="private">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Prefer not to answer</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-1">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-main seguinte" href="#pergunta-3">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-3">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>3</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 21.428571428571427%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">How soon would you like to find work?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one option.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="How soon would you like to find work?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q3" value="urgent">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>As soon as possible</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q3" value="one-month">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Within one month</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q3" value="three-months">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Within three months</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q3" value="flexible">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I am not in a hurry</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q3" value="not-looking">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I am not currently looking</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-2">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-secondary" href="#pergunta-4">Skip this question</a>
+                      <a class="button-main seguinte" href="#pergunta-4">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-4">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>4</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 28.57142857142857%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">What is your previous professional experience?</h1>
+                      <p class="mt-3 text-muted-foreground">Informal work and entrepreneurship count too.</p>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one or more options.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="group" aria-label="What is your previous professional experience?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q4" value="admin">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Administration and office work</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q4" value="finance">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Finance and accounting</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q4" value="customer">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Customer service</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q4" value="retail">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Retail and sales</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q4" value="logistics">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Logistics and inventory</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q4" value="food">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Food and hospitality</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q4" value="entrepreneur">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Entrepreneurship</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q4" value="education">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Education</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q4" value="community">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Community work</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q4" value="other">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Other professional experience</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q4" value="none">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>No previous formal employment</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-3">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-main seguinte" href="#pergunta-5">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-5">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>5</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 35.714285714285715%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">What kind of work interests you?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one or more options.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="group" aria-label="What kind of work interests you?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q5" value="admin-assistant">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Administrative assistant</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q5" value="finance-assistant">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Financial assistant</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q5" value="customer-service">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Customer service representative</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q5" value="reception">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Receptionist</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q5" value="data-entry">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Data entry</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q5" value="retail">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Retail and sales</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q5" value="logistics">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Logistics and inventory</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q5" value="remote">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Remote office work</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q5" value="entrepreneur">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Entrepreneurship</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q5" value="open">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I am open to different opportunities</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q5" value="unsure">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I am not sure yet</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-4">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-main seguinte" href="#pergunta-6">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-6">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>6</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 42.857142857142854%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">Which digital tools have you used before?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one or more options.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="group" aria-label="Which digital tools have you used before?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="excel">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Microsoft Excel</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="word">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Microsoft Word</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="powerpoint">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Microsoft PowerPoint</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="google">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Google Docs, Sheets or Drive</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="email">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Gmail or Outlook</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="whatsapp">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>WhatsApp Business</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="meetings">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Teams, Zoom or Google Meet</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="pos">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Inventory or point-of-sale systems</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="erp">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>ERP or CRM systems</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="ai">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>ChatGPT, Gemini or other AI tools</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="none">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>None of these</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q6" value="unsure">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I am not sure</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-5">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-main seguinte" href="#pergunta-7">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-7">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>7</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 50%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">What would you most like to learn?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one option.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="What would you most like to learn?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q7" value="basics">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Basic computer and smartphone skills</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q7" value="email">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Email and professional communication</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q7" value="excel">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Excel and spreadsheets</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q7" value="documents">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Documents and presentations</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q7" value="applications">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Online job applications</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q7" value="customer-tech">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Customer service technology</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q7" value="payments">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Digital payments and business management</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q7" value="ai">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Artificial intelligence</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q7" value="safety">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Internet safety</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q7" value="recommend">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>I would like Pitaya to recommend a pathway</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-6">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-main seguinte" href="#pergunta-8">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-8">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>8</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 57.14285714285714%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">What devices can you access?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one or more options.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="group" aria-label="What devices can you access?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q8" value="phone">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Smartphone</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q8" value="desktop">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Desktop computer</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q8" value="laptop">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Laptop</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q8" value="tablet">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Tablet</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q8" value="shared">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Shared computer</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q8" value="community">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Public or community computer</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q8" value="limited">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Limited access to devices</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-7">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-main seguinte" href="#pergunta-9">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-9">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>9</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 64.28571428571429%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">How do you usually access the internet?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one option.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="How do you usually access the internet?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q9" value="wifi">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Reliable home Wi-Fi</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q9" value="mobile">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Mobile data</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q9" value="public">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Public or shared Wi-Fi</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q9" value="intermittent">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Intermittent internet access</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q9" value="limited">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Limited internet access</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-8">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-main seguinte" href="#pergunta-10">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-10">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>10</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 71.42857142857143%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">How much time can you dedicate to learning each day?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one option.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="How much time can you dedicate to learning each day?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q10" value="10">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>10 minutes</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q10" value="15">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>15 minutes</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q10" value="30">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>30 minutes</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q10" value="60">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>One hour</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q10" value="flexible">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Flexible schedule</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-9">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-main seguinte" href="#pergunta-11">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-11">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>11</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 78.57142857142857%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">How would you prefer to learn?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one option.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="How would you prefer to learn?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q11" value="reading">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Reading simple instructions</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q11" value="listening">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Listening to spoken instructions</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q11" value="pictures">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Looking at pictures and screenshots</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q11" value="video">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Watching demonstrations</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q11" value="combined">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>A combination of these methods</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-10">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-main seguinte" href="#pergunta-12">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-12">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>12</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 85.71428571428571%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">What working conditions are important to you?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one or more options.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="group" aria-label="What working conditions are important to you?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q12" value="stable">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Stable income</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q12" value="predictable">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Predictable working hours</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q12" value="nearby">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Work close to home</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q12" value="remote">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Remote work</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q12" value="hybrid">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Hybrid work</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q12" value="flexible">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Flexible working hours</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q12" value="physical">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Minimal physical exertion</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q12" value="seated">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Seated work</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q12" value="part-time">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Part-time work</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q12" value="none">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>No specific preference</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-11">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-secondary" href="#pergunta-13">Skip this question</a>
+                      <a class="button-main seguinte" href="#pergunta-13">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-13">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>13</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 92.85714285714286%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">Where would you prefer to work?</h1>
+                      <p class="mt-3 text-muted-foreground">We never ask for your exact address.</p>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one option.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Where would you prefer to work?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q13" value="perus">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Perus</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q13" value="nearby">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Nearby neighborhoods</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q13" value="sp">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Anywhere in São Paulo</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q13" value="remote">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Remote work</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q13" value="other">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Other location</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="radio" name="q13" value="none">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>No specific preference</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-12">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-secondary" href="#pergunta-14">Skip this question</a>
+                      <a class="button-main seguinte" href="#pergunta-14">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="pergunta-14">
+                <div class="mb-6 mt-4">
+                  <div class="mb-2 flex justify-between text-sm font-semibold">
+                    <span>Understanding your goals</span>
+                    <span><span>14</span> / <span>14</span></span>
+                  </div>
+                  <div class="h-3 overflow-hidden rounded-full bg-secondary">
+                    <div class="h-full rounded-full bg-pitaya transition-all" style="width: 100%"></div>
+                  </div>
+                </div>
+                <section class="card-botanical p-5 sm:p-8">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-bold uppercase tracking-widest text-pitaya">No rush. Answer at your own pace.</p>
+                      <h1 class="mt-3 text-3xl text-primary sm:text-4xl">Would you like additional accessibility support?</h1>
+                      <p class="mt-2 text-sm text-muted-foreground">Choose one or more options.</p>
+                    </div>
+                  </div>
+                  <div class="mt-7 grid gap-3 sm:grid-cols-2" role="group" aria-label="Would you like additional accessibility support?">
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q14" value="large-text">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Larger text</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q14" value="spoken">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Spoken instructions</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q14" value="slower">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Slower audio narration</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q14" value="contrast">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>High-contrast mode</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q14" value="motion">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Reduced motion</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q14" value="none">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>No additional support</span>
+                    </label>
+                    <label class="flex min-h-16 items-center gap-3 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                      <input class="oculto" type="checkbox" name="q14" value="later">
+                      <span class="flex size-7 shrink-0 items-center justify-center rounded-full border letra marca">
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </span>
+                      <span>Customize later</span>
+                    </label>
+                  </div>
+                  <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                    <a class="button-secondary" href="#pergunta-13">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+                      <span>Back</span>
+                    </a>
+                    <div class="flex flex-wrap gap-3">
+                      <a class="button-secondary" href="triagem.html">Skip this question</a>
+                      <a class="button-main seguinte" href="triagem.html">
+                        <span>Finish questionnaire</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                      <span class="button-main aguarde" aria-disabled="true">
+                        <span>Finish questionnaire</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+      <nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-card px-1 pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Main navigation">
+        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="inicio.html">
+          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          <span class="leading-tight">Home</span>
+        </a>
+        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="aprender.html">
+          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+          <span class="leading-tight">Learn</span>
+        </a>
+        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="jardim.html">
+          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
+          <span class="leading-tight">My Garden</span>
+        </a>
+        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="oportunidades.html">
+          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M22 13a18.15 18.15 0 0 1-20 0"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
+          <span class="leading-tight">Opportunities</span>
+        </a>
+        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="perfil.html">
+          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+          <span class="leading-tight">Profile</span>
+        </a>
+      </nav>
+      <details class="lia">
+        <summary class="button-main fixed bottom-24 right-4 z-40 size-16 !rounded-full !p-0 shadow-xl lg:bottom-8 lg:right-8" aria-label="Open Lia’s help">
+          <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+        </summary>
+        <section class="lia-painel" aria-label="Lia’s help">
+          <h2 class="text-2xl text-primary">Lia</h2>
+          <p>Hello! I’m Lia, your Pitaya guide. Choose a question:</p>
+          <details class="lia-pergunta" name="lia">
+            <summary>How do I start a lesson?</summary>
+            <p>Open Learn and choose Start or Open lesson. Choose an answer and use Check answer; then Continue.</p>
+          </details>
+          <details class="lia-pergunta" name="lia">
+            <summary>What is My Garden?</summary>
+            <p>Each plant shows a learning area. They grow as you learn and never wilt when you take a break.</p>
+          </details>
+          <details class="lia-pergunta" name="lia">
+            <summary>How do I make the text bigger?</summary>
+            <p>Use the A button at the top of the page. Profile also has high contrast. These settings apply only to the open page.</p>
+          </details>
+          <details class="lia-pergunta" name="lia">
+            <summary>How do I change the language?</summary>
+            <p>Use the PT button at the top of the page to switch to Portuguese. Use EN to come back to English.</p>
+          </details>
+          <details class="lia-pergunta" name="lia">
+            <summary>Are the jobs real?</summary>
+            <p>No, they are examples. Use Search real jobs to open an external search. You do not need to finish the lessons to look for work.</p>
+          </details>
+          <details class="lia-pergunta" name="lia">
+            <summary>What is the Passport for?</summary>
+            <p>It gathers knowledge credentials. They require at least 80% in the independent assessment.</p>
+          </details>
+        </section>
+      </details>
+    </div>
+  </body>
+</html>

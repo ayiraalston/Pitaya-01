@@ -1,0 +1,88 @@
+/* Estilos de 404.html (e das versões em inglês). Cores, fontes e botões ficam em global.css. */
+@layer utilities {
+  .mt-2 {
+    margin-top: 0.5rem;
+  }
+  .mt-4 {
+    margin-top: 1rem;
+  }
+  .mt-6 {
+    margin-top: 1.5rem;
+  }
+  .flex {
+    display: flex;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .max-w-md {
+    max-width: 28rem;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .rounded-md {
+    border-radius: calc(var(--radius) - 2px);
+  }
+  .bg-background {
+    background-color: var(--background);
+  }
+  .bg-primary {
+    background-color: var(--primary);
+  }
+  .px-4 {
+    padding-inline: 1rem;
+  }
+  .py-2 {
+    padding-block: 0.5rem;
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-7xl {
+    font-size: 4.5rem;
+    line-height: var(--leading, 1);
+  }
+  .text-sm {
+    font-size: 0.875rem;
+    line-height: var(--leading, calc(1.25 / 0.875));
+  }
+  .text-xl {
+    font-size: 1.25rem;
+    line-height: var(--leading, 1.4);
+  }
+  .font-bold {
+    font-weight: 700;
+  }
+  .font-medium {
+    font-weight: 500;
+  }
+  .font-semibold {
+    font-weight: 600;
+  }
+  .text-foreground {
+    color: var(--foreground);
+  }
+  .text-muted-foreground {
+    color: var(--muted-foreground);
+  }
+  .text-primary-foreground {
+    color: var(--primary-foreground);
+  }
+  .transition-colors {
+    transition: color 150ms, background-color 150ms, border-color 150ms;
+  }
+  @media (hover: hover) {
+    .hover\:bg-primary\/90:hover {
+      background-color: color-mix(in oklab, var(--primary) 90%, transparent);
+    }
+  }
+}
+
+/* Escreva abaixo as regras só desta página. Elas valem mais que as classes acima. */

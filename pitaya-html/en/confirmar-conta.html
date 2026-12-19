@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Confirming account | Pitaya</title>
+    <meta name="description" content="Secure confirmation of your Pitaya account.">
+    <meta property="og:site_name" content="Pitaya">
+    <meta property="og:title" content="Confirming account | Pitaya">
+    <meta property="og:description" content="Secure confirmation of your Pitaya account.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/pages/confirmar-conta.css">
+  </head>
+  <body>
+    <p class="aviso">PROTOTYPE · Marlene’s sample data. Nothing you type is sent or saved.</p>
+    <div class="min-h-screen bg-background p-4">
+      <div class="mx-auto flex max-w-lg justify-end">
+        <a class="button-secondary !min-h-11 !px-3" aria-label="PT — Switch to Portuguese" href="../confirmar-conta.html" hreflang="pt-BR">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"></path></svg>
+          <span>PT</span>
+        </a>
+      </div>
+      <div class="flex min-h-[calc(100vh-5rem)] items-center justify-center">
+        <div class="card-botanical w-full max-w-lg p-8 text-center">
+          <span class="inline-flex items-center gap-3 text-primary">
+            <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="../img/pitaya-logo.svg" width="48" height="48">
+            <span class="font-display text-3xl tracking-tight">Pitaya</span>
+          </span>
+          <div class="mt-6 text-left">
+            <form action="questionario.html">
+              <h1 class="text-3xl text-primary">Just your consent is needed</h1>
+              <p class="mt-3 text-muted-foreground">To create your profile, please confirm the privacy notice. We store only the answers, preferences and progress needed for your learning.</p>
+              <label class="mt-5 block font-semibold" for="callback-name">What should we call you?</label>
+              <input id="callback-name" class="mt-2 min-h-14 w-full rounded-2xl border bg-background px-4" value="Marlene" required>
+              <label class="mt-5 flex items-start gap-3">
+                <input class="mt-1 size-5" type="checkbox" required>
+                <span>I have read and accept the privacy notice shown during registration.</span>
+              </label>
+              <button class="button-main mt-6 w-full" type="submit">Confirm and continue</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

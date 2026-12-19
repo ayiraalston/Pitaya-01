@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lesson | Pitaya</title>
+    <meta name="description" content="Interactive lesson with demonstration and visual practice.">
+    <meta property="og:site_name" content="Pitaya">
+    <meta property="og:title" content="Lesson | Pitaya">
+    <meta property="og:description" content="Interactive lesson with demonstration and visual practice.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="../../img/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/pages/demo/licao.css">
+  </head>
+  <body>
+    <div class="min-h-screen bg-background">
+      <div class="border-b bg-secondary px-4 py-2 text-center text-sm font-semibold text-primary">DEMO · Explore, learn and try it out. No personal data needed.</div>
+      <aside class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r bg-card p-6 lg:flex">
+        <a aria-label="Pitaya — Home" href="inicio.html">
+          <span class="inline-flex items-center gap-3 text-primary">
+            <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="../../img/pitaya-logo.svg" width="48" height="48">
+            <span class="font-display text-3xl tracking-tight">Pitaya</span>
+          </span>
+        </a>
+        <div class="mt-5 rounded-2xl bg-secondary p-4">
+          <strong>Marlene</strong>
+          <p class="mt-1 text-sm">Experience in financial administration</p>
+        </div>
+        <nav class="mt-8 flex-1 space-y-2">
+          <a class="flex min-h-13 w-full items-center gap-3 rounded-2xl px-4 text-left font-semibold hover:bg-muted" href="inicio.html">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            <span>Home</span>
+          </a>
+          <a class="flex min-h-13 w-full items-center gap-3 rounded-2xl px-4 text-left font-semibold hover:bg-muted" href="aprender.html">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+            <span>Learn</span>
+          </a>
+          <a class="flex min-h-13 w-full items-center gap-3 rounded-2xl px-4 text-left font-semibold hover:bg-muted" href="jardim.html">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
+            <span>My Garden</span>
+          </a>
+          <a class="flex min-h-13 w-full items-center gap-3 rounded-2xl px-4 text-left font-semibold hover:bg-muted" href="oportunidades.html">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M22 13a18.15 18.15 0 0 1-20 0"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
+            <span>Opportunities</span>
+          </a>
+          <a class="flex min-h-13 w-full items-center gap-3 rounded-2xl px-4 text-left font-semibold hover:bg-muted" href="perfil.html">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+            <span>Profile</span>
+          </a>
+        </nav>
+        <a class="flex min-h-12 items-center gap-2 font-semibold text-primary" href="../index.html">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+          <span>Exit demo</span>
+        </a>
+      </aside>
+      <div class="lg:pl-72">
+        <header class="sticky top-0 z-30 flex min-h-20 items-center justify-between border-b bg-background/95 px-4 backdrop-blur sm:px-8">
+          <a class="lg:hidden" aria-label="Pitaya — Home" href="inicio.html">
+            <span class="inline-flex items-center gap-3 text-primary">
+              <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="../../img/pitaya-logo.svg" width="48" height="48">
+            </span>
+          </a>
+          <p class="hidden text-sm text-muted-foreground lg:block">Locally curated demo content; Pitaya accounts use AI personalization.</p>
+          <div class="flex gap-2">
+            <label class="button-secondary !min-h-11 !px-3 botao-marcavel"><input class="oculto" type="checkbox" id="texto-grande" aria-label="Increase text"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>A</label>
+            <a class="button-secondary !min-h-11 !px-4" href="../../demo/licao-planilha-somases.html" hreflang="pt-BR" aria-label="PT — Switch to Portuguese">PT</a>
+          </div>
+        </header>
+        <main class="mx-auto max-w-7xl px-4 pb-32 pt-8 sm:px-8 lg:pb-16">
+          <div class="mx-auto max-w-5xl">
+            <a class="mb-5 inline-flex min-h-12 items-center gap-2 font-semibold text-primary" href="aprender.html">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+              <span>Back</span>
+            </a>
+            <h1 class="text-4xl text-primary">Financial close with SUMIFS and IF</h1>
+            <p class="mt-3 text-muted-foreground">Check duplicates, combine criteria, forecast a reserve and reconcile the budget for your manager.</p>
+            <section class="card-botanical my-6 p-5 sm:p-7" aria-label="Manager’s assignment">
+              <p class="text-sm font-bold uppercase tracking-widest text-pitaya">Manager’s assignment · Sample data</p>
+              <h2 class="mt-3 text-3xl text-primary">Month-end expense report for your manager</h2>
+              <p class="mt-4 leading-relaxed">Your manager needs to decide whether December expenses fit the R$ 1,000 budget (H2). Prepare the Finance total: approved invoices with receipts only, counted once per ID. Add a 5% reserve (H3), compare with the budget and explain exclusions. Row 7 is a second import of the invoice in row 2, not a new expense. Preserve the original and work on a copy.</p>
+              <p class="mt-4 rounded-xl bg-secondary p-4 font-semibold">Deliver a checked copy, eligible total in H4, reserve-inclusive forecast in H5, decision in H6 and a reconciliation note.</p>
+              <div class="mt-5 overflow-x-auto rounded-xl border" role="region" aria-label="Expense sheet, scroll to see all columns" tabindex="0">
+                <table class="w-full min-w-[700px] text-left text-base">
+                  <caption class="p-3 text-left font-semibold">Original sheet · H2: R$ 1,000 · H3: 5%</caption>
+                  <thead class="bg-secondary">
+                    <tr>
+                      <th class="p-3" scope="col">Row</th>
+                      <th class="p-3" scope="col">A · ID</th>
+                      <th class="p-3" scope="col">B · Department</th>
+                      <th class="p-3" scope="col">C · Status</th>
+                      <th class="p-3" scope="col">D · Amount (R$)</th>
+                      <th class="p-3" scope="col">E · Date</th>
+                      <th class="p-3" scope="col">F · Receipt</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-t">
+                      <th class="p-3" scope="row">2</th>
+                      <td class="p-3">INV-101</td>
+                      <td class="p-3">Finance</td>
+                      <td class="p-3">Approved</td>
+                      <td class="p-3">400.00</td>
+                      <td class="whitespace-nowrap p-3">2026-12-05</td>
+                      <td class="p-3">Yes</td>
+                    </tr>
+                    <tr class="border-t">
+                      <th class="p-3" scope="row">3</th>
+                      <td class="p-3">INV-102</td>
+                      <td class="p-3">Finance</td>
+                      <td class="p-3">Pending</td>
+                      <td class="p-3">300.00</td>
+                      <td class="whitespace-nowrap p-3">2026-12-06</td>
+                      <td class="p-3">Yes</td>
+                    </tr>
+                    <tr class="border-t">
+                      <th class="p-3" scope="row">4</th>
+                      <td class="p-3">INV-103</td>
+                      <td class="p-3">Operations</td>
+                      <td class="p-3">Approved</td>
+                      <td class="p-3">250.00</td>
+                      <td class="whitespace-nowrap p-3">2026-12-07</td>
+                      <td class="p-3">Yes</td>
+                    </tr>
+                    <tr class="border-t">
+                      <th class="p-3" scope="row">5</th>
+                      <td class="p-3">INV-104</td>
+                      <td class="p-3">Finance</td>
+                      <td class="p-3">Approved</td>
+                      <td class="p-3">350.00</td>
+                      <td class="whitespace-nowrap p-3">2026-12-08</td>
+                      <td class="p-3">Yes</td>
+                    </tr>
+                    <tr class="border-t">
+                      <th class="p-3" scope="row">6</th>
+                      <td class="p-3">INV-105</td>
+                      <td class="p-3">Finance</td>
+                      <td class="p-3">Approved</td>
+                      <td class="p-3">200.00</td>
+                      <td class="whitespace-nowrap p-3">2026-12-09</td>
+                      <td class="p-3">No</td>
+                    </tr>
+                    <tr class="border-t">
+                      <th class="p-3" scope="row">7</th>
+                      <td class="p-3">INV-101</td>
+                      <td class="p-3">Finance</td>
+                      <td class="p-3">Approved</td>
+                      <td class="p-3">400.00</td>
+                      <td class="whitespace-nowrap p-3">2026-12-05</td>
+                      <td class="p-3">Yes</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <details class="mt-5 rounded-xl border p-4">
+                <summary class="cursor-pointer py-1 font-semibold text-primary">Background knowledge · Review before practicing</summary>
+                <ul class="mt-4 list-disc space-y-4 pl-5 leading-relaxed">
+                  <li>SUMIFS adds a range only when every criterion matches. Sum and criteria ranges must have the same size. An ordinary sum does not remove duplicates.</li>
+                  <li>References such as $H$3 stay fixed when a formula is copied. 5% equals 0.05; a reserve increases the forecast, not each original invoice amount.</li>
+                  <li>IF tests a condition and returns one of two outcomes. The budget is a ceiling: a forecast equal to it still fits. Keep evidence of exclusions.</li>
+                </ul>
+                <p class="mt-4 text-sm text-muted-foreground">Function names and separators follow the practice language. In Excel, they depend on language and regional settings.</p>
+              </details>
+            </section>
+            <div class="passos">
+              <div class="passo" id="etapa-1">
+                <p class="mt-5 font-semibold text-pitaya"><span>Assignment stage</span> <span>1</span> / <span>5</span></p>
+                <section class="card-botanical mt-6 p-5 sm:p-8">
+                  <div class="space-y-5">
+                    <div class="flex items-start justify-between gap-3">
+                      <p class="max-w-3xl text-xl font-semibold leading-relaxed">Layer 1 · Before calculating: row 7 repeats INV-101. Which preparation preserves traceability and avoids inflating the report?</p>
+                    </div>
+                    <div class="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Answer options">
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w001" id="xls-03-w001-a" value="A">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">A</span>
+                        <span>Sum everything and subtract 400 without documenting the change</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto certa" type="radio" name="xls-03-w001" id="xls-03-w001-b" value="B">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">B</span>
+                        <span>Keep the original, verify the duplicate by ID and details, remove only the second import in the copy and log the exclusion</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w001" id="xls-03-w001-c" value="C">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">C</span>
+                        <span>Remove every row with equal amounts because equal amounts always mean duplicates</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w001" id="xls-03-w001-d" value="D">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">D</span>
+                        <span>I don't know yet</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="mt-5">
+                    <span class="button-main aguarde" aria-disabled="true">Check answer <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+                    <details class="verificar">
+                      <summary class="button-main">Check answer <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></summary>
+                      <div class="certo mt-5 rounded-2xl p-4 bg-accent" role="status">
+                        <strong>That’s right!</strong>
+                        <p class="mt-1">Different invoices can have the same amount. Here the ID and details confirm the second import; the copy now uses rows 2:6, with a record of what was removed.</p>
+                      </div>
+                      <div class="errado mt-5 rounded-2xl p-4 bg-secondary" role="status">
+                        <strong>Let’s understand.</strong>
+                        <p class="mt-1">Different invoices can have the same amount. Here the ID and details confirm the second import; the copy now uses rows 2:6, with a record of what was removed.</p>
+                      </div>
+                      <a class="button-main mt-5" href="#etapa-2">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                    </details>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="etapa-2">
+                <p class="mt-5 font-semibold text-pitaya"><span>Assignment stage</span> <span>2</span> / <span>5</span></p>
+                <section class="card-botanical mt-6 p-5 sm:p-8">
+                  <div class="space-y-5">
+                    <div class="flex items-start justify-between gap-3">
+                      <p class="max-w-3xl text-xl font-semibold leading-relaxed">Layer 2 · In the checked copy (rows 2:6), calculate H4 using B=department, C=status, D=amount and F=receipt. Which formula and total meet all three manager rules?</p>
+                    </div>
+                    <div class="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Answer options">
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w002" id="xls-03-w002-a" value="A">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">A</span>
+                        <span>=SUMIFS(D2:D6,B2:B6,"Finance",C2:C6,"Approved")</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w002" id="xls-03-w002-b" value="B">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">B</span>
+                        <span>=SUM(D2:D6)</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto certa" type="radio" name="xls-03-w002" id="xls-03-w002-c" value="C">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">C</span>
+                        <span>=SUMIFS(D2:D6,B2:B6,"Finance",C2:C6,"Approved",F2:F6,"Yes")</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w002" id="xls-03-w002-d" value="D">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">D</span>
+                        <span>I don't know yet</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="mt-6 rounded-2xl border-2 border-primary/20 bg-background p-5">
+                    <label class="block font-semibold text-primary" for="work-XLS-03-W002">
+                      <span>Your eligible total in H4</span>
+                      <span>(R$)</span>
+                    </label>
+                    <p class="mt-2 text-muted-foreground" id="work-hint-XLS-03-W002">Besides choosing the formula, calculate the result using the sheet. Enter only the number, without thousands separators. If you chose ‘I don’t know yet’, you may leave this blank.</p>
+                    <input class="mt-4 min-h-14 w-full rounded-xl border bg-card px-4 text-xl sm:max-w-xs valor" inputmode="decimal" autocomplete="off" id="work-XLS-03-W002" aria-describedby="work-hint-XLS-03-W002" required pattern="0*750([.,]0{1,2})?" placeholder=" ">
+                  </div>
+                  <div class="mt-5">
+                    <span class="button-main aguarde" aria-disabled="true">Check answer <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+                    <details class="verificar">
+                      <summary class="button-main">Check answer <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></summary>
+                      <div class="certo mt-5 rounded-2xl p-4 bg-accent" role="status">
+                        <strong>That’s right!</strong>
+                        <p class="mt-1">INV-101 (400) and INV-104 (350) match all three criteria: total 750. INV-105 is approved but lacks a receipt; INV-102 is pending and INV-103 belongs to another department.</p>
+                      </div>
+                      <div class="errado mt-5 rounded-2xl p-4 bg-secondary" role="status">
+                        <strong>Let’s understand.</strong>
+                        <p class="mt-1">INV-101 (400) and INV-104 (350) match all three criteria: total 750. INV-105 is approved but lacks a receipt; INV-102 is pending and INV-103 belongs to another department.</p>
+                      </div>
+                      <a class="button-main mt-5" href="#etapa-3">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                    </details>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="etapa-3">
+                <p class="mt-5 font-semibold text-pitaya"><span>Assignment stage</span> <span>3</span> / <span>5</span></p>
+                <section class="card-botanical mt-6 p-5 sm:p-8">
+                  <div class="space-y-5">
+                    <div class="flex items-start justify-between gap-3">
+                      <p class="max-w-3xl text-xl font-semibold leading-relaxed">Layer 3 · H4 holds the eligible total and H3 holds 5%. H5 must add the reserve. You will also copy the calculation down while keeping the rate in H3. Which formula and forecast are correct?</p>
+                    </div>
+                    <div class="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Answer options">
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto certa" type="radio" name="xls-03-w003" id="xls-03-w003-a" value="A">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">A</span>
+                        <span>=H4*(1+$H$3); the rate reference stays fixed</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w003" id="xls-03-w003-b" value="B">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">B</span>
+                        <span>=H4*$H$3; this is the total including reserve</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w003" id="xls-03-w003-c" value="C">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">C</span>
+                        <span>=H4*(1+H3); when copied down, the rate always remains in H3</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w003" id="xls-03-w003-d" value="D">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">D</span>
+                        <span>I don't know yet</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="mt-6 rounded-2xl border-2 border-primary/20 bg-background p-5">
+                    <label class="block font-semibold text-primary" for="work-XLS-03-W003">
+                      <span>Your reserve-inclusive forecast in H5</span>
+                      <span>(R$)</span>
+                    </label>
+                    <p class="mt-2 text-muted-foreground" id="work-hint-XLS-03-W003">Besides choosing the formula, calculate the result using the sheet. Enter only the number, without thousands separators. If you chose ‘I don’t know yet’, you may leave this blank.</p>
+                    <input class="mt-4 min-h-14 w-full rounded-xl border bg-card px-4 text-xl sm:max-w-xs valor" inputmode="decimal" autocomplete="off" id="work-XLS-03-W003" aria-describedby="work-hint-XLS-03-W003" required pattern="0*787[.,]50?" placeholder=" ">
+                  </div>
+                  <div class="mt-5">
+                    <span class="button-main aguarde" aria-disabled="true">Check answer <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+                    <details class="verificar">
+                      <summary class="button-main">Check answer <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></summary>
+                      <div class="certo mt-5 rounded-2xl p-4 bg-accent" role="status">
+                        <strong>That’s right!</strong>
+                        <p class="mt-1">750 × 1.05 = 787.50. Multiplying only by 5% gives the reserve alone. $H$3 fixes the rate; H3 without dollar signs changes row when copied.</p>
+                      </div>
+                      <div class="errado mt-5 rounded-2xl p-4 bg-secondary" role="status">
+                        <strong>Let’s understand.</strong>
+                        <p class="mt-1">750 × 1.05 = 787.50. Multiplying only by 5% gives the reserve alone. $H$3 fixes the rate; H3 without dollar signs changes row when copied.</p>
+                      </div>
+                      <a class="button-main mt-5" href="#etapa-4">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                    </details>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="etapa-4">
+                <p class="mt-5 font-semibold text-pitaya"><span>Assignment stage</span> <span>4</span> / <span>5</span></p>
+                <section class="card-botanical mt-6 p-5 sm:p-8">
+                  <div class="space-y-5">
+                    <div class="flex items-start justify-between gap-3">
+                      <p class="max-w-3xl text-xl font-semibold leading-relaxed">Layer 4 · H2 is the budget and H5 is the reserve-inclusive forecast. The rule is to fit the budget, including equality. Which IF implements it and what remaining balance do you report?</p>
+                    </div>
+                    <div class="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Answer options">
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w004" id="xls-03-w004-a" value="A">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">A</span>
+                        <span>=IF(H4&lt;=H2,"Within","Review")</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto certa" type="radio" name="xls-03-w004" id="xls-03-w004-b" value="B">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">B</span>
+                        <span>=IF(H5&lt;=H2,"Within","Review")</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w004" id="xls-03-w004-c" value="C">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">C</span>
+                        <span>=IF(H5&lt;H2,"Within","Review"); equality requires review</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w004" id="xls-03-w004-d" value="D">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">D</span>
+                        <span>I don't know yet</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="mt-6 rounded-2xl border-2 border-primary/20 bg-background p-5">
+                    <label class="block font-semibold text-primary" for="work-XLS-03-W004">
+                      <span>Your remaining budget balance</span>
+                      <span>(R$)</span>
+                    </label>
+                    <p class="mt-2 text-muted-foreground" id="work-hint-XLS-03-W004">Besides choosing the formula, calculate the result using the sheet. Enter only the number, without thousands separators. If you chose ‘I don’t know yet’, you may leave this blank.</p>
+                    <input class="mt-4 min-h-14 w-full rounded-xl border bg-card px-4 text-xl sm:max-w-xs valor" inputmode="decimal" autocomplete="off" id="work-XLS-03-W004" aria-describedby="work-hint-XLS-03-W004" required pattern="0*212[.,]50?" placeholder=" ">
+                  </div>
+                  <div class="mt-5">
+                    <span class="button-main aguarde" aria-disabled="true">Check answer <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+                    <details class="verificar">
+                      <summary class="button-main">Check answer <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></summary>
+                      <div class="certo mt-5 rounded-2xl p-4 bg-accent" role="status">
+                        <strong>That’s right!</strong>
+                        <p class="mt-1">Compare the forecast, not just the invoices: 1,000 − 787.50 = 212.50. The &lt;= operator includes equality, as required by the manager.</p>
+                      </div>
+                      <div class="errado mt-5 rounded-2xl p-4 bg-secondary" role="status">
+                        <strong>Let’s understand.</strong>
+                        <p class="mt-1">Compare the forecast, not just the invoices: 1,000 − 787.50 = 212.50. The &lt;= operator includes equality, as required by the manager.</p>
+                      </div>
+                      <a class="button-main mt-5" href="#etapa-5">
+                        <span>Continue</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                    </details>
+                  </div>
+                </section>
+              </div>
+              <div class="passo" id="etapa-5">
+                <p class="mt-5 font-semibold text-pitaya"><span>Assignment stage</span> <span>5</span> / <span>5</span></p>
+                <section class="card-botanical mt-6 p-5 sm:p-8">
+                  <div class="space-y-5">
+                    <div class="flex items-start justify-between gap-3">
+                      <p class="max-w-3xl text-xl font-semibold leading-relaxed">Layer 5 · A colleague reports R$ 1,350 in approved Finance expenses. Which handoff explains the difference and lets your manager check your decision?</p>
+                    </div>
+                    <div class="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Answer options">
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w005" id="xls-03-w005-a" value="A">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">A</span>
+                        <span>Send only R$ 787.50 and state that the colleague’s report is wrong</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w005" id="xls-03-w005-b" value="B">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">B</span>
+                        <span>Change the budget to R$ 1,350 so the report fits</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto certa" type="radio" name="xls-03-w005" id="xls-03-w005-c" value="C">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">C</span>
+                        <span>Reconcile 1,350 − 400 duplicate − 200 without receipt = 750; show reserve 37.50, forecast 787.50 and balance 212.50, with the copy and unresolved items</span>
+                      </label>
+                      <label class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold hover:border-pitaya opcao">
+                        <input class="oculto" type="radio" name="xls-03-w005" id="xls-03-w005-d" value="D">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full letra">D</span>
+                        <span>I don't know yet</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="mt-5">
+                    <span class="button-main aguarde" aria-disabled="true">Check answer <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+                    <details class="verificar">
+                      <summary class="button-main">Check answer <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></summary>
+                      <div class="certo mt-5 rounded-2xl p-4 bg-accent" role="status">
+                        <strong>That’s right!</strong>
+                        <p class="mt-1">The colleague’s report includes the duplicate and missing-receipt invoice. Reconciliation separates the eligible total from the reserve and keeps unresolved items visible, without changing the budget or promising payment.</p>
+                      </div>
+                      <div class="errado mt-5 rounded-2xl p-4 bg-secondary" role="status">
+                        <strong>Let’s understand.</strong>
+                        <p class="mt-1">The colleague’s report includes the duplicate and missing-receipt invoice. Reconciliation separates the eligible total from the reserve and keeps unresolved items visible, without changing the budget or promising payment.</p>
+                      </div>
+                      <a class="button-main mt-5" href="conclusao-planilha-somases.html">
+                        <span>Complete lesson</span>
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      </a>
+                    </details>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+      <nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-card lg:hidden">
+        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-[11px] font-bold" href="inicio.html">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          <span class="leading-tight">Home</span>
+        </a>
+        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-[11px] font-bold" href="aprender.html">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+          <span class="leading-tight">Learn</span>
+        </a>
+        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-[11px] font-bold" href="jardim.html">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
+          <span class="leading-tight">My Garden</span>
+        </a>
+        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-[11px] font-bold" href="oportunidades.html">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M22 13a18.15 18.15 0 0 1-20 0"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
+          <span class="leading-tight">Opportunities</span>
+        </a>
+        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-[11px] font-bold" href="perfil.html">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+          <span class="leading-tight">Profile</span>
+        </a>
+      </nav>
+      <details class="lia">
+        <summary class="button-main fixed bottom-24 right-4 z-40 size-16 !rounded-full !p-0 lg:bottom-8 lg:right-8" aria-label="Open Lia’s help">
+          <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+        </summary>
+        <section class="lia-painel" aria-label="Lia’s help">
+          <h2 class="text-2xl text-primary">Lia</h2>
+          <p>Hello! I’m Lia, your Pitaya guide. Choose a question:</p>
+          <details class="lia-pergunta" name="lia">
+            <summary>How do I start a lesson?</summary>
+            <p>Open Learn and choose Start or Open lesson. Choose an answer and use Check answer; then Continue.</p>
+          </details>
+          <details class="lia-pergunta" name="lia">
+            <summary>What is My Garden?</summary>
+            <p>Each plant shows a learning area. They grow as you learn and never wilt when you take a break.</p>
+          </details>
+          <details class="lia-pergunta" name="lia">
+            <summary>How do I make the text bigger?</summary>
+            <p>Use the A button at the top of the page. Profile also has high contrast. These settings apply only to the open page.</p>
+          </details>
+          <details class="lia-pergunta" name="lia">
+            <summary>How do I change the language?</summary>
+            <p>Use the PT button at the top of the page to switch to Portuguese. Use EN to come back to English.</p>
+          </details>
+          <details class="lia-pergunta" name="lia">
+            <summary>Are the jobs real?</summary>
+            <p>No, they are examples. Use Search real jobs to open an external search. You do not need to finish the lessons to look for work.</p>
+          </details>
+          <details class="lia-pergunta" name="lia">
+            <summary>What is the Passport for?</summary>
+            <p>It gathers knowledge credentials. They require at least 80% in the independent assessment.</p>
+          </details>
+        </section>
+      </details>
+    </div>
+  </body>
+</html>

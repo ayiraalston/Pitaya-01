@@ -1,0 +1,557 @@
+/* Vale para todas as páginas: cores, fontes, elementos básicos, botões e cartões. */
+@layer reset, base, components, utilities;
+
+/* Mude as cores do site aqui. */
+:root {
+  --radius: 1.25rem;
+  --background: oklch(0.9829 0.0089 0.12);
+  --foreground: oklch(0.2916 0.009 340.92);
+  --card: oklch(1 0 89.88);
+  --card-foreground: oklch(0.2916 0.009 340.92);
+  --popover: oklch(1 0 89.88);
+  --popover-foreground: oklch(0.2916 0.009 340.92);
+  --primary: oklch(0.3718 0.1149 353.34);
+  --primary-foreground: oklch(0.9829 0.0089 0.12);
+  --secondary: oklch(0.94 0.0277 351.95);
+  --secondary-foreground: oklch(0.3718 0.1149 353.34);
+  --muted: oklch(0.955 0.015 351.95);
+  --muted-foreground: oklch(0.43 0.025 345);
+  --accent: oklch(0.9478 0.0247 137.81);
+  --accent-foreground: oklch(0.32 0.07 139.23);
+  --destructive: oklch(0.5 0.19 25);
+  --destructive-foreground: oklch(1 0 89.88);
+  --border: oklch(0.9025 0.0306 351.56);
+  --input: oklch(0.9025 0.0306 351.56);
+  --ring: oklch(0.6257 0.1848 356.69);
+  --pitaya: oklch(0.6257 0.1848 356.69);
+  --pitaya-soft: oklch(0.7616 0.1361 356.2);
+  --leaf: oklch(0.6888 0.1293 139.23);
+  --leaf-dark: oklch(0.43 0.1 139.23);
+  --plum: oklch(0.3718 0.1149 353.34);
+  --cream: oklch(0.9829 0.0089 0.12);
+  --success: oklch(0.9478 0.0247 137.81);
+  --success-foreground: oklch(0.32 0.07 139.23);
+  --skin: oklch(0.55 0.09 55);
+  --skin-light: oklch(0.68 0.09 62);
+  --hair: oklch(0.48 0.018 300);
+  --hair-light: oklch(0.72 0.016 300);
+  --shadow-soft: 0 18px 50px -30px oklch(0.3718 0.1149 353.34 / 30%);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+}
+
+html:has(#alto-contraste:checked) {
+  --background: oklch(1 0 89.88);
+  --foreground: oklch(0.18 0.01 340.92);
+  --muted-foreground: oklch(0.28 0.02 340.92);
+  --border: oklch(0.3718 0.1149 353.34);
+  --secondary: oklch(0.9 0.05 351.95);
+}
+
+/* Estes valores são de um elemento só e não passam para os filhos. */
+@property --leading { syntax: "*"; inherits: false; }
+@property --tx { syntax: "*"; inherits: false; }
+@property --ty { syntax: "*"; inherits: false; }
+@property --shadow { syntax: "*"; inherits: false; }
+@property --ring-shadow { syntax: "*"; inherits: false; }
+@property --ring-color { syntax: "*"; inherits: false; }
+
+@layer reset {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+  }
+  h1,
+  h2,
+  h3 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  strong {
+    font-weight: bolder;
+  }
+  table {
+    border-collapse: collapse;
+    border-color: inherit;
+    text-indent: 0;
+  }
+  ol,
+  ul {
+    list-style: none;
+  }
+  summary {
+    display: list-item;
+  }
+  img,
+  svg {
+    display: block;
+    vertical-align: middle;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.12;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+}
+
+html:has(#menos-movimento:checked) *,
+html:has(#menos-movimento:checked) *::before,
+html:has(#menos-movimento:checked) *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .card-botanical {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow-soft);
+  }
+  .button-main {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    border-radius: 999px;
+    background: var(--primary);
+    padding: 0.75rem 1.4rem;
+    color: var(--primary-foreground);
+    font-weight: 700;
+    line-height: 1.25;
+    transition:
+      transform 180ms ease,
+      background 180ms ease;
+    &:hover {
+      background: var(--plum);
+      transform: translateY(-2px);
+    }
+    &:disabled {
+      opacity: 0.5;
+      transform: none;
+      cursor: not-allowed;
+    }
+  }
+  .button-secondary {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--card);
+    padding: 0.75rem 1.4rem;
+    color: var(--primary);
+    font-weight: 700;
+    line-height: 1.25;
+    transition:
+      background 180ms ease,
+      transform 180ms ease;
+    &:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+    &:disabled {
+      opacity: 0.5;
+      transform: none;
+      cursor: not-allowed;
+    }
+  }
+
+}
+
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-grow {
+  animation: grow-in 550ms ease-out both;
+  transform-origin: bottom center;
+}
+
+/* ---------- Interações só com CSS ---------- */
+
+/* Campo que existe para o teclado e o leitor de tela, mas não aparece. */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.opcao,
+.marcador,
+.botao-marcavel,
+.zoom-botao {
+  position: relative;
+  cursor: pointer;
+}
+.marcador {
+  position: absolute;
+}
+:is(.opcao, .botao-marcavel, .zoom-botao):has(:focus-visible) {
+  outline: 3px solid var(--ring);
+  outline-offset: 4px;
+}
+
+/* Faixa de protótipo no topo das páginas com conta. */
+.aviso {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--secondary);
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Etapas: aparece a que está no endereço (#pergunta-2) ou, sem endereço, a primeira.
+   As outras ficam invisíveis, mas continuam valendo para a contagem de acertos. */
+.passos {
+  position: relative;
+  counter-reset: pontos;
+}
+.passo {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  scroll-margin-top: 7rem;
+}
+.passo:target,
+.passos:not(:has(> .passo:target)) > .passo:first-child {
+  position: static;
+  height: auto;
+  overflow: visible;
+  visibility: visible;
+}
+
+/* Fórmulas longas quebram a linha em vez de sair da caixa. */
+.opcao > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Opção escolhida. */
+.opcao:has(:checked) {
+  border-color: var(--pitaya);
+  background: var(--secondary);
+  color: var(--primary);
+}
+.letra {
+  background: var(--secondary);
+  color: var(--primary);
+}
+.opcao:has(:checked) .letra {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.marca {
+  background: transparent;
+}
+.marca svg {
+  visibility: hidden;
+}
+.passo:target .opcao:has(:checked) .marca svg,
+.passos:not(:has(> .passo:target)) > .passo:first-child .opcao:has(:checked) .marca svg {
+  visibility: visible;
+}
+
+/* Marcadores A–D sobre a tela de treino acompanham a opção escolhida. */
+.marcador {
+  background: var(--pitaya);
+}
+.passo:has([value="A"]:checked) .marcador-a,
+.passo:has([value="B"]:checked) .marcador-b,
+.passo:has([value="C"]:checked) .marcador-c,
+.passo:has([value="D"]:checked) .marcador-d {
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--pitaya);
+}
+
+/* O botão de continuar só fica ativo depois da escolha. */
+.aguarde {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.passo:not(:has(.opcao :checked)) .seguinte,
+.passo:has(.opcao :checked) .aguarde,
+.responder:invalid .seguinte,
+.responder:valid .aguarde {
+  display: none;
+}
+
+/* Verificar resposta. "certa" marca a opção correta; "valor" é o campo do cálculo. */
+.passo:not(:has(.opcao :checked)) .verificar,
+.passo:has(.valor:placeholder-shown):not(:has([value="D"]:checked)) .verificar {
+  display: none;
+}
+.passo:has(.valor:placeholder-shown):not(:has([value="D"]:checked)) .aguarde {
+  display: inline-flex;
+}
+.verificar > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.verificar > summary::-webkit-details-marker {
+  display: none;
+}
+.verificar[open] > summary {
+  display: none;
+}
+.certo,
+.passo:has(.certa:checked):not(:has(.valor:invalid)) .errado {
+  display: none;
+}
+.passo:has(.certa:checked):not(:has(.valor:invalid)) .certo {
+  display: block;
+}
+
+/* Pontos: cada resposta certa soma 1 (ou 20%, na avaliação de 5 perguntas). */
+.certa:checked {
+  counter-increment: pontos;
+}
+.porcento .certa:checked {
+  counter-increment: pontos 20;
+}
+.pontos::after {
+  content: counter(pontos);
+}
+/* Passa com 4 ou 5 respostas certas. */
+.aprovado {
+  display: none;
+}
+.passos:has(#pergunta-1 .certa:checked):has(#pergunta-2 .certa:checked):has(#pergunta-3 .certa:checked):has(#pergunta-4 .certa:checked),
+.passos:has(#pergunta-1 .certa:checked):has(#pergunta-2 .certa:checked):has(#pergunta-3 .certa:checked):has(#pergunta-5 .certa:checked),
+.passos:has(#pergunta-1 .certa:checked):has(#pergunta-2 .certa:checked):has(#pergunta-4 .certa:checked):has(#pergunta-5 .certa:checked),
+.passos:has(#pergunta-1 .certa:checked):has(#pergunta-3 .certa:checked):has(#pergunta-4 .certa:checked):has(#pergunta-5 .certa:checked),
+.passos:has(#pergunta-2 .certa:checked):has(#pergunta-3 .certa:checked):has(#pergunta-4 .certa:checked):has(#pergunta-5 .certa:checked) {
+  .aprovado {
+    display: block;
+  }
+  .reprovado {
+    display: none;
+  }
+}
+
+/* Zoom da tela de treino. */
+.quadro {
+  overflow: auto;
+}
+.zoom {
+  display: flex;
+  gap: 0.5rem;
+}
+.zoom-botao {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 0 0.9rem;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.zoom-botao:has(:checked) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.passo:has(.zoom-150:checked) .zoom-conteudo {
+  width: 150%;
+  zoom: 1.5;
+}
+.passo:has(.zoom-200:checked) .zoom-conteudo {
+  width: 200%;
+  zoom: 2;
+}
+
+/* Ajuda da Lia. */
+.lia > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.lia > summary::-webkit-details-marker {
+  display: none;
+}
+.lia-painel {
+  position: fixed;
+  right: 1rem;
+  bottom: 11rem;
+  z-index: 50;
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: 60vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 1.25rem;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+.lia-painel > p {
+  margin: 0.5rem 0 1rem;
+}
+.lia-pergunta {
+  margin-top: 0.5rem;
+  border-radius: 1rem;
+  background: var(--secondary);
+  padding: 0.75rem 1rem;
+}
+.lia-pergunta summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 600;
+}
+.lia-pergunta p {
+  margin-top: 0.5rem;
+}
+@media (min-width: 64rem) {
+  .lia-painel {
+    right: 2rem;
+    bottom: 7rem;
+  }
+}
+
+/* Vagas: filtro por modelo, salvar e remover. */
+.filtro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.filtro label:has(:checked) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+body:has(#modelo-presencial:checked) .vaga:not(.presencial),
+body:has(#modelo-hibrido:checked) .vaga:not(.hibrido),
+article:has(.remover:checked) {
+  display: none;
+}
+.salvar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.salvar:has(:checked) .nao-salva,
+.salvar:not(:has(:checked)) .salva {
+  display: none;
+}
+
+/* Conforto e acesso: valem na página em que foram marcados. */
+html:has(#texto-grande:checked) {
+  font-size: 125%;
+}
+html:has(#texto-grande:checked) body {
+  font-size: 22.5px;
+}
+html:has(#font-scale [value="1.125"]:checked) {
+  font-size: 112.5%;
+}
+html:has(#font-scale [value="1.25"]:checked) {
+  font-size: 125%;
+}
+.excluir > summary {
+  cursor: pointer;
+}
+
+/* Espaço no fim da página para o botão da Lia não cobrir o conteúdo. */
+@media (min-width: 64rem) {
+  .lg\:pl-72 > main {
+    padding-bottom: 8rem;
+  }
+}

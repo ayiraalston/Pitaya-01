@@ -1,0 +1,228 @@
+/* Estilos de cadastro.html (e das versões em inglês). Cores, fontes e botões ficam em global.css. */
+@layer utilities {
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .my-5 {
+    margin-block: 1.25rem;
+  }
+  .mb-2 {
+    margin-bottom: 0.5rem;
+  }
+  .mb-6 {
+    margin-bottom: 1.5rem;
+  }
+  .ml-1 {
+    margin-left: 0.25rem;
+  }
+  .mt-0\.5 {
+    margin-top: 0.125rem;
+  }
+  .mt-1 {
+    margin-top: 0.25rem;
+  }
+  .mt-2 {
+    margin-top: 0.5rem;
+  }
+  .mt-3 {
+    margin-top: 0.75rem;
+  }
+  .mt-5 {
+    margin-top: 1.25rem;
+  }
+  .mt-6 {
+    margin-top: 1.5rem;
+  }
+  .mt-7 {
+    margin-top: 1.75rem;
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .size-12 {
+    width: 3rem;
+    height: 3rem;
+  }
+  .size-4 {
+    width: 1rem;
+    height: 1rem;
+  }
+  .size-5 {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .size-\[18px\] {
+    width: 18px;
+    height: 18px;
+  }
+  .h-px {
+    height: 1px;
+  }
+  .\!min-h-11 {
+    min-height: 2.75rem !important;
+  }
+  .\!min-h-13 {
+    min-height: 3.25rem !important;
+  }
+  .min-h-12 {
+    min-height: 3rem;
+  }
+  .min-h-13 {
+    min-height: 3.25rem;
+  }
+  .min-h-14 {
+    min-height: 3.5rem;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-2xl {
+    max-width: 42rem;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-2 {
+    gap: 0.5rem;
+  }
+  .gap-3 {
+    gap: 0.75rem;
+  }
+  :where(.space-y-4 > :not(:last-child)) {
+    margin-bottom: 1rem;
+  }
+  .rounded-2xl {
+    border-radius: calc(var(--radius) + 8px);
+  }
+  .rounded-full {
+    border-radius: 9999px;
+  }
+  .border {
+    border-width: 1px;
+  }
+  .border-\[\#747775\] {
+    border-color: #747775;
+  }
+  .bg-background {
+    background-color: var(--background);
+  }
+  .bg-border {
+    background-color: var(--border);
+  }
+  .bg-white {
+    background-color: #fff;
+  }
+  .object-contain {
+    object-fit: contain;
+  }
+  .p-4 {
+    padding: 1rem;
+  }
+  .p-6 {
+    padding: 1.5rem;
+  }
+  .\!px-3 {
+    padding-inline: 0.75rem !important;
+  }
+  .px-4 {
+    padding-inline: 1rem;
+  }
+  .py-6 {
+    padding-block: 1.5rem;
+  }
+  .text-center {
+    text-align: center;
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .text-3xl {
+    font-size: 1.875rem;
+    line-height: var(--leading, 1.2);
+  }
+  .text-4xl {
+    font-size: 2.25rem;
+    line-height: var(--leading, calc(2.5 / 2.25));
+  }
+  .text-sm {
+    font-size: 0.875rem;
+    line-height: var(--leading, calc(1.25 / 0.875));
+  }
+  .text-xs {
+    font-size: 0.75rem;
+    line-height: var(--leading, calc(1 / 0.75));
+  }
+  .font-bold {
+    font-weight: 700;
+  }
+  .font-medium {
+    font-weight: 500;
+  }
+  .font-semibold {
+    font-weight: 600;
+  }
+  .tracking-tight {
+    letter-spacing: -0.025em;
+  }
+  .tracking-widest {
+    letter-spacing: 0.1em;
+  }
+  .text-\[\#1F1F1F\] {
+    color: #1F1F1F;
+  }
+  .text-muted-foreground {
+    color: var(--muted-foreground);
+  }
+  .text-pitaya {
+    color: var(--pitaya);
+  }
+  .text-primary {
+    color: var(--primary);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  @media (min-width: 40rem) {
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm\:p-9 {
+      padding: 2.25rem;
+    }
+  }
+}
+
+/* Escreva abaixo as regras só desta página. Elas valem mais que as classes acima. */
