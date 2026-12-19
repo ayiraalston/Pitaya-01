@@ -7,6 +7,10 @@ const { randomUUID } = require("node:crypto");
 const content = require("./content.js");
 const check = require("./check.js");
 const ai = require("./ai.js");
+const aiCache = require("./ai-cache.js");
+const aiMetering = require("./ai-metering.js");
+const aiPrivacy = require("./ai-privacy.js");
+const aiPathway = require("./ai-pathway.js");
 const grading = require("./grading.js");
 const engine = require("./engine.js");
 
@@ -379,6 +383,8 @@ async function generateLearningPath(input, { supabase, userId }) {
     ),
   ]);
   const pathway = engine.inferPathway(answers);
+  const safeCompetencies = aiPrivacy.sanitizeCompetencyRows(competencies);
+  const fallbackLessonIds = engine.recommendLessons(fallbackPaths[pathway], answers);
   const allowed = content.lessonBlueprints.map((item) => item.id);
   let result = {
     pathwayType: pathway,
@@ -390,14 +396,17 @@ async function generateLearningPath(input, { supabase, userId }) {
     summary:
       "Uma sequência curta que aproveita sua experiência e desenvolve as competências digitais mais relevantes para seus objetivos.",
     summaryEn: SUMMARY_EN,
-    lessonIds: engine.recommendLessons(fallbackPaths[pathway], answers),
+    lessonIds: fallbackLessonIds,
   };
   let aiGenerated = false;
   try {
     const text = { type: "string" };
-    result = await ai.generateStructured({
+    const proposed = await ai.generateStructured({
+      feature: "generateLearningPath",
+      actorKey: userId,
+      aiEnabledOverride: input && input.noAi === true ? false : undefined,
       instructions: ai.educatorInstructions,
-      input: `Create a personalized learning pathway in Brazilian Portuguese and English. Choose only from these approved lesson IDs: ${allowed.join(", ")}. The pathway types are career_specific, general_readiness, or rapid_upskilling. Select 3 to 4 lessons. Do not repeat demonstrated skills unless needed as a prerequisite. Learner questionnaire: ${JSON.stringify(answersForAi(answers))}. Competency evidence: ${JSON.stringify(competencies)}. Return pathwayType, lessonIds, Portuguese title and summary, plus faithful English titleEn and summaryEn translations.`,
+      input: `Create a personalized learning pathway in Brazilian Portuguese and English. Choose only from these approved lesson IDs: ${allowed.join(", ")}. The pathway types are career_specific, general_readiness, or rapid_upskilling. Select 3 to 4 lessons. Do not repeat demonstrated skills unless needed as a prerequisite. Learner questionnaire: ${JSON.stringify(answersForAi(answers))}. Competency evidence: ${JSON.stringify(safeCompetencies)}. Return pathwayType, lessonIds, Portuguese title and summary, plus faithful English titleEn and summaryEn translations.`,
       schema: {
         type: "object",
         properties: {
@@ -420,6 +429,12 @@ async function generateLearningPath(input, { supabase, userId }) {
         additionalProperties: false,
       },
     });
+    const validated = aiPathway.validateAndRepairPathway(
+      proposed.lessonIds,
+      safeCompetencies,
+      fallbackLessonIds,
+    );
+    result = { ...proposed, lessonIds: validated.lessonIds };
     aiGenerated = true;
   } catch (error) {
     console.error("Reviewed pathway used instead of AI:", error.message);
@@ -536,35 +551,57 @@ async function getOrCreateLesson(input, { supabase, userId }) {
     demonstrationStepsEn: stepsEn,
   };
   let aiGenerated = false;
-  try {
-    const preferences = { time: answers.q10, style: answers.q11, goals: answers.q7 };
-    const text = { type: "string" };
-    const steps = { type: "array", items: text, minItems: 2, maxItems: 4 };
-    const properties = {
-      title: text,
-      titleEn: text,
-      objective: text,
-      objectiveEn: text,
-      relevance: text,
-      relevanceEn: text,
-      explanation: text,
-      explanationEn: text,
-      demonstrationSteps: steps,
-      demonstrationStepsEn: steps,
-    };
-    generated = await ai.generateStructured({
-      instructions: ai.educatorInstructions,
-      input: `Create the explanatory part of one lesson in Brazilian Portuguese with faithful English translations. Approved competency: ${JSON.stringify(competency)}. Reviewed lesson titles: ${blueprint.title.pt} / ${blueprint.title.en}. Approved objectives: ${objective.pt} / ${objective.en}. Official reference: ${competency.sourceLabel} ${competency.sourceUrl}. Learning preferences: ${JSON.stringify(preferences)}. Do not create question answers or controls. Return title, objective, relevance, explanation and 2-4 demonstrationSteps in Portuguese, plus matching titleEn, objectiveEn, relevanceEn, explanationEn and demonstrationStepsEn in English.`,
-      schema: {
-        type: "object",
-        properties,
-        required: Object.keys(properties),
-        additionalProperties: false,
-      },
+  const preferences = { time: answers.q10, style: answers.q11, goals: answers.q7 };
+  const cacheKey = aiCache.lessonCacheKey({
+    competencyId: competency.id,
+    curriculumVersion: competency.curriculumVersion,
+    preferences,
+  });
+  const cachedLesson =
+    input && input.noAi === true ? null : aiCache.getCached(cacheKey);
+  if (cachedLesson) {
+    aiMetering.recordAiUsage({
+      feature: "getOrCreateLesson",
+      actorKey: userId,
+      success: true,
+      cacheHit: true,
     });
+    generated = cachedLesson;
     aiGenerated = true;
-  } catch (error) {
-    console.error("Reviewed lesson used instead of AI:", error.message);
+  } else {
+    try {
+      const text = { type: "string" };
+      const steps = { type: "array", items: text, minItems: 2, maxItems: 4 };
+      const properties = {
+        title: text,
+        titleEn: text,
+        objective: text,
+        objectiveEn: text,
+        relevance: text,
+        relevanceEn: text,
+        explanation: text,
+        explanationEn: text,
+        demonstrationSteps: steps,
+        demonstrationStepsEn: steps,
+      };
+      generated = await ai.generateStructured({
+        feature: "getOrCreateLesson",
+        actorKey: userId,
+        aiEnabledOverride: input && input.noAi === true ? false : undefined,
+        instructions: ai.educatorInstructions,
+        input: `Create the explanatory part of one lesson in Brazilian Portuguese with faithful English translations. Approved competency: ${JSON.stringify(competency)}. Reviewed lesson titles: ${blueprint.title.pt} / ${blueprint.title.en}. Approved objectives: ${objective.pt} / ${objective.en}. Official reference: ${competency.sourceLabel} ${competency.sourceUrl}. Learning preferences: ${JSON.stringify(preferences)}. Do not create question answers or controls. Return title, objective, relevance, explanation and 2-4 demonstrationSteps in Portuguese, plus matching titleEn, objectiveEn, relevanceEn, explanationEn and demonstrationStepsEn in English.`,
+        schema: {
+          type: "object",
+          properties,
+          required: Object.keys(properties),
+          additionalProperties: false,
+        },
+      });
+      aiCache.setCached(cacheKey, generated);
+      aiGenerated = true;
+    } catch (error) {
+      console.error("Reviewed lesson used instead of AI:", error.message);
+    }
   }
   const lesson = await must(
     supabase
@@ -725,8 +762,17 @@ function companionInput(input) {
     language: check.oneOf(input.language, "language", ["pt", "en"]),
   };
 }
-const askCompanion = async (input) => ai.generateCompanionGuidance(companionInput(input), false);
-const askDemoCompanion = async (input) => ai.generateCompanionGuidance(companionInput(input), true);
+const askCompanion = async (input, { userId } = {}) =>
+  ai.generateCompanionGuidance(companionInput(input), false, {
+    actorKey: userId || "account",
+    aiEnabledOverride: input && input.noAi === true ? false : undefined,
+  });
+const askDemoCompanion = async (input) =>
+  ai.generateCompanionGuidance(companionInput(input), true, {
+    actorKey: "demo",
+    aiEnabledOverride: input && input.noAi === true ? false : undefined,
+  });
+const getAiUsageSummary = async () => aiMetering.getAiUsageSummary();
 
 module.exports = {
   publicFunctions: { verifyCredential, askDemoCompanion },
@@ -749,5 +795,6 @@ module.exports = {
     getAssessment,
     submitAssessment,
     askCompanion,
+    getAiUsageSummary,
   },
 };
