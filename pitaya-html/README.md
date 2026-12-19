@@ -41,6 +41,24 @@ O arquivo JS da página devolve valores, e o HTML diz onde eles entram:
 Para mudar o visual, escreva CSS comum no fim do arquivo CSS da página. Uma classe nova no HTML só
 funciona se existir em `global.css` ou no CSS dessa página.
 
+## Perguntas, áudio e voz
+
+- **Questionário inicial:** 6 perguntas em `js/data/content.js` (`stage: "onboarding"`). As opcionais
+  (`stage: "profile"`) ficam no Perfil e não mudam a trilha.
+- **Regra das lições recomendadas:** `recommendLessons` em `server/engine.js`.
+- **Limite de texto:** cada pergunta tem no máximo 20 palavras nos dois idiomas. A situação vai em `context`.
+- **Imagens das perguntas:** desenhadas em HTML a partir de `pictures`, em `js/data/content.js`.
+- **Voz:** o microfone só liga depois do “Sim” em cada página. O navegador pode enviar o som ao serviço
+  de voz dele. O Pitaya não grava nem envia o áudio. A resposta falada só marca uma opção.
+
+Testes (não usam internet nem dados reais):
+
+```sh
+cd server
+npm install
+npm test
+```
+
 ## Ligar as páginas com conta
 
 Requer Node.js 22.9 ou mais novo e o mesmo projeto Supabase do app original.

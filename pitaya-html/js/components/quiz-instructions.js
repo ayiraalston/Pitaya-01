@@ -19,7 +19,7 @@
             <p data-text="text"></p>
           </li>
         </ol>
-        <p class="mt-8 text-lg font-semibold text-primary" data-en="There is no timer. Take your time and start when you are ready.">Sem cronômetro. Leia com calma e comece quando estiver pronto.</p>
+        <p class="mt-8 text-lg font-semibold text-primary" data-en="There is no time limit.">Não há limite de tempo.</p>
         <button class="button-main mt-8 w-full sm:w-auto" type="button" data-bind="onclick:start"><span data-en="I understand, start quiz">Entendi, começar quiz</span><svg data-icon="arrow-right" class="size-5"></svg></button>
       </div>
     </dialog>`,
@@ -27,12 +27,12 @@
       start: onStart,
       steps: [
         t(
-          "Leia a pergunta e observe a imagem, quando houver. Você pode usar o botão de áudio para ouvir a pergunta e as respostas.",
-          "Read the question and look at the picture, if there is one. You can use the audio button to hear the question and answers.",
+          "Leia a pergunta e veja a imagem, se houver. Toque em “Ouvir” para escutar a pergunta e as respostas.",
+          "Read the question and look at the picture, if there is one. Press “Listen” to hear the question and answers.",
         ),
         t(
-          "Toque ou clique em uma resposta. Sua escolha ficará destacada. Você pode mudar de ideia antes de continuar.",
-          "Tap or click one answer. Your choice will be highlighted. You can change your mind before continuing.",
+          "Toque ou clique em uma resposta. Você pode trocar a resposta antes de continuar.",
+          "Tap or click one answer. You can change your answer before you continue.",
         ),
         t(
           `Pressione “${continueLabel}” para ir à próxima pergunta. Se não souber, escolha “Ainda não sei”.`,

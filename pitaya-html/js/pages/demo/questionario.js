@@ -1,30 +1,45 @@
-// Step 1: Marlene's answers, already filled in.
-const marlene = {
-  q1: ["return"],
-  q2: ["unemployed"],
-  q3: ["one-month"],
-  q4: ["admin", "finance"],
-  q5: ["finance-assistant"],
-  q6: ["email", "excel"],
-  q7: ["excel"],
-  q8: ["phone", "laptop"],
-  q9: ["wifi"],
-  q10: ["15"],
-  q11: ["combined"],
-  q12: ["stable", "predictable"],
-  q13: ["perus"],
-  q14: ["later"],
-};
-
+// Step 1: the onboarding questions with Marlene's answers already selected. Nothing is saved.
 Pitaya.page({
-  setup: () => () => ({
-    answers: PitayaData.questionnaireQuestions.map((question) => ({
-      key: question.id,
-      question: Pitaya.local(question.title),
-      answer: question.options
-        .filter((option) => (marlene[question.id] || []).includes(option.id))
-        .map((option) => Pitaya.local(option.label))
-        .join(" · "),
-    })),
-  }),
+  setup(ctx) {
+    const { t } = Pitaya;
+    const questions = PitayaData.onboardingQuestions;
+    const answers = {
+      q1: ["return"],
+      q4: ["admin", "finance"],
+      q5: ["finance-assistant"],
+      q6: ["excel", "email"],
+      q7: ["excel"],
+      q11: ["combined"],
+    };
+    let index = 0;
+
+    function show(number) {
+      Pitaya.stopSpeaking();
+      if (number === questions.length) return Pitaya.go("diagnostico.html");
+      index = number;
+      ctx.update();
+    }
+
+    return () => {
+      const question = questions[index];
+      return {
+        question,
+        selected: answers[question.id],
+        choose: (ids) => {
+          answers[question.id] = ids;
+          ctx.update();
+        },
+        number: index + 1,
+        total: questions.length,
+        first: index === 0,
+        cannotContinue: answers[question.id].length === 0,
+        back: () => show(index - 1),
+        next: () => show(index + 1),
+        nextLabel:
+          index === questions.length - 1
+            ? t("Ir ao diagnóstico", "Go to the diagnostic")
+            : t("Próxima pergunta", "Next question"),
+      };
+    };
+  },
 });

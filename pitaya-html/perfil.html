@@ -87,6 +87,20 @@
           <p data-if="failed" class="mt-3 text-destructive" role="alert" data-en="Could not save. Please try again.">Não foi possível salvar. Tente novamente.</p>
         </form>
         <section class="card-botanical mt-6 p-6 sm:p-8">
+          <h2 class="text-2xl text-primary" data-en="Optional details">Detalhes opcionais</h2>
+          <p class="mt-2 text-muted-foreground" data-en="Answer only what you want. These answers never choose your pathway or your score.">Responda só o que quiser. Estas respostas nunca escolhem sua trilha nem sua nota.</p>
+          <p class="mt-2 text-muted-foreground" data-en="When you want to work, your devices and your daily time may go to the AI to adjust lesson examples. The other answers do not.">Quando você quer trabalhar, seus aparelhos e seu tempo por dia podem ir à IA para ajustar exemplos das lições. As outras respostas não.</p>
+          <div class="mt-4 space-y-3">
+            <details data-each="details" class="profile-detail">
+              <summary><strong data-text="title"></strong><span data-text="answer"></span></summary>
+              <div data-component="choice-question" data-props="question:question selected:selected onChange:choose compact:compact"></div>
+            </details>
+          </div>
+          <button class="button-main mt-7" type="button" data-bind="disabled:savingDetails onclick:saveDetails" data-text="detailsLabel"></button>
+          <p data-if="detailsSaved" class="mt-3 text-success-foreground" role="status" data-en="Details saved.">Detalhes salvos.</p>
+          <p data-if="detailsFailed" class="mt-3 text-destructive" role="alert" data-en="Could not save. Please try again.">Não foi possível salvar. Tente novamente.</p>
+        </section>
+        <section class="card-botanical mt-6 p-6 sm:p-8">
           <div class="flex items-start gap-3">
             <svg data-icon="message-warning" class="mt-1 size-6 text-pitaya"></svg>
             <div>
@@ -118,8 +132,11 @@
     <script src="js/core/api.js"></script>
     <script src="js/data/workplace-lessons.js"></script>
     <script src="js/data/content.js"></script>
+    <script src="js/data/spoken-answers.js"></script>
     <script src="js/data/companion-help.js"></script>
     <script src="js/components/companion.js"></script>
+    <script src="js/components/voice.js"></script>
+    <script src="js/components/choice-question.js"></script>
     <script src="js/components/app-shell.js"></script>
     <script src="js/pages/perfil.js"></script>
   </body>

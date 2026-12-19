@@ -488,3 +488,20 @@
 }
 
 /* Add your own rules for this page below. They win over the classes above. */
+.profile-detail {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+}
+.profile-detail > summary {
+  min-height: 3.5rem;
+  cursor: pointer;
+  padding: 1rem;
+}
+.profile-detail > summary > span {
+  display: block;
+  color: var(--muted-foreground);
+}
+.profile-detail > div {
+  padding: 0 1rem 1rem;
+}

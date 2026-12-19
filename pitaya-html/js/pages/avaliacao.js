@@ -46,8 +46,8 @@ Pitaya.page({
                 "You reached 80% and earned an internal Pitaya knowledge microcredential. It is not official certification or practical mastery.",
               )
             : t(
-                "Não houve penalidade. Revise a lição e refaça a avaliação quando estiver pronta(o).",
-                "There is no penalty. Review the lesson and retake the assessment when ready.",
+                "Não houve penalidade. Revise a lição e refaça a avaliação quando quiser.",
+                "There is no penalty. Review the lesson and retake the assessment whenever you like.",
               ),
           hasCredential: result.passed && Boolean(result.credentialId),
           credentialUrl: Pitaya.url("credencial.html", { id: result.credentialId }),

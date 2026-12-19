@@ -22,8 +22,8 @@
       <div data-if="instructions" data-component="quiz-instructions" data-props="onStart:start continueLabel:continueLabel"></div>
       <div data-if="finished" class="card-botanical mx-auto max-w-3xl p-8 text-center">
         <div data-component="plant" data-props="stage=2" class="mx-auto w-40"></div>
-        <h1 class="text-4xl text-primary" data-en="You already have strong roots.">Você já tem raízes fortes.</h1>
-        <p class="mt-3 text-muted-foreground" data-en="We found strengths to value and opportunities to practise. This demo gives no failing grade.">Encontramos conhecimentos para valorizar e oportunidades para praticar. Este exemplo não emite nota de fracasso.</p>
+        <h1 class="text-4xl text-primary" data-en="Your starting point">Seu ponto de partida</h1>
+        <p class="mt-3 text-muted-foreground" data-en="This shows what you know now and what you can practise. It is not a grade.">Isto mostra o que você sabe agora e o que pode praticar. Não é uma nota.</p>
         <p class="mt-4 font-bold"><span data-text="correct"></span> / <span data-text="total"></span> <span data-en="matching answers in this example">respostas correspondentes neste exemplo</span></p>
         <a class="button-main mt-6" href="inicio.html"><span data-en="View personalized pathway">Ver trilha personalizada</span><svg data-icon="arrow-right" class="size-5"></svg></a>
       </div>
@@ -46,8 +46,10 @@
     <script src="../js/core/api.js"></script>
     <script src="../js/data/workplace-lessons.js"></script>
     <script src="../js/data/content.js"></script>
+    <script src="../js/data/spoken-answers.js"></script>
     <script src="../js/data/companion-help.js"></script>
     <script src="../js/components/companion.js"></script>
+    <script src="../js/components/voice.js"></script>
     <script src="../js/components/visual-question.js"></script>
     <script src="../js/components/quiz-instructions.js"></script>
     <script src="../js/components/plant.js"></script>

@@ -2,7 +2,7 @@
 // Props: question, selected, onSelect, disabled.
 (function () {
   "use strict";
-  const { t, local, speak, component, prefs } = window.Pitaya;
+  const { t, local, component, prefs } = window.Pitaya;
 
   // ---- Zoom: buttons, Ctrl/trackpad wheel, pinch and drag ----
   const MAX = 2.5;
@@ -123,10 +123,11 @@
     template: `
     <div class="space-y-5" data-question>
       <div class="flex items-start justify-between gap-3">
-        <p class="max-w-3xl text-xl font-semibold leading-relaxed" data-text="prompt"></p>
-        <button class="button-secondary shrink-0 !min-h-12 !px-3" type="button" aria-label="Ouvir pergunta e respostas" data-en-aria-label="Hear question and answers" data-bind="onclick:narrate">
-          <svg data-icon="volume" class="size-5"></svg>
-        </button>
+        <div>
+          <p data-if="context" class="question-context" data-text="context"></p>
+          <p class="max-w-3xl text-xl font-semibold leading-relaxed" data-text="prompt"></p>
+        </div>
+        <div data-component="listen-button" data-props="text:spoken"></div>
       </div>
       <div data-if="hasVisual">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -153,40 +154,44 @@
                 <div class="relative aspect-[16/9] w-full min-w-[540px]">
                   <div data-if="isEmail" class="absolute inset-0 bg-card text-left text-foreground">
                     <div class="flex h-[12%] items-center justify-between border-b bg-secondary px-[4%]">
-                      <strong class="text-[clamp(10px,1.5vw,18px)]">Outlook · <span data-en="Inbox">Caixa de entrada</span></strong>
-                      <span class="text-[clamp(8px,1.1vw,14px)]" data-en="Demo account">Conta de demonstração</span>
+                      <strong class="training-text">Outlook · <span data-en="Inbox">Caixa de entrada</span></strong>
+                      <span class="training-text" data-en="Demo account">Conta de demonstração</span>
                     </div>
-                    <div class="absolute left-[17%] right-[6%] top-[17%] flex h-[14%] items-center justify-between text-[clamp(8px,1.25vw,16px)] font-semibold"><span data-en="Reply">Responder</span><span data-en="Forward">Encaminhar</span><span data-en="Delete">Excluir</span><span data-en="Archive">Arquivar</span></div>
-                    <div class="absolute left-[6%] right-[6%] top-[39%]">
-                      <p class="text-[clamp(9px,1.5vw,18px)] font-bold" data-en="Weekly planning">Planejamento da semana</p>
-                      <p class="mt-[2%] text-[clamp(8px,1.2vw,15px)] text-muted-foreground" data-en="From: Supervisor · To: Learner">De: Supervisor · Para: Pessoa aprendiz</p>
-                      <p class="mt-[4%] text-[clamp(8px,1.25vw,16px)]" data-en="Hello! Here is the plan for our conversation. This is a training example.">Olá! Segue o planejamento para nossa conversa. Este é um exemplo educacional.</p>
+                    <div class="absolute left-[17%] right-[6%] top-[17%] flex h-[14%] items-center justify-between training-text font-semibold"><span data-en="Reply">Responder</span><span data-en="Forward">Encaminhar</span><span data-en="Delete">Excluir</span><span data-en="Archive">Arquivar</span></div>
+                    <div class="absolute left-[6%] right-[6%]" style="top: 47%">
+                      <p class="training-text font-bold" data-en="Weekly planning">Planejamento da semana</p>
+                      <p class="mt-[2%] training-text text-muted-foreground" data-en="From: Supervisor · To: Learner">De: Supervisor · Para: Pessoa aprendiz</p>
+                      <p class="mt-[4%] training-text" data-en="Hello! Here is the plan for our conversation. This is a training example.">Olá! Segue o planejamento para nossa conversa. Este é um exemplo educacional.</p>
                     </div>
                   </div>
-                  <div data-if="isSpreadsheet" class="absolute inset-0 bg-card p-[4%] text-left text-[clamp(8px,1.3vw,16px)]">
-                    <div class="mb-[3%] font-bold" data-en="Spreadsheets · Sample expenses">Planilhas · Exemplo de despesas</div>
+                  <div data-if="isSpreadsheet" class="absolute inset-0 bg-card p-[4%] text-left training-text">
+                    <div class="font-bold" data-en="Spreadsheets · Sample expenses">Planilhas · Exemplo de despesas</div>
                     <div class="grid grid-cols-3 border-l border-t text-center">
-                      <span data-each="cells" class="border-b border-r p-[4%]" data-text="text"></span>
+                      <span data-each="cells" class="border-b border-r sheet-cell" data-text="text"></span>
                     </div>
-                    <div class="absolute bottom-[19%] left-[12%] right-[12%] flex justify-between font-mono text-[clamp(7px,1.15vw,14px)]"><span data-en="=SUM(B2:B5)">=SOMA(B2:B5)</span><span data-en="=AVERAGE(B2:B5)">=MÉDIA(B2:B5)</span><span data-en="=IF(B2:B5)">=SE(B2:B5)</span></div>
+                    <div class="absolute bottom-[19%] left-[12%] right-[12%] flex justify-between font-mono training-text"><span data-en="=SUM(B2:B5)">=SOMA(B2:B5)</span><span data-en="=AVERAGE(B2:B5)">=MÉDIA(B2:B5)</span><span data-en="=IF(B2:B5)">=SE(B2:B5)</span></div>
                   </div>
                   <div data-if="isDrive" class="absolute inset-0 bg-card p-[7%] text-left">
-                    <p class="text-[clamp(10px,1.6vw,20px)] font-bold" data-en="Share “Sample résumé.pdf”">Compartilhar “Currículo de exemplo.pdf”</p>
-                    <p class="mt-[2%] text-[clamp(8px,1.1vw,14px)] text-muted-foreground" data-en="Choose the access level">Escolha o nível de acesso</p>
-                    <div class="absolute left-[12%] right-[12%] top-[39%] flex justify-between text-[clamp(8px,1.3vw,16px)] font-semibold"><span data-en="Viewer">Leitor</span><span data-en="Commenter">Comentador</span><span data-en="Editor">Editor</span></div>
-                    <div class="absolute bottom-[10%] left-[30%] right-[30%] text-center text-[clamp(8px,1.2vw,15px)] text-muted-foreground" data-en="Cancel">Cancelar</div>
+                    <p class="training-text font-bold" data-en="Share “Sample résumé.pdf”">Compartilhar “Currículo de exemplo.pdf”</p>
+                    <p class="mt-[2%] training-text text-muted-foreground" data-en="Choose the access level">Escolha o nível de acesso</p>
+                    <div class="absolute left-[12%] right-[12%] top-[39%] flex justify-between training-text font-semibold"><span data-en="Viewer">Leitor</span><span data-en="Commenter">Comentador</span><span data-en="Editor">Editor</span></div>
+                    <div class="absolute bottom-[10%] left-[30%] right-[30%] text-center training-text text-muted-foreground" data-en="Cancel">Cancelar</div>
                   </div>
-                  <button data-each="hotspots" class="absolute flex size-[8%] min-h-8 min-w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-card font-bold shadow-lg transition" data-class="active ? bg-primary text-primary-foreground ring-4 ring-pitaya : bg-pitaya text-primary-foreground hover:bg-primary" type="button" data-bind="disabled:disabled onclick:choose aria-label:label aria-pressed:pressed style:position" data-text="id"></button>
+                  <div data-if="isPicture" class="training-picture">
+                    <div data-each="pictureItems" class="training-item" data-bind="class:className style:place"><svg data-each="icons" data-bind="data-icon:icon" data-icon="check"></svg><span data-text="label"></span></div>
+                  </div>
+                  <button data-each="hotspots" class="absolute flex size-[8%] training-marker -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-card font-bold shadow-lg transition" data-class="active ? bg-primary text-primary-foreground ring-4 ring-pitaya : bg-pitaya text-primary-foreground hover:bg-primary" type="button" data-bind="disabled:disabled onclick:choose aria-label:label aria-pressed:pressed style:position" data-text="id"></button>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <p class="mt-3 text-sm text-muted-foreground"><span data-text="visualDescription"></span> <span data-en="Action reference">Fonte das ações</span>: <a class="underline" target="_blank" rel="noreferrer" data-bind="href:sourceUrl" data-text="sourceName"></a>.</p>
+        <p class="mt-3 text-sm text-muted-foreground"><span data-text="visualDescription"></span> <span data-if="sourceUrl"><span data-en="Action reference">Fonte das ações</span>: <a class="underline" target="_blank" rel="noreferrer" data-bind="href:sourceUrl" data-text="sourceName"></a>.</span></p>
       </div>
       <div class="grid gap-3 sm:grid-cols-2" role="group" aria-label="Opções de resposta" data-en-aria-label="Answer options">
         <button data-each="options" class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold transition" data-class="active ? border-pitaya bg-secondary text-primary : border-border bg-card hover:border-pitaya" type="button" data-bind="disabled:disabled onclick:choose aria-pressed:pressed"><span class="flex size-9 shrink-0 items-center justify-center rounded-full" data-class="active ? bg-primary text-primary-foreground : bg-secondary text-primary" data-text="id"></span><span data-text="label"></span></button>
       </div>
+      <div data-component="voice-answer" data-props="name:key options:spokenOptions onPick:pick disabled:disabled"></div>
     </div>`,
     data: ({ question, selected, onSelect, disabled }) => {
       const { visual } = question;
@@ -203,17 +208,35 @@
         disabled: Boolean(disabled),
         prompt: local(question.prompt),
         options: question.options.map(option),
-        narrate: () =>
-          speak(
-            `${local(question.prompt)} ${question.options
-              .map((item) => `${item.id}. ${local(item.label)}`)
-              .join(". ")}`,
-          ),
+        context: local(question.context),
+        // Read aloud: situation, question, picture description and answers.
+        spoken: [
+          local(question.context),
+          local(question.prompt),
+          visual ? `${t("Imagem:", "Picture:")} ${local(visual.alt)}` : "",
+          ...question.options.map((item) => `${item.id}: ${local(item.label).replace(/\.?$/, ".")}`),
+        ]
+          .filter(Boolean)
+          .join(" "),
+        spokenOptions: question.options.map((item) => ({
+          id: item.id,
+          letter: item.id,
+          label: local(item.label),
+        })),
+        pick: ([id]) => onSelect(id),
         hasVisual: Boolean(visual),
         ...(visual && {
           isEmail: visual.kind === "email",
           isSpreadsheet: visual.kind === "spreadsheet",
-          isDrive: visual.kind !== "email" && visual.kind !== "spreadsheet",
+          isDrive: visual.kind === "drive",
+          isPicture: visual.kind === "picture",
+          pictureItems: (visual.items || []).map((item, key) => ({
+            key,
+            className: `training-item tone-${item.tone}`,
+            place: `left: ${item.x}%; top: ${item.y}%; width: ${item.w}%`,
+            icons: item.icon ? [{ icon: item.icon }] : [],
+            label: local(item.text),
+          })),
           cells: sampleCells().map((text, key) => ({ key, text })),
           visualDescription: local(visual.alt),
           sourceUrl: visual.sourceUrl,

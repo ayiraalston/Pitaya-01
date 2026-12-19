@@ -39,7 +39,7 @@ const knownOptions = {
       question.options.map((option) => option.id),
     ]),
   ),
-  // Written by js/pages/triagem.js as "area:level".
+  // Saved as "area:level" by the old familiarity page. Question q6 replaced it; old answers still count.
   familiarity: ["documents", "spreadsheets", "files", "meetings"].flatMap((area) =>
     ["new", "some", "confident"].map((level) => `${area}:${level}`),
   ),

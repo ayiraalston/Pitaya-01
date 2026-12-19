@@ -18,6 +18,43 @@ function inferPathway(answers) {
   return "general";
 }
 
+// "What would you like to learn first?" (q7). Topics without a reviewed lesson keep the usual order.
+const topicLessons = {
+  email: "lesson-eml-forward",
+  excel: "lesson-xls-sum",
+  documents: "lesson-doc-pdf",
+  applications: "lesson-job-upload",
+  "customer-tech": "lesson-wpp-replies",
+};
+const JOB_LESSON = "lesson-job-upload";
+
+/** True when the learner has used at least one of the listed tools (q6). */
+const hasUsedTools = (answers) =>
+  (answers.q6 ?? []).some((item) => !["none", "unsure"].includes(item));
+
+/** Adjusts the reviewed lessons of a pathway to the onboarding answers: 3 or 4 lessons, no repeats.
+ * Uses only goals (q1), tools already used (q6) and the first topic (q7). */
+function recommendLessons(pathLessons, answers) {
+  const goals = answers.q1 ?? [];
+  const topic = topicLessons[(answers.q7 ?? [])[0]];
+  const newToTools = (answers.q6 ?? []).length > 0 && !hasUsedTools(answers);
+  const notLookingForJobs =
+    goals.length > 0 && goals.every((goal) => ["current-job", "business"].includes(goal));
+  const wanted = [
+    newToTools && "lesson-eml-forward", // Email comes before spreadsheets for people new to the tools.
+    topic,
+    goals.includes("business") && "lesson-wpp-replies",
+    ...pathLessons.filter((id) => !(notLookingForJobs && id === JOB_LESSON)),
+  ];
+  const lessons = [...new Set(wanted.filter(Boolean))];
+  for (const id of ["lesson-eml-forward", "lesson-doc-pdf"])
+    if (lessons.length < 3 && !lessons.includes(id)) lessons.push(id);
+  const chosen = lessons.slice(0, 4);
+  // The résumé lesson stays in the pathway of everyone who may be looking for a job.
+  if (!notLookingForJobs && !chosen.includes(JOB_LESSON)) chosen[3] = JOB_LESSON;
+  return chosen;
+}
+
 function buildDiagnosticQueue(pathway, familiar = false) {
   const foundation = familiar
     ? ["DIG-03-Q001", "EML-03-Q001", "SEC-01-Q001", "CLD-04-Q001", "JOB-04-Q001", "SEC-05-Q001"]
@@ -76,4 +113,4 @@ function knowledgeState(evidenceCount, correctCount) {
   return "foundational";
 }
 
-module.exports = { inferPathway, buildDiagnosticQueue, adaptDiagnosticQueue, gradeAnswers, knowledgeState };
+module.exports = { inferPathway, hasUsedTools, recommendLessons, buildDiagnosticQueue, adaptDiagnosticQueue, gradeAnswers, knowledgeState };

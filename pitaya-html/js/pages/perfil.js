@@ -1,9 +1,9 @@
-// Profile, accessibility, content feedback and account deletion.
+// Profile, accessibility, optional details, content feedback and account deletion.
 Pitaya.page({
   account: true,
   load: () => Pitaya.api("getBootstrap"),
   setup(ctx, data) {
-    const { t, api, prefs, setPreferences } = Pitaya;
+    const { t, local, api, prefs, setPreferences } = Pitaya;
     const profile = data.profile || { preferredName: "", ageRange: "" };
     let name = profile.preferredName;
     let age = profile.ageRange || "";
@@ -11,6 +11,38 @@ Pitaya.page({
     let feedback = "";
     let feedbackSent = false;
     const sending = { update: () => ctx.update() }; // Feedback has its own busy state.
+
+    // Optional questions: each one opens on its own, and choosing the same answer again clears it.
+    const details = { ...data.questionnaire };
+    const savingDetails = { update: () => ctx.update() };
+    let detailsSaved = false;
+    async function saveDetails() {
+      detailsSaved = false;
+      const answers = Object.fromEntries(
+        PitayaData.profileQuestions.map(({ id }) => [id, details[id] || []]),
+      );
+      detailsSaved = await Pitaya.run(savingDetails, () => api("saveProfileAnswers", { answers }));
+      ctx.update();
+    }
+    const detailView = (question) => {
+      const selected = details[question.id] || [];
+      const labels = question.options.filter((option) => selected.includes(option.id));
+      return {
+        key: question.id,
+        question,
+        selected,
+        compact: true,
+        title: local(question.title),
+        answer: labels.length
+          ? labels.map((option) => local(option.label)).join(", ")
+          : t("Sem resposta", "No answer"),
+        choose: (ids) => {
+          details[question.id] = ids;
+          detailsSaved = false;
+          ctx.update();
+        },
+      };
+    };
 
     async function save(event) {
       event.preventDefault();
@@ -84,6 +116,14 @@ Pitaya.page({
       saveLabel: ctx.busy
         ? t("Salvando…", "Saving…")
         : t("Salvar preferências", "Save preferences"),
+      details: PitayaData.profileQuestions.map(detailView),
+      saveDetails,
+      savingDetails: savingDetails.busy,
+      detailsSaved,
+      detailsFailed: savingDetails.failed,
+      detailsLabel: savingDetails.busy
+        ? t("Salvando…", "Saving…")
+        : t("Salvar detalhes", "Save details"),
       feedback,
       setFeedback: (event) => (feedback = event.target.value),
       sendFeedback,

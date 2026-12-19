@@ -113,6 +113,20 @@ async function saveQuestionnaire(input, { supabase, userId }) {
   return { success: true };
 }
 
+/** Optional profile answers. Other answers and the onboarding step stay as they are. */
+async function saveProfileAnswers(input, { supabase, userId }) {
+  const sent = check.answers(input.answers);
+  const optional = content.profileQuestions.map((question) => question.id);
+  const answers = await readAnswers(supabase, userId);
+  for (const id of optional) if (sent[id]) answers[id] = sent[id];
+  await must(
+    supabase
+      .from("questionnaire_responses")
+      .upsert({ user_id: userId, answers, updated_at: now() }),
+  );
+  return { success: true };
+}
+
 async function updateAccessibility(input, { supabase, userId }) {
   const update = {
     accessibility: check.record(
@@ -206,7 +220,7 @@ async function getOrStartDiagnostic(input, { supabase, userId }) {
   const answers = await readAnswers(supabase, userId);
   const pathway = engine.inferPathway(answers);
   const familiar =
-    (answers.q6 || []).some((item) => !["none", "unsure"].includes(item)) ||
+    engine.hasUsedTools(answers) ||
     (answers.familiarity || []).some((item) => item.endsWith(":confident"));
   const attempt = await must(
     supabase
@@ -376,7 +390,7 @@ async function generateLearningPath(input, { supabase, userId }) {
     summary:
       "Uma sequência curta que aproveita sua experiência e desenvolve as competências digitais mais relevantes para seus objetivos.",
     summaryEn: SUMMARY_EN,
-    lessonIds: fallbackPaths[pathway],
+    lessonIds: engine.recommendLessons(fallbackPaths[pathway], answers),
   };
   let aiGenerated = false;
   try {
@@ -720,6 +734,7 @@ module.exports = {
     ensureProfile,
     getBootstrap,
     saveQuestionnaire,
+    saveProfileAnswers,
     updateAccessibility,
     submitFeedback,
     deleteOwnAccount,
