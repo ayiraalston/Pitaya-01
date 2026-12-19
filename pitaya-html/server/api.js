@@ -347,6 +347,13 @@ function pathView(path) {
   };
 }
 
+// The only answers the AI sees: goal, timing, experience, interests, tools, topics, devices,
+// daily time, learning style and digital familiarity. Employment situation, internet access,
+// work conditions, location and accessibility needs stay on the server.
+const AI_QUESTIONS = ["q1", "q3", "q4", "q5", "q6", "q7", "q8", "q10", "q11", "familiarity"];
+const answersForAi = (answers) =>
+  Object.fromEntries(AI_QUESTIONS.filter((id) => answers[id]).map((id) => [id, answers[id]]));
+
 async function generateLearningPath(input, { supabase, userId }) {
   const [answers, competencies] = await Promise.all([
     readAnswers(supabase, userId),
@@ -376,7 +383,7 @@ async function generateLearningPath(input, { supabase, userId }) {
     const text = { type: "string" };
     result = await ai.generateStructured({
       instructions: ai.educatorInstructions,
-      input: `Create a personalized learning pathway in Brazilian Portuguese and English. Choose only from these approved lesson IDs: ${allowed.join(", ")}. The pathway types are career_specific, general_readiness, or rapid_upskilling. Select 3 to 4 lessons. Do not repeat demonstrated skills unless needed as a prerequisite. Learner questionnaire: ${JSON.stringify(answers)}. Competency evidence: ${JSON.stringify(competencies)}. Return pathwayType, lessonIds, Portuguese title and summary, plus faithful English titleEn and summaryEn translations.`,
+      input: `Create a personalized learning pathway in Brazilian Portuguese and English. Choose only from these approved lesson IDs: ${allowed.join(", ")}. The pathway types are career_specific, general_readiness, or rapid_upskilling. Select 3 to 4 lessons. Do not repeat demonstrated skills unless needed as a prerequisite. Learner questionnaire: ${JSON.stringify(answersForAi(answers))}. Competency evidence: ${JSON.stringify(competencies)}. Return pathwayType, lessonIds, Portuguese title and summary, plus faithful English titleEn and summaryEn translations.`,
       schema: {
         type: "object",
         properties: {

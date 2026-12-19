@@ -1,5 +1,6 @@
 // Small validators for data sent by the browser. Each returns the value or throws a 400 error.
 "use strict";
+const { questionnaireQuestions } = require("./content.js");
 
 function invalid(name) {
   return Object.assign(new Error(`Dado inválido: ${name}`), { status: 400 });
@@ -31,7 +32,27 @@ function record(value, name, test) {
 }
 const isTextList = (value) =>
   Array.isArray(value) && value.every((item) => typeof item === "string");
-const answers = (value) => record(value, "answers", isTextList);
+const knownOptions = {
+  ...Object.fromEntries(
+    questionnaireQuestions.map((question) => [
+      question.id,
+      question.options.map((option) => option.id),
+    ]),
+  ),
+  // Written by js/pages/triagem.js as "area:level".
+  familiarity: ["documents", "spreadsheets", "files", "meetings"].flatMap((area) =>
+    ["new", "some", "confident"].map((level) => `${area}:${level}`),
+  ),
+};
+/** Keeps only known questions and options, so age or typed text can never come in as an answer. */
+function answers(value) {
+  record(value, "answers", isTextList);
+  const known = {};
+  for (const id in knownOptions)
+    if (Object.hasOwn(value, id))
+      known[id] = value[id].filter((option) => knownOptions[id].includes(option));
+  return known;
+}
 /** Answers read from the database: anything unexpected becomes an empty questionnaire. */
 function storedAnswers(value) {
   try {
