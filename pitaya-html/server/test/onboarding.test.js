@@ -80,44 +80,33 @@ test("an optional single answer can be cleared", () => {
 
 // ---------- Recommendations ----------
 
-const finance = ["lesson-xls-sum", "lesson-xls-filter", "lesson-job-upload"];
-const general = ["lesson-eml-forward", "lesson-xls-sum", "lesson-doc-pdf", "lesson-job-upload"];
+const { buildPath } = require("../pathway.js");
 
-test("Marlene's answers keep the reviewed finance pathway", () => {
-  const answers = { q1: ["return"], q6: ["excel", "email"], q7: ["excel"] };
-  assert.deepEqual(engine.recommendLessons(finance, answers), finance);
-});
-test("goals, tools and the first topic change the recommended lessons", () => {
-  const lessons = (answers) => engine.recommendLessons(general, answers);
-  assert.deepEqual(lessons({}), general);
+test("goals and first topic guide recommendations without forcing a minimum length", () => {
+  const lessons = answers => buildPath(answers, []).lessonIds;
   assert.equal(lessons({ q7: ["documents"] })[0], "lesson-doc-pdf");
-  assert.deepEqual(lessons({ q7: ["recommend"] }), general);
   assert.ok(!lessons({ q1: ["current-job"] }).includes("lesson-job-upload"));
   assert.ok(lessons({ q1: ["business"] }).includes("lesson-wpp-replies"));
-  assert.equal(engine.recommendLessons(finance, { q6: ["none"] })[0], "lesson-eml-forward");
 });
-test("every combination gives 3 or 4 different approved lessons, with the résumé lesson for job seekers", () => {
-  const options = (id) => [undefined, ...onboardingQuestions.find((q) => q.id === id).options.map((o) => [o.id])];
-  const approved = content.lessonBlueprints.map((lesson) => lesson.id);
-  for (const path of [finance, general, ["lesson-wpp-replies", "lesson-eml-forward", "lesson-xls-sum", "lesson-job-upload"]])
+
+test("all career, goal and topic combinations use distinct approved lessons", () => {
+  const options = id => [undefined, ...onboardingQuestions.find(q => q.id === id).options.map(o => [o.id])];
+  for (const q5 of options("q5"))
     for (const q1 of options("q1"))
-      for (const q6 of options("q6"))
-        for (const q7 of options("q7")) {
-          const lessons = engine.recommendLessons(path, { q1, q6, q7 });
-          const name = JSON.stringify({ q1, q6, q7 });
-          assert.ok(lessons.length >= 3 && lessons.length <= 4, name);
-          assert.equal(new Set(lessons).size, lessons.length, name);
-          assert.ok(lessons.every((id) => approved.includes(id)), name);
-          if (!q1 || !["current-job", "business"].includes(q1[0]))
-            assert.ok(lessons.includes("lesson-job-upload"), name);
-        }
+      for (const q7 of options("q7")) {
+        const { lessonIds } = buildPath({ q1, q5, q7 }, []);
+        assert.equal(new Set(lessonIds).size, lessonIds.length);
+        assert.ok(lessonIds.every(id => content.getBlueprint(id)));
+        if (!q1 || !["current-job", "business"].includes(q1[0]))
+          assert.ok(lessonIds.includes("lesson-job-upload"));
+      }
 });
 test("profile answers never change the pathway or the lessons", () => {
   const answers = { q1: ["return"], q4: ["retail"], q5: ["retail"], q6: ["none"], q7: ["email"] };
   const more = Object.fromEntries(profileQuestions.map((q) => [q.id, q.options.map((o) => o.id)]));
   const both = { ...answers, ...more, age: ["70-plus"] };
   assert.equal(engine.inferPathway(both), engine.inferPathway(answers));
-  assert.deepEqual(engine.recommendLessons(general, both), engine.recommendLessons(general, answers));
+  assert.deepEqual(buildPath(both, []), buildPath(answers, []));
 });
 
 // ---------- Saving profile answers ----------

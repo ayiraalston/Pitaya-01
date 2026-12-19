@@ -32,7 +32,7 @@ const stages = {
     ),
 };
 
-/** The app's own pathway request plus one extra sentence. */
+/** Historical pathway benchmark plus one extra sentence. Production selection is deterministic. */
 function withNote(request, note) {
   const marker = " Competency evidence:";
   if (request.input.split(marker).length !== 2) throw new Error("The pathway request changed; review this test");

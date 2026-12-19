@@ -25,7 +25,7 @@
             <div>
               <p class="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-pitaya" data-en="Bud — Personalize">Botão — Personalizar</p>
               <h1 class="text-4xl text-primary sm:text-5xl" data-en="A pathway shaped around your experience">Uma trilha feita para sua experiência</h1>
-              <p class="mt-4 max-w-3xl text-lg text-muted-foreground" data-en="AI chooses only from reviewed competencies and lessons. You can learn at your own pace." data-description>A IA escolhe somente entre competências e lições revisadas. Você pode seguir no seu ritmo.</p>
+              <p class="mt-4 max-w-3xl text-lg text-muted-foreground" data-en="Your pathway skips skills you have already demonstrated. You can learn at your own pace." data-description>Sua trilha dispensa as competências que você já demonstrou. Você pode seguir no seu ritmo.</p>
             </div>
             <button class="button-secondary shrink-0 !min-h-12 !px-3" type="button" aria-label="Ouvir esta página" data-en-aria-label="Hear this page" data-bind="onclick:readPage">
               <svg data-icon="volume" class="size-5"></svg>
@@ -38,14 +38,14 @@
           <h2 class="mt-4 text-3xl text-primary" data-text="pathTitle"></h2>
           <p class="mt-3 text-muted-foreground" data-text="pathSummary"></p>
           <ol class="mt-6 space-y-3">
-            <li data-each="lessons" class="flex items-center gap-3 rounded-2xl bg-background p-4"><span class="flex size-9 items-center justify-center rounded-full bg-secondary font-bold text-primary" data-text="number"></span><span data-text="title"></span></li>
+            <li data-each="lessons" class="flex items-center gap-3 rounded-2xl bg-background p-4"><span class="flex size-9 items-center justify-center rounded-full bg-secondary font-bold text-primary" data-text="number"></span><div><span data-text="title"></span><p class="mt-3 text-muted-foreground"><strong data-en="Why this lesson?">Por que esta lição?</strong> <span data-text="why"></span></p></div></li>
           </ol>
           <a class="button-main mt-6" href="inicio.html"><span data-en="Go to my home">Ir para meu início</span><svg data-icon="arrow-right" class="size-5"></svg></a>
         </section>
         <section data-if="!hasPath" class="card-botanical mt-8 grid items-center gap-6 p-7 sm:grid-cols-[1fr_180px]">
           <div>
             <h2 class="text-3xl text-primary" data-en="Let’s turn your answers into next steps">Vamos transformar suas respostas em próximos passos</h2>
-            <p class="mt-3 text-muted-foreground" data-en="Your goals, diagnostic evidence, devices and preferences guide recommendations. Age and address never set difficulty.">Seus objetivos, evidências do diagnóstico, dispositivos e preferências orientam a recomendação. Idade e endereço não definem dificuldade.</p>
+            <p class="mt-3 text-muted-foreground" data-en="Your goals, experience and diagnostic results guide recommendations. Age and address never set difficulty.">Seus objetivos, sua experiência e os resultados do diagnóstico orientam a recomendação. Idade e endereço não definem dificuldade.</p>
             <button class="button-main mt-6" type="button" data-bind="disabled:busy onclick:generate"><svg data-icon="sparkles" class="size-5"></svg><span data-text="buttonLabel"></span></button>
             <p data-if="failed" class="mt-3 text-destructive" role="alert" data-en="We could not save it. Please try again.">Não foi possível salvar. Tente novamente.</p>
           </div>

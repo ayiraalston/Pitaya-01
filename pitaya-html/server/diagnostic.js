@@ -37,10 +37,23 @@ const questions = [
     [["17 caixas", "17 boxes"], ["7 caixas e alerta de reposição", "7 boxes and a restock alert"], ["12 caixas", "12 boxes"]], ["Sete está abaixo do mínimo.", "Seven is below the minimum."]),
 ];
 
-function buildQueue(pathway, career, familiar, random) {
-  const skills = new Set(["DIG-02", "DIG-03", "EML-03", "SEC-01", "SEC-05", "CLD-04", "JOB-04",
-    ...career.map(id => id.split("-Q")[0]),
-    ...competencies.filter(c => c.pathways.includes(pathway)).map(c => c.id)]);
+const careerSkills = {
+  administrative: ["XLS-03", "DOC-05", "VDO-02", "XLS-05"],
+  finance: ["XLS-03", "XLS-05", "ERP-01", "DOC-05"],
+  retail: ["WPP-03", "POS-03", "XLS-03", "INV-02"],
+  service: ["WPP-03", "CRM-01", "VDO-02", "EML-04"],
+  general: ["XLS-03", "DOC-05", "VDO-02", "EML-04"],
+};
+
+const foundation = ["DIG-02", "DIG-03", "EML-03", "SEC-01", "SEC-05", "CLD-04", "JOB-04"];
+
+function requiredSkills(pathway) {
+  return [...new Set([...foundation, ...(careerSkills[pathway] ?? careerSkills.general),
+    ...competencies.filter(c => c.pathways.includes(pathway)).map(c => c.id)])];
+}
+
+function buildQueue(pathway, familiar, random) {
+  const skills = requiredSkills(pathway);
   const first = familiar ? "SEC-05-Q001" : "DIG-02-Q001";
   const ids = [];
   for (const skill of skills) {
@@ -55,7 +68,7 @@ function buildQueue(pathway, career, familiar, random) {
   return [first, ...ids];
 }
 
-module.exports = { questions, buildQueue };
+module.exports = { questions, buildQueue, requiredSkills, foundation };
 
 // Only count distinct questions in the accepted prefix of this attempt.
 function summarize(attempt, responses) {

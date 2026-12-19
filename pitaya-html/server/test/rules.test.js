@@ -14,7 +14,7 @@ const ids = (questions) => questions.map((question) => question.id);
 
 test("professional goals choose the pathway", () => {
   assert.equal(engine.inferPathway({ q5: ["finance-assistant"] }), "finance");
-  assert.equal(engine.inferPathway({ q4: ["retail"], q5: ["customer-service"] }), "retail");
+  assert.equal(engine.inferPathway({ q4: ["retail"], q5: ["customer-service"] }), "service");
   assert.ok(engine.buildDiagnosticQueue("finance").includes("XLS-03-Q001"));
   assert.ok(engine.buildDiagnosticQueue("retail").includes("WPP-03-Q001"));
 });
