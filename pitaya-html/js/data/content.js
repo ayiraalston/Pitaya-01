@@ -210,6 +210,12 @@
     question.options.slice(0, 3).forEach((answer, index) => Object.assign(answer, marker(index)));
   }
 
+  // Short lessons share their skill names and objectives with the diagnostic.
+  function shortLesson(id, competencyId) {
+    const skill = getCompetency(competencyId);
+    return { id, competencyId, title: skill.name, summary: skill.objective, duration: 5, hasAssessment: false };
+  }
+
   const lessonBlueprints = [
     { id: "lesson-eml-forward", competencyId: "EML-03", title: text("Como encaminhar um e-mail", "How to forward an email"), summary: text("Envie uma mensagem recebida para outra pessoa com segurança.", "Send a received message to another person confidently."), duration: 12, hasAssessment: true },
     { id: "lesson-xls-sum", competencyId: "XLS-03", title: text("Fechamento financeiro com SOMASES e SE", "Financial close with SUMIFS and IF"), summary: text("Confira duplicatas, combine critérios, projete uma reserva e concilie o orçamento para a gerente.", "Check duplicates, combine criteria, forecast a reserve and reconcile the budget for your manager."), duration: 30, hasAssessment: true },
@@ -217,6 +223,17 @@
     { id: "lesson-job-upload", competencyId: "JOB-04", title: text("Enviando seu currículo on-line", "Uploading your résumé online"), summary: text("Localize, confira e anexe um currículo em PDF.", "Locate, check and attach a PDF résumé."), duration: 12, hasAssessment: false },
     { id: "lesson-doc-pdf", competencyId: "DOC-05", title: text("Salvando um documento em PDF", "Saving a document as PDF"), summary: text("Preserve a apresentação de um currículo ao compartilhar.", "Preserve a résumé’s presentation when sharing."), duration: 12, hasAssessment: false },
     { id: "lesson-wpp-replies", competencyId: "WPP-03", title: text("Respostas rápidas para clientes", "Quick replies for customers"), summary: text("Responda dúvidas frequentes com agilidade e atendimento humano.", "Answer frequent questions quickly while keeping service human."), duration: 12, hasAssessment: false },
+    shortLesson("lesson-safe-recruitment", "SEC-01"),
+    shortLesson("lesson-phishing", "SEC-05"),
+    shortLesson("lesson-copy-paste", "DIG-02"),
+    shortLesson("lesson-downloads", "DIG-03"),
+    shortLesson("lesson-drive-viewer", "CLD-04"),
+    shortLesson("lesson-order-search", "ERP-01"),
+    shortLesson("lesson-email-attachment", "EML-04"),
+    shortLesson("lesson-meeting-mic", "VDO-02"),
+    shortLesson("lesson-pix-receipt", "POS-03"),
+    shortLesson("lesson-customer-record", "CRM-01"),
+    shortLesson("lesson-stock", "INV-02"),
   ];
 
   const demoJobs = [

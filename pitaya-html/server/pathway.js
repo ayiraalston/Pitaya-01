@@ -55,6 +55,7 @@ function buildPath(answers, rows) {
   }
 
   const priority = item => {
+    if (item.status === "gap" && item.skillId.startsWith("SEC-")) return -1;
     if (item.status === "gap") return foundation.includes(item.skillId) ? 0 : 1;
     if (item.skillId === preferred) return 2;
     return item.transferable ? 3 : 4;

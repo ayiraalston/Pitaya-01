@@ -1,4 +1,4 @@
-// Supplemental questions are diagnostic only. Keep independent assessment pools unchanged.
+// Supplemental questions support diagnostics and lesson practice. Keep independent assessment pools unchanged.
 const { diagnosticQuestions, competencies } = require("./content.js");
 
 const local = ([pt, en]) => ({ pt, en });
