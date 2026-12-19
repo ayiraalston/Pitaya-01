@@ -3,6 +3,7 @@
 const { randomUUID } = require("node:crypto");
 
 const keys = {
+  lesson_progress: ["user_id", "lesson_id"],
   profiles: ["user_id"],
   questionnaire_responses: ["user_id"],
   user_competencies: ["user_id", "competency_id"],

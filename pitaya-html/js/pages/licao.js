@@ -12,11 +12,10 @@ Pitaya.page({
     const blueprint = getBlueprint(lesson.competencyId);
     const lastStep = lesson.questions.length + 1;
 
-    let step = Math.min(lesson.currentStep, lastStep);
+    let step = lesson.currentStep > lastStep ? 0 : lesson.currentStep;
     let selected = "";
     let workValue = "";
     let feedback = null;
-    let correctCount = 0;
 
     async function check(question) {
       feedback = await api("gradePractice", {
@@ -24,7 +23,6 @@ Pitaya.page({
         selectedOption: selected,
         workValue: parseWorkValue(workValue),
       });
-      if (feedback.correct) correctCount += 1;
     }
     async function next() {
       const question = lesson.questions[step - 2];
@@ -35,8 +33,7 @@ Pitaya.page({
           api("saveLessonProgress", {
             lessonId: lesson.id,
             currentStep: lastStep + 1,
-            status: "completed",
-            score: Math.round((correctCount / Math.max(1, lesson.questions.length)) * 100),
+            selectedOption: selected, workValue: parseWorkValue(workValue),
           }),
         );
         if (finished) Pitaya.go("conclusao.html", { licao: lessonId });
@@ -46,7 +43,7 @@ Pitaya.page({
         await api("saveLessonProgress", {
           lessonId: lesson.id,
           currentStep: step + 1,
-          status: "in_progress",
+          selectedOption: selected, workValue: parseWorkValue(workValue),
         });
         step += 1;
         selected = "";
@@ -64,12 +61,7 @@ Pitaya.page({
         selected !== "D" &&
         parseWorkValue(workValue) === undefined;
       return {
-        eyebrow: lesson.aiGenerated
-          ? t(
-              "Explicação personalizada por IA · conteúdo revisado",
-              "AI-personalized explanation · reviewed content",
-            )
-          : t("Conteúdo educacional revisado", "Reviewed educational content"),
+        eyebrow: t("Conteúdo educacional revisado", "Reviewed educational content"),
         title: local(assignment ? blueprint.title : lesson.title),
         description: local(assignment ? blueprint.summary : lesson.objective),
         competencyId: lesson.competencyId,
@@ -86,13 +78,17 @@ Pitaya.page({
 
         demoStep: step === 1,
         demonstration: (assignment ? assignment.background : lesson.demonstrationSteps).map(
-          (item, index) => ({ key: index, number: index + 1, text: local(item) }),
+          (item, index) => ({
+            key: index, number: index + 1, text: local(item),
+            screen: lesson.screens[index] ? local(lesson.screens[index]) : "",
+            focus: lesson.focusStep === index + 1,
+          }),
         ),
 
         question,
         practiceLabel: assignment
           ? `${t("Etapa da tarefa", "Assignment stage")} ${questionIndex + 1} / ${lesson.questions.length}`
-          : questionIndex === 0
+          : questionIndex === 0 && question?.visual
             ? t("Prática visual guiada", "Guided visual practice")
             : t("Prática em uma situação de trabalho", "Workplace scenario practice"),
         selected,
@@ -111,7 +107,7 @@ Pitaya.page({
         feedbackTitle:
           feedback && feedback.correct
             ? t("Isso mesmo!", "That’s right!")
-            : t("Vamos entender esta opção.", "Let’s understand this option."),
+            : t("Você está praticando. Veja como resolver.", "Keep practicing. Here’s how to do it."),
         feedbackText: feedback && local(feedback.explanation),
 
         cannotContinue: ctx.busy || Boolean(question && (!selected || needsValue)),

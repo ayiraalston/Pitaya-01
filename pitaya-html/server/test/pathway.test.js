@@ -32,8 +32,10 @@ test("same finance goal, different spreadsheet evidence, identical outcomes acro
   const proficient = await plan("b", "under-40", 2);
   assert.deepEqual(novice, await plan("c", "70-plus", 1));
   assert.deepEqual(proficient, await plan("d", "70-plus", 2));
-  assert.deepEqual(novice.lessonIds, ["lesson-eml-forward", "lesson-xls-sum", "lesson-xls-filter", "lesson-job-upload", "lesson-doc-pdf"]);
-  assert.deepEqual(proficient.lessonIds, ["lesson-eml-forward", "lesson-job-upload", "lesson-doc-pdf"]);
+  const shared = ["lesson-copy-paste", "lesson-downloads", "lesson-safe-recruitment",
+    "lesson-phishing", "lesson-drive-viewer", "lesson-job-upload", "lesson-order-search", "lesson-doc-pdf"];
+  assert.deepEqual(novice.lessonIds, ["lesson-eml-forward", "lesson-xls-sum", "lesson-xls-filter", ...shared]);
+  assert.deepEqual(proficient.lessonIds, ["lesson-eml-forward", ...shared]);
 });
 
 test("counter experience transfers to chat without conferring competence", () => {
@@ -46,10 +48,10 @@ test("counter experience transfers to chat without conferring competence", () =>
   assert.match(path.recommendations[0].why.pt, /presencial.*chat/);
 });
 
-test("stable results keep uncovered skills visible and explain every reviewed lesson", () => {
+test("stable results cover order lookup and explain every reviewed lesson", () => {
   const path = buildPath(finance, [evidence("ERP-01", 0), evidence("XLS-05", 0)]);
   assert.equal(path.schemaVersion, 1);
-  assert.equal(path.results.find(r => r.skillId === "ERP-01").lessonId, null);
+  assert.equal(path.results.find(r => r.skillId === "ERP-01").lessonId, "lesson-order-search");
   assert.ok(path.lessonIds.indexOf("lesson-xls-sum") < path.lessonIds.indexOf("lesson-xls-filter"));
   for (const { skillId, lessonId, why } of path.recommendations) {
     assert.equal(getBlueprint(lessonId).competencyId, skillId);
