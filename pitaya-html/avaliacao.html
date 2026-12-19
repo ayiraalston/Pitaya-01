@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="Independent assessment | Pitaya">Avaliação independente | Pitaya</title>
+    <meta name="description" content="Demonstre conhecimento em uma avaliação independente." data-en-content="Demonstrate knowledge in an independent assessment.">
+    <meta property="og:site_name" content="Pitaya">
+    <meta property="og:title" content="Avaliação independente | Pitaya">
+    <meta property="og:description" content="Demonstre conhecimento em uma avaliação independente.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/pages/avaliacao.css">
+  </head>
+  <body>
+    <p id="loading" class="page-loading" role="status">Carregando… / Loading…</p>
+    <div id="page" hidden>
+      <div data-if="finished" class="mx-auto max-w-3xl">
+        <section class="card-botanical p-8 text-center">
+          <svg data-if="passed" data-icon="award" class="mx-auto size-16 text-pitaya"></svg>
+          <svg data-if="!passed" data-icon="rotate-ccw" class="mx-auto size-16 text-pitaya"></svg>
+          <h1 class="mt-5 text-4xl text-primary" data-text="resultTitle"></h1>
+          <p class="mt-4 text-xl"><span data-en="Score">Resultado</span>: <strong><span data-text="score"></span>%</strong></p>
+          <p class="mx-auto mt-3 max-w-xl text-muted-foreground" data-text="resultText"></p>
+          <div class="mt-6 flex flex-wrap justify-center gap-3">
+            <a data-if="hasCredential" class="button-main" data-bind="href:credentialUrl"><span data-en="View my credential">Ver minha credencial</span><svg data-icon="arrow-right" class="size-5"></svg></a>
+            <a data-if="!hasCredential" class="button-main" href="aprender.html" data-en="Review lessons">Revisar lições</a>
+            <button data-if="!hasCredential" class="button-secondary" type="button" data-bind="onclick:retry" data-en="Try again">Tentar novamente</button>
+          </div>
+        </section>
+      </div>
+      <div data-if="!finished" class="mx-auto max-w-5xl">
+        <header class="mb-8">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-pitaya" data-en="Independent assessment">Avaliação independente</p>
+              <h1 class="text-4xl text-primary sm:text-5xl" data-en="Show what you learned">Demonstre o que você aprendeu</h1>
+              <p class="mt-4 max-w-3xl text-lg text-muted-foreground" data-en="Five questions, no time limit. Accessibility tools remain available, but hints and answers are not revealed." data-description>Cinco questões, sem tempo limite. Ferramentas de acessibilidade continuam disponíveis, mas dicas e respostas não são reveladas.</p>
+            </div>
+            <button class="button-secondary shrink-0 !min-h-12 !px-3" type="button" aria-label="Ouvir esta página" data-en-aria-label="Hear this page" data-bind="onclick:readPage">
+              <svg data-icon="volume" class="size-5"></svg>
+            </button>
+          </div>
+        </header>
+        <div class="mb-5 flex items-center gap-3 rounded-2xl bg-accent p-4">
+          <svg data-icon="shield-check" class="size-6 text-success-foreground"></svg>
+          <p class="text-sm" data-en="Scoring and credential issuance are decided on the server, not by AI.">A correção e a emissão da credencial são decididas no servidor, não pela IA.</p>
+        </div>
+        <div class="mb-5">
+          <div class="mb-2 flex justify-between text-sm font-semibold"><span><span data-en="Question">Questão</span> <span data-text="number"></span> / <span data-text="total"></span></span><span data-en="Credential threshold: 80%">Mínimo para credencial: 80%</span></div>
+          <div class="h-3 rounded-full bg-secondary">
+            <div class="h-full rounded-full bg-pitaya" data-bind="style:progress"></div>
+          </div>
+        </div>
+        <section data-if="question" class="card-botanical p-5 sm:p-8">
+          <div data-component="visual-question" data-props="question:question selected:selected onSelect:select disabled:busy"></div>
+          <div class="mt-7 flex justify-end">
+            <button class="button-main" type="button" data-bind="onclick:next disabled:cannotContinue"><span data-text="nextLabel"></span><svg data-icon="arrow-right" class="size-5"></svg></button>
+          </div>
+          <p data-if="failed" class="mt-4 text-destructive" role="alert" data-en="We could not grade now. Your answers remain here; please submit again.">Não foi possível corrigir agora. Suas respostas continuam nesta tela; tente enviar novamente.</p>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/core/app.js" data-root=""></script>
+    <script src="js/core/icons.js"></script>
+    <script src="js/core/view.js"></script>
+    <script src="js/core/page.js"></script>
+    <script src="js/core/api.js"></script>
+    <script src="js/data/workplace-lessons.js"></script>
+    <script src="js/data/content.js"></script>
+    <script src="js/data/spoken-answers.js"></script>
+    <script src="js/data/companion-help.js"></script>
+    <script src="js/components/companion.js"></script>
+    <script src="js/components/voice.js"></script>
+    <script src="js/components/visual-question.js"></script>
+    <script src="js/components/app-shell.js"></script>
+    <script src="js/pages/avaliacao.js"></script>
+  </body>
+</html>

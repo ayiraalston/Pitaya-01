@@ -1,4 +1,4 @@
-/* Estilos de entrar.html (e das versões em inglês). Cores, fontes e botões ficam em global.css. */
+/* Styles used by entrar.html. Colors, fonts and buttons are in global.css. */
 @layer utilities {
   .mx-auto {
     margin-inline: auto;
@@ -121,6 +121,9 @@
   .rounded-full {
     border-radius: 9999px;
   }
+  .rounded-xl {
+    border-radius: calc(var(--radius) + 4px);
+  }
   .border {
     border-width: 1px;
   }
@@ -133,11 +136,17 @@
   .bg-border {
     background-color: var(--border);
   }
+  .bg-secondary {
+    background-color: var(--secondary);
+  }
   .bg-white {
     background-color: #fff;
   }
   .object-contain {
     object-fit: contain;
+  }
+  .p-3 {
+    padding: 0.75rem;
   }
   .p-6 {
     padding: 1.5rem;
@@ -216,4 +225,4 @@
   }
 }
 
-/* Escreva abaixo as regras só desta página. Elas valem mais que as classes acima. */
+/* Add your own rules for this page below. They win over the classes above. */

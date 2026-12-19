@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Oportunidades | Pitaya</title>
-    <meta name="description" content="Compare competências com exemplos de vagas e encontre buscas externas.">
+    <title data-en="Opportunities | Pitaya">Oportunidades | Pitaya</title>
+    <meta name="description" content="Compare competências com exemplos de vagas e encontre buscas externas." data-en-content="Compare competencies with job examples and find external searches.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Oportunidades | Pitaya">
     <meta property="og:description" content="Compare competências com exemplos de vagas e encontre buscas externas.">
@@ -17,268 +17,86 @@
     <link rel="stylesheet" href="css/pages/oportunidades.css">
   </head>
   <body>
-    <div class="min-h-screen bg-background">
-      <a class="fixed left-3 top-3 z-[100] -translate-y-24 rounded-lg bg-primary p-3 text-primary-foreground focus:translate-y-0" href="#main-content">Pular para o conteúdo</a>
-      <p class="aviso">PROTÓTIPO · Dados de exemplo da Marlene. Nada do que você digitar é enviado ou salvo.</p>
-      <aside class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r bg-card p-6 lg:flex">
-        <a href="inicio.html" aria-label="Pitaya — Início">
-          <span class="inline-flex items-center gap-3 text-primary">
-            <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
-            <span class="font-display text-3xl tracking-tight">Pitaya</span>
-          </span>
-        </a>
-        <p class="mt-3 text-sm text-muted-foreground">Experiência que continua florescendo.</p>
-        <nav class="mt-10 flex-1 space-y-2" aria-label="Navegação principal">
-          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="inicio.html">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-            <span>Início</span>
-          </a>
-          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="aprender.html">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
-            <span>Aprender</span>
-          </a>
-          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="jardim.html">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
-            <span>Meu Jardim</span>
-          </a>
-          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold bg-secondary text-primary" href="oportunidades.html">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M22 13a18.15 18.15 0 0 1-20 0"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-            <span>Oportunidades</span>
-          </a>
-          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="perfil.html">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
-            <span>Perfil</span>
-          </a>
-        </nav>
-        <a class="mb-3 flex min-h-13 items-center gap-3 rounded-2xl bg-accent px-4 font-semibold text-success-foreground" href="passaporte.html">
-          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
-          <span>Passaporte Digital</span>
-        </a>
-        <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 text-left font-semibold text-muted-foreground hover:bg-muted" href="entrar.html">
-          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg>
-          <span>Sair da conta</span>
-        </a>
-      </aside>
-      <div class="lg:pl-72">
-        <header class="sticky top-0 z-30 flex min-h-20 items-center justify-between border-b bg-background/95 px-4 backdrop-blur sm:px-8">
-          <a class="lg:hidden" href="inicio.html" aria-label="Pitaya — Início">
-            <span class="inline-flex items-center gap-3 text-primary">
-              <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
-            </span>
-          </a>
-          <div class="hidden text-sm text-muted-foreground lg:block">Aprendizado no seu ritmo, sem pressa e sem comparação.</div>
-          <div class="flex items-center gap-2">
-            <label class="button-secondary !min-h-11 !px-3 botao-marcavel">
-              <input class="oculto" type="checkbox" id="texto-grande" aria-label="Aumentar texto">
-              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
-              <span class="font-display text-xl">A</span>
-            </label>
-            <a class="button-secondary !min-h-11 !px-4" aria-label="EN — Mudar para inglês" href="en/oportunidades.html" hreflang="en">EN</a>
+    <p id="loading" class="page-loading" role="status">Carregando… / Loading…</p>
+    <div id="page" hidden>
+      <div>
+        <header class="mb-8">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h1 class="text-4xl text-primary sm:text-5xl" data-en="Opportunities">Oportunidades</h1>
+              <p class="mt-4 max-w-3xl text-lg text-muted-foreground" data-en="Compare competencies and explore jobs before finishing your pathway. Nothing here predicts your hiring chances." data-description>Compare competências e explore vagas antes mesmo de concluir sua trilha. Nada aqui prevê suas chances de contratação.</p>
+            </div>
+            <button class="button-secondary shrink-0 !min-h-12 !px-3" type="button" aria-label="Ouvir esta página" data-en-aria-label="Hear this page" data-bind="onclick:readPage">
+              <svg data-icon="volume" class="size-5"></svg>
+            </button>
           </div>
         </header>
-        <main id="main-content" class="mx-auto max-w-7xl px-4 pb-32 pt-8 sm:px-8 lg:pb-16">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-secondary p-4">
+          <p class="text-sm"><strong data-en="Demo mode:">Modo demonstração:</strong> <span data-en="the jobs below are examples, not open opportunities. Salary not provided.">as vagas abaixo são exemplos, não oportunidades abertas. Salário não informado.</span></p>
+          <a class="inline-flex min-h-11 items-center gap-2 font-bold text-primary" href="vagas-salvas.html"><svg data-icon="bookmark" class="size-4"></svg><span data-en="Saved jobs">Vagas salvas</span> (<span data-text="savedCount"></span>)</a>
+        </div>
+        <form class="card-botanical mb-6 grid gap-3 p-4 sm:grid-cols-[1fr_220px_auto]" data-bind="onsubmit:search">
           <div>
-            <header class="mb-8">
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <h1 class="text-4xl text-primary sm:text-5xl">Oportunidades</h1>
-                  <p class="mt-4 max-w-3xl text-lg text-muted-foreground">Compare competências e explore vagas antes mesmo de concluir sua trilha. Nada aqui prevê suas chances de contratação.</p>
-                </div>
-              </div>
-            </header>
-            <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-secondary p-4">
-              <p class="text-sm">
-                <strong>Modo demonstração:</strong>
-                <span>as vagas abaixo são exemplos, não oportunidades abertas. Salário não informado.</span>
-              </p>
-              <a class="inline-flex min-h-11 items-center gap-2 font-bold text-primary" href="vagas-salvas.html">
-                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
-                <span>Vagas salvas</span>
-              </a>
-            </div>
-            <fieldset class="filtro card-botanical mb-6 p-4">
-              <legend class="sr-only">Modelo de trabalho</legend>
-              <label class="button-secondary botao-marcavel"><input class="oculto" type="radio" name="modelo" id="modelo-todos" checked>Todos os modelos</label>
-              <label class="button-secondary botao-marcavel"><input class="oculto" type="radio" name="modelo" id="modelo-presencial">Presencial</label>
-              <label class="button-secondary botao-marcavel"><input class="oculto" type="radio" name="modelo" id="modelo-hibrido">Híbrido</label>
-            </fieldset>
-            <div class="space-y-5">
-              <article class="card-botanical p-6 vaga presencial">
-                <div class="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">VAGA DE DEMONSTRAÇÃO</span>
-                    <h2 class="mt-3 text-3xl text-primary">Auxiliar Financeiro</h2>
-                    <p class="mt-1 text-muted-foreground">Comercial Horizonte — empresa de demonstração</p>
-                  </div>
-                  <label class="button-secondary botao-marcavel salvar">
-                    <input class="oculto" type="checkbox" checked>
-                    <span class="nao-salva"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Salvar</span>
-                    <span class="salva"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="m9 10 2 2 4-4"></path></svg>Salva</span>
-                  </label>
-                </div>
-                <div class="mt-4 flex flex-wrap gap-3 text-sm">
-                  <span class="inline-flex items-center gap-1">
-                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    <span>Perus, São Paulo</span>
-                  </span>
-                  <span>Presencial</span>
-                  <span>CLT — exemplo</span>
-                </div>
-                <div class="mt-5 grid gap-4 md:grid-cols-2">
-                  <div class="rounded-xl bg-accent p-4">
-                    <strong>Competências que você já tem</strong>
-                    <p class="mt-1 text-sm">E-mail profissional · Organização de documentos</p>
-                  </div>
-                  <div class="rounded-xl bg-secondary p-4">
-                    <strong>Lições que podem ajudar</strong>
-                    <p class="mt-1 text-sm">Função SOMA · Filtros</p>
-                  </div>
-                </div>
-                <div class="mt-5 flex flex-wrap gap-3">
-                  <a class="button-main" href="vaga-financeiro.html">Ver detalhes</a>
-                  <a class="button-secondary" target="_blank" rel="noreferrer" href="https://www.linkedin.com/jobs/search/?keywords=Auxiliar%20Financeiro%20Perus">
-                    <span>Buscar vagas reais</span>
-                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
-                  </a>
-                </div>
-              </article>
-              <article class="card-botanical p-6 vaga hibrido">
-                <div class="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">VAGA DE DEMONSTRAÇÃO</span>
-                    <h2 class="mt-3 text-3xl text-primary">Atendente via Chat</h2>
-                    <p class="mt-1 text-muted-foreground">Rede Bom Atendimento — empresa de demonstração</p>
-                  </div>
-                  <label class="button-secondary botao-marcavel salvar">
-                    <input class="oculto" type="checkbox">
-                    <span class="nao-salva"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Salvar</span>
-                    <span class="salva"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="m9 10 2 2 4-4"></path></svg>Salva</span>
-                  </label>
-                </div>
-                <div class="mt-4 flex flex-wrap gap-3 text-sm">
-                  <span class="inline-flex items-center gap-1">
-                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    <span>São Paulo</span>
-                  </span>
-                  <span>Híbrido</span>
-                  <span>CLT — exemplo</span>
-                </div>
-                <div class="mt-5 grid gap-4 md:grid-cols-2">
-                  <div class="rounded-xl bg-accent p-4">
-                    <strong>Competências que você já tem</strong>
-                    <p class="mt-1 text-sm">Atendimento · WhatsApp Business</p>
-                  </div>
-                  <div class="rounded-xl bg-secondary p-4">
-                    <strong>Lições que podem ajudar</strong>
-                    <p class="mt-1 text-sm">E-mail profissional · Documentos</p>
-                  </div>
-                </div>
-                <div class="mt-5 flex flex-wrap gap-3">
-                  <a class="button-main" href="vaga-atendimento.html">Ver detalhes</a>
-                  <a class="button-secondary" target="_blank" rel="noreferrer" href="https://www.linkedin.com/jobs/search/?keywords=Atendente%20via%20Chat%20Sao%20Paulo">
-                    <span>Buscar vagas reais</span>
-                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
-                  </a>
-                </div>
-              </article>
-              <article class="card-botanical p-6 vaga presencial">
-                <div class="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">VAGA DE DEMONSTRAÇÃO</span>
-                    <h2 class="mt-3 text-3xl text-primary">Auxiliar Administrativo</h2>
-                    <p class="mt-1 text-muted-foreground">Instituto Crescer — organização de demonstração</p>
-                  </div>
-                  <label class="button-secondary botao-marcavel salvar">
-                    <input class="oculto" type="checkbox">
-                    <span class="nao-salva"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Salvar</span>
-                    <span class="salva"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="m9 10 2 2 4-4"></path></svg>Salva</span>
-                  </label>
-                </div>
-                <div class="mt-4 flex flex-wrap gap-3 text-sm">
-                  <span class="inline-flex items-center gap-1">
-                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    <span>Zona Norte, São Paulo</span>
-                  </span>
-                  <span>Presencial</span>
-                  <span>CLT — exemplo</span>
-                </div>
-                <div class="mt-5 grid gap-4 md:grid-cols-2">
-                  <div class="rounded-xl bg-accent p-4">
-                    <strong>Competências que você já tem</strong>
-                    <p class="mt-1 text-sm">Atendimento · Documentos</p>
-                  </div>
-                  <div class="rounded-xl bg-secondary p-4">
-                    <strong>Lições que podem ajudar</strong>
-                    <p class="mt-1 text-sm">Planilhas básicas · Candidaturas on-line</p>
-                  </div>
-                </div>
-                <div class="mt-5 flex flex-wrap gap-3">
-                  <a class="button-main" href="vaga-administrativo.html">Ver detalhes</a>
-                  <a class="button-secondary" target="_blank" rel="noreferrer" href="https://www.linkedin.com/jobs/search/?keywords=Auxiliar%20Administrativo%20Sao%20Paulo">
-                    <span>Buscar vagas reais</span>
-                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
-                  </a>
-                </div>
-              </article>
-            </div>
+            <label class="sr-only" for="job-query" data-en="Search by role or skill">Buscar por cargo ou competência</label>
+            <input id="job-query" class="min-h-13 w-full rounded-xl border bg-background px-4" placeholder="Cargo ou competência" data-en-placeholder="Role or skill" data-bind="value:term oninput:setTerm">
           </div>
-        </main>
+          <div>
+            <label class="sr-only" for="job-mode" data-en="Work mode">Modelo de trabalho</label>
+            <select id="job-mode" class="min-h-13 w-full rounded-xl border bg-background px-4" data-bind="value:workMode onchange:setWorkMode">
+              <option value="" data-en="All work modes">Todos os modelos</option>
+              <option value="Presencial" data-en="On-site">Presencial</option>
+              <option value="Híbrido" data-en="Hybrid">Híbrido</option>
+            </select>
+          </div>
+          <button class="button-main"><svg data-icon="search" class="size-5"></svg><span data-en="Search">Buscar</span></button>
+        </form>
+        <div data-if="empty" class="card-botanical p-8 text-center">
+          <svg data-icon="briefcase" class="mx-auto size-10 text-pitaya"></svg>
+          <h2 class="mt-4 text-2xl text-primary" data-en="No examples match your search">Nenhum exemplo corresponde à busca</h2>
+          <button class="button-secondary mt-5" type="button" data-bind="onclick:clear" data-en="Clear filters">Limpar filtros</button>
+        </div>
+        <div data-if="!empty" class="space-y-5">
+          <article data-each="jobs" class="card-botanical p-6">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary" data-en="DEMO JOB">VAGA DE DEMONSTRAÇÃO</span>
+                <h2 class="mt-3 text-3xl text-primary" data-text="title"></h2>
+                <p class="mt-1 text-muted-foreground" data-text="company"></p>
+              </div>
+              <button class="button-secondary" type="button" data-bind="disabled:cannotSave onclick:save"><svg data-if="saved" data-icon="bookmark-check" class="size-5"></svg><svg data-if="!saved" data-icon="bookmark" class="size-5"></svg><span data-text="saveLabel"></span></button>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-3 text-sm"><span class="inline-flex items-center gap-1"><svg data-icon="map-pin" class="size-4"></svg><span data-text="location"></span></span><span data-text="workMode"></span><span data-text="employmentType"></span></div>
+            <div class="mt-5 grid gap-4 md:grid-cols-2">
+              <div class="rounded-xl bg-accent p-4">
+                <strong data-en="Competencies you already have">Competências que você já tem</strong>
+                <p class="mt-1 text-sm" data-text="matched"></p>
+              </div>
+              <div class="rounded-xl bg-secondary p-4">
+                <strong data-en="Lessons that may help">Lições que podem ajudar</strong>
+                <p class="mt-1 text-sm" data-text="toDevelop"></p>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a class="button-main" data-bind="href:url" data-en="View details">Ver detalhes</a>
+              <a class="button-secondary" target="_blank" rel="noreferrer" data-bind="href:searchUrl"><span data-en="Search real jobs">Buscar vagas reais</span><svg data-icon="external-link" class="size-4"></svg></a>
+            </div>
+          </article>
+        </div>
       </div>
-      <nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-card px-1 pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Navegação principal">
-        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="inicio.html">
-          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-          <span class="leading-tight">Início</span>
-        </a>
-        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="aprender.html">
-          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
-          <span class="leading-tight">Aprender</span>
-        </a>
-        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="jardim.html">
-          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
-          <span class="leading-tight">Meu Jardim</span>
-        </a>
-        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold text-pitaya" href="oportunidades.html">
-          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M22 13a18.15 18.15 0 0 1-20 0"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-          <span class="leading-tight">Oportunidades</span>
-        </a>
-        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="perfil.html">
-          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
-          <span class="leading-tight">Perfil</span>
-        </a>
-      </nav>
-      <details class="lia">
-        <summary class="button-main fixed bottom-24 right-4 z-40 size-16 !rounded-full !p-0 shadow-xl lg:bottom-8 lg:right-8" aria-label="Abrir ajuda da Lia">
-          <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
-        </summary>
-        <section class="lia-painel" aria-label="Ajuda da Lia">
-          <h2 class="text-2xl text-primary">Lia</h2>
-          <p>Olá! Sou Lia, sua guia Pitaya. Escolha uma pergunta:</p>
-          <details class="lia-pergunta" name="lia">
-            <summary>Como começo uma lição?</summary>
-            <p>Abra Aprender e escolha Começar ou Abrir lição. Escolha uma resposta e use Verificar resposta; depois, Continuar.</p>
-          </details>
-          <details class="lia-pergunta" name="lia">
-            <summary>O que é o Meu Jardim?</summary>
-            <p>Cada planta mostra uma área de aprendizagem. Elas crescem quando você aprende e nunca murcham quando você faz uma pausa.</p>
-          </details>
-          <details class="lia-pergunta" name="lia">
-            <summary>Como deixo o texto maior?</summary>
-            <p>Use o botão A no topo da página. No Perfil você também encontra o alto contraste. Os ajustes valem só na página aberta.</p>
-          </details>
-          <details class="lia-pergunta" name="lia">
-            <summary>Como mudo o idioma?</summary>
-            <p>Use o botão EN no topo da página. Para voltar ao português, use PT.</p>
-          </details>
-          <details class="lia-pergunta" name="lia">
-            <summary>As vagas são reais?</summary>
-            <p>Não, são exemplos. Use Buscar vagas reais para abrir uma busca externa. Você não precisa terminar as lições para procurar trabalho.</p>
-          </details>
-          <details class="lia-pergunta" name="lia">
-            <summary>Para que serve o Passaporte?</summary>
-            <p>Ele reúne as credenciais de conhecimento. Elas exigem pelo menos 80% na avaliação independente.</p>
-          </details>
-        </section>
-      </details>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/core/app.js" data-root=""></script>
+    <script src="js/core/icons.js"></script>
+    <script src="js/core/view.js"></script>
+    <script src="js/core/page.js"></script>
+    <script src="js/core/api.js"></script>
+    <script src="js/data/workplace-lessons.js"></script>
+    <script src="js/data/content.js"></script>
+    <script src="js/data/companion-help.js"></script>
+    <script src="js/components/companion.js"></script>
+    <script src="js/components/app-shell.js"></script>
+    <script src="js/pages/oportunidades.js"></script>
   </body>
 </html>

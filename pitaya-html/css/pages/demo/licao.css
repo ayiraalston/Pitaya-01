@@ -1,7 +1,13 @@
-/* Estilos de demo/licao-candidatura.html, demo/licao-planilha-filtros.html, demo/licao-planilha-somases.html (e das versões em inglês). Cores, fontes e botões ficam em global.css. */
+/* Styles used by demo/licao.html. Colors, fonts and buttons are in global.css. */
 @layer utilities {
+  .absolute {
+    position: absolute;
+  }
   .fixed {
     position: fixed;
+  }
+  .relative {
+    position: relative;
   }
   .sticky {
     position: sticky;
@@ -10,9 +16,16 @@
     left: 0;
     right: 0;
   }
+  .inset-x-3 {
+    left: 0.75rem;
+    right: 0.75rem;
+  }
   .inset-y-0 {
     top: 0;
     bottom: 0;
+  }
+  .inset-0 {
+    inset: 0;
   }
   .bottom-0 {
     bottom: 0;
@@ -20,14 +33,47 @@
   .bottom-24 {
     bottom: 6rem;
   }
+  .bottom-\[10\%\] {
+    bottom: 10%;
+  }
+  .bottom-\[19\%\] {
+    bottom: 19%;
+  }
   .left-0 {
     left: 0;
+  }
+  .left-\[12\%\] {
+    left: 12%;
+  }
+  .left-\[17\%\] {
+    left: 17%;
+  }
+  .left-\[30\%\] {
+    left: 30%;
+  }
+  .left-\[6\%\] {
+    left: 6%;
   }
   .right-4 {
     right: 1rem;
   }
+  .right-\[12\%\] {
+    right: 12%;
+  }
+  .right-\[30\%\] {
+    right: 30%;
+  }
+  .right-\[6\%\] {
+    right: 6%;
+  }
   .top-0 {
     top: 0;
+  }
+  .top-\[17\%\] {
+    top: 17%;
+  }
+  .top-\[39\%\] {
+    top: 39%;
   }
   .z-30 {
     z-index: 30;
@@ -35,14 +81,32 @@
   .z-40 {
     z-index: 40;
   }
+  .z-50 {
+    z-index: 50;
+  }
   .mx-auto {
     margin-inline: auto;
   }
   .my-6 {
     margin-block: 1.5rem;
   }
+  .mb-2 {
+    margin-bottom: 0.5rem;
+  }
+  .mb-3 {
+    margin-bottom: 0.75rem;
+  }
+  .mb-4 {
+    margin-bottom: 1rem;
+  }
   .mb-5 {
     margin-bottom: 1.25rem;
+  }
+  .mb-\[3\%\] {
+    margin-bottom: 3%;
+  }
+  .ml-8 {
+    margin-left: 2rem;
   }
   .mt-1 {
     margin-top: 0.25rem;
@@ -65,6 +129,12 @@
   .mt-8 {
     margin-top: 2rem;
   }
+  .mt-\[2\%\] {
+    margin-top: 2%;
+  }
+  .mt-\[4\%\] {
+    margin-top: 4%;
+  }
   .block {
     display: block;
   }
@@ -79,6 +149,9 @@
   }
   .inline-flex {
     display: inline-flex;
+  }
+  .aspect-\[16\/9\] {
+    aspect-ratio: 16/9;
   }
   .size-12 {
     width: 3rem;
@@ -104,8 +177,30 @@
     width: 2.25rem;
     height: 2.25rem;
   }
+  .size-\[8\%\] {
+    width: 8%;
+    height: 8%;
+  }
+  .h-\[12\%\] {
+    height: 12%;
+  }
+  .h-\[14\%\] {
+    height: 14%;
+  }
+  .max-h-\[72vh\] {
+    max-height: 72vh;
+  }
   .\!min-h-11 {
     min-height: 2.75rem !important;
+  }
+  .\!min-h-12 {
+    min-height: 3rem !important;
+  }
+  .\!min-h-13 {
+    min-height: 3.25rem !important;
+  }
+  .min-h-0 {
+    min-height: 0;
   }
   .min-h-12 {
     min-height: 3rem;
@@ -121,6 +216,9 @@
   }
   .min-h-20 {
     min-height: 5rem;
+  }
+  .min-h-8 {
+    min-height: 2rem;
   }
   .min-h-\[72px\] {
     min-height: 72px;
@@ -146,6 +244,12 @@
   .min-w-0 {
     min-width: 0;
   }
+  .min-w-8 {
+    min-width: 2rem;
+  }
+  .min-w-\[540px\] {
+    min-width: 540px;
+  }
   .min-w-\[700px\] {
     min-width: 700px;
   }
@@ -155,17 +259,34 @@
   .shrink-0 {
     flex-shrink: 0;
   }
+  .-translate-x-1\/2 {
+    --tx: -50%;
+    transform: translate(var(--tx, 0), var(--ty, 0));
+  }
+  .-translate-y-1\/2 {
+    --ty: -50%;
+    transform: translate(var(--tx, 0), var(--ty, 0));
+  }
   .cursor-pointer {
     cursor: pointer;
   }
+  .touch-none {
+    touch-action: none;
+  }
   .list-disc {
     list-style-type: disc;
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .grid-cols-5 {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
   }
   .items-center {
     align-items: center;
@@ -178,6 +299,9 @@
   }
   .justify-center {
     justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
   }
   .gap-1 {
     gap: 0.25rem;
@@ -194,20 +318,32 @@
   :where(.space-y-2 > :not(:last-child)) {
     margin-bottom: 0.5rem;
   }
+  :where(.space-y-3 > :not(:last-child)) {
+    margin-bottom: 0.75rem;
+  }
   :where(.space-y-4 > :not(:last-child)) {
     margin-bottom: 1rem;
   }
   :where(.space-y-5 > :not(:last-child)) {
     margin-bottom: 1.25rem;
   }
+  .overflow-hidden {
+    overflow: hidden;
+  }
   .overflow-x-auto {
     overflow-x: auto;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
   }
   .\!rounded-full {
     border-radius: 9999px !important;
   }
   .rounded-2xl {
     border-radius: calc(var(--radius) + 8px);
+  }
+  .rounded-3xl {
+    border-radius: calc(var(--radius) + 12px);
   }
   .rounded-full {
     border-radius: 9999px;
@@ -221,14 +357,29 @@
   .border-2 {
     border-width: 2px;
   }
+  .border-4 {
+    border-width: 4px;
+  }
   .border-b {
     border-bottom-width: 1px;
+  }
+  .border-l {
+    border-left-width: 1px;
   }
   .border-r {
     border-right-width: 1px;
   }
   .border-t {
     border-top-width: 1px;
+  }
+  .border-border {
+    border-color: var(--border);
+  }
+  .border-card {
+    border-color: var(--card);
+  }
+  .border-pitaya {
+    border-color: var(--pitaya);
   }
   .border-primary\/20 {
     border-color: color-mix(in oklab, var(--primary) 20%, transparent);
@@ -244,6 +395,12 @@
   }
   .bg-card {
     background-color: var(--card);
+  }
+  .bg-pitaya {
+    background-color: var(--pitaya);
+  }
+  .bg-primary {
+    background-color: var(--primary);
   }
   .bg-secondary {
     background-color: var(--secondary);
@@ -266,6 +423,12 @@
   .p-6 {
     padding: 1.5rem;
   }
+  .p-\[4\%\] {
+    padding: 4%;
+  }
+  .p-\[7\%\] {
+    padding: 7%;
+  }
   .\!px-3 {
     padding-inline: 0.75rem !important;
   }
@@ -277,6 +440,9 @@
   }
   .px-4 {
     padding-inline: 1rem;
+  }
+  .px-\[4\%\] {
+    padding-inline: 4%;
   }
   .py-1 {
     padding-block: 0.25rem;
@@ -290,6 +456,9 @@
   .pl-5 {
     padding-left: 1.25rem;
   }
+  .pr-1 {
+    padding-right: 0.25rem;
+  }
   .pt-8 {
     padding-top: 2rem;
   }
@@ -301,6 +470,9 @@
   }
   .font-display {
     font-family: var(--font-display);
+  }
+  .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
   .text-2xl {
     font-size: 1.5rem;
@@ -329,6 +501,30 @@
   .text-\[11px\] {
     font-size: 11px;
   }
+  .text-\[clamp\(10px\,1\.5vw\,18px\)\] {
+    font-size: clamp(10px, 1.5vw, 18px);
+  }
+  .text-\[clamp\(10px\,1\.6vw\,20px\)\] {
+    font-size: clamp(10px, 1.6vw, 20px);
+  }
+  .text-\[clamp\(7px\,1\.15vw\,14px\)\] {
+    font-size: clamp(7px, 1.15vw, 14px);
+  }
+  .text-\[clamp\(8px\,1\.1vw\,14px\)\] {
+    font-size: clamp(8px, 1.1vw, 14px);
+  }
+  .text-\[clamp\(8px\,1\.25vw\,16px\)\] {
+    font-size: clamp(8px, 1.25vw, 16px);
+  }
+  .text-\[clamp\(8px\,1\.2vw\,15px\)\] {
+    font-size: clamp(8px, 1.2vw, 15px);
+  }
+  .text-\[clamp\(8px\,1\.3vw\,16px\)\] {
+    font-size: clamp(8px, 1.3vw, 16px);
+  }
+  .text-\[clamp\(9px\,1\.5vw\,18px\)\] {
+    font-size: clamp(9px, 1.5vw, 18px);
+  }
   .leading-relaxed {
     --leading: 1.625;
     line-height: 1.625;
@@ -352,6 +548,9 @@
   .whitespace-nowrap {
     white-space: nowrap;
   }
+  .text-foreground {
+    color: var(--foreground);
+  }
   .text-muted-foreground {
     color: var(--muted-foreground);
   }
@@ -361,11 +560,38 @@
   .text-primary {
     color: var(--primary);
   }
+  .text-primary-foreground {
+    color: var(--primary-foreground);
+  }
+  .text-secondary-foreground {
+    color: var(--secondary-foreground);
+  }
   .uppercase {
     text-transform: uppercase;
   }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .shadow-2xl {
+    --shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    box-shadow: var(--ring-shadow, 0 0 #0000), var(--shadow);
+  }
+  .shadow-lg {
+    --shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    box-shadow: var(--ring-shadow, 0 0 #0000), var(--shadow);
+  }
+  .ring-4 {
+    --ring-shadow: 0 0 0 4px var(--ring-color, currentcolor);
+    box-shadow: var(--ring-shadow), var(--shadow, 0 0 #0000);
+  }
+  .ring-pitaya {
+    --ring-color: var(--pitaya);
+  }
   .backdrop-blur {
     backdrop-filter: blur(8px);
+  }
+  .transition {
+    transition: color 150ms, background-color 150ms, border-color 150ms, opacity 150ms, box-shadow 150ms, transform 150ms;
   }
   @media (hover: hover) {
     .hover\:border-pitaya:hover {
@@ -374,8 +600,24 @@
     .hover\:bg-muted:hover {
       background-color: var(--muted);
     }
+    .hover\:bg-primary:hover {
+      background-color: var(--primary);
+    }
   }
   @media (min-width: 40rem) {
+    .sm\:inset-x-auto {
+      left: auto;
+      right: auto;
+    }
+    .sm\:bottom-8 {
+      bottom: 2rem;
+    }
+    .sm\:right-8 {
+      right: 2rem;
+    }
+    .sm\:w-\[420px\] {
+      width: 420px;
+    }
     .sm\:max-w-xs {
       max-width: 20rem;
     }
@@ -417,4 +659,4 @@
   }
 }
 
-/* Escreva abaixo as regras só desta página. Elas valem mais que as classes acima. */
+/* Add your own rules for this page below. They win over the classes above. */

@@ -1,4 +1,4 @@
-/* Estilos de demo/jardim.html (e das versões em inglês). Cores, fontes e botões ficam em global.css. */
+/* Styles used by demo/jardim.html. Colors, fonts and buttons are in global.css. */
 @layer utilities {
   .fixed {
     position: fixed;
@@ -9,6 +9,10 @@
   .inset-x-0 {
     left: 0;
     right: 0;
+  }
+  .inset-x-3 {
+    left: 0.75rem;
+    right: 0.75rem;
   }
   .inset-y-0 {
     top: 0;
@@ -35,14 +39,29 @@
   .z-40 {
     z-index: 40;
   }
+  .z-50 {
+    z-index: 50;
+  }
   .mx-auto {
     margin-inline: auto;
+  }
+  .mb-2 {
+    margin-bottom: 0.5rem;
+  }
+  .mb-4 {
+    margin-bottom: 1rem;
+  }
+  .ml-8 {
+    margin-left: 2rem;
   }
   .mt-1 {
     margin-top: 0.25rem;
   }
   .mt-3 {
     margin-top: 0.75rem;
+  }
+  .mt-4 {
+    margin-top: 1rem;
   }
   .mt-5 {
     margin-top: 1.25rem;
@@ -52,6 +71,9 @@
   }
   .mt-8 {
     margin-top: 2rem;
+  }
+  .block {
+    display: block;
   }
   .flex {
     display: flex;
@@ -85,8 +107,17 @@
     width: 1.75rem;
     height: 1.75rem;
   }
+  .max-h-\[72vh\] {
+    max-height: 72vh;
+  }
   .\!min-h-11 {
     min-height: 2.75rem !important;
+  }
+  .\!min-h-13 {
+    min-height: 3.25rem !important;
+  }
+  .min-h-0 {
+    min-height: 0;
   }
   .min-h-12 {
     min-height: 3rem;
@@ -133,6 +164,9 @@
   .flex-col {
     flex-direction: column;
   }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
   .items-center {
     align-items: center;
   }
@@ -157,11 +191,23 @@
   :where(.space-y-2 > :not(:last-child)) {
     margin-bottom: 0.5rem;
   }
+  :where(.space-y-3 > :not(:last-child)) {
+    margin-bottom: 0.75rem;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
   .\!rounded-full {
     border-radius: 9999px !important;
   }
   .rounded-2xl {
     border-radius: calc(var(--radius) + 8px);
+  }
+  .rounded-3xl {
+    border-radius: calc(var(--radius) + 12px);
+  }
+  .border {
+    border-width: 1px;
   }
   .border-b {
     border-bottom-width: 1px;
@@ -181,6 +227,9 @@
   .bg-card {
     background-color: var(--card);
   }
+  .bg-primary {
+    background-color: var(--primary);
+  }
   .bg-secondary {
     background-color: var(--secondary);
   }
@@ -190,8 +239,14 @@
   .\!p-0 {
     padding: 0 !important;
   }
+  .p-3 {
+    padding: 0.75rem;
+  }
   .p-4 {
     padding: 1rem;
+  }
+  .p-5 {
+    padding: 1.25rem;
   }
   .p-6 {
     padding: 1.5rem;
@@ -213,6 +268,9 @@
   }
   .pb-32 {
     padding-bottom: 8rem;
+  }
+  .pr-1 {
+    padding-right: 0.25rem;
   }
   .pt-8 {
     padding-top: 2rem;
@@ -237,6 +295,10 @@
   .text-4xl {
     font-size: 2.25rem;
     line-height: var(--leading, calc(2.5 / 2.25));
+  }
+  .text-base {
+    font-size: 1rem;
+    line-height: var(--leading, 1.5);
   }
   .text-sm {
     font-size: 0.875rem;
@@ -271,6 +333,16 @@
   .text-primary {
     color: var(--primary);
   }
+  .text-primary-foreground {
+    color: var(--primary-foreground);
+  }
+  .text-secondary-foreground {
+    color: var(--secondary-foreground);
+  }
+  .shadow-2xl {
+    --shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    box-shadow: var(--ring-shadow, 0 0 #0000), var(--shadow);
+  }
   .backdrop-blur {
     backdrop-filter: blur(8px);
   }
@@ -280,6 +352,19 @@
     }
   }
   @media (min-width: 40rem) {
+    .sm\:inset-x-auto {
+      left: auto;
+      right: auto;
+    }
+    .sm\:bottom-8 {
+      bottom: 2rem;
+    }
+    .sm\:right-8 {
+      right: 2rem;
+    }
+    .sm\:w-\[420px\] {
+      width: 420px;
+    }
     .sm\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -312,4 +397,4 @@
   }
 }
 
-/* Escreva abaixo as regras só desta página. Elas valem mais que as classes acima. */
+/* Add your own rules for this page below. They win over the classes above. */

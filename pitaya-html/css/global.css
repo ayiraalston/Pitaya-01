@@ -1,7 +1,7 @@
-/* Vale para todas as páginas: cores, fontes, elementos básicos, botões e cartões. */
+/* Shared by every page: colors, fonts, base elements, buttons and cards. */
 @layer reset, base, components, utilities;
 
-/* Mude as cores do site aqui. */
+/* Change the app colors here. */
 :root {
   --radius: 1.25rem;
   --background: oklch(0.9829 0.0089 0.12);
@@ -40,7 +40,7 @@
   --font-display: "DM Serif Display", Georgia, serif;
 }
 
-html:has(#alto-contraste:checked) {
+.high-contrast {
   --background: oklch(1 0 89.88);
   --foreground: oklch(0.18 0.01 340.92);
   --muted-foreground: oklch(0.28 0.02 340.92);
@@ -48,7 +48,7 @@ html:has(#alto-contraste:checked) {
   --secondary: oklch(0.9 0.05 351.95);
 }
 
-/* Estes valores são de um elemento só e não passam para os filhos. */
+/* These values belong to one element and are not passed to its children. */
 @property --leading { syntax: "*"; inherits: false; }
 @property --tx { syntax: "*"; inherits: false; }
 @property --ty { syntax: "*"; inherits: false; }
@@ -123,6 +123,13 @@ html:has(#alto-contraste:checked) {
   [hidden] {
     display: none !important;
   }
+  dialog[data-modal] {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    color: inherit;
+  }
 }
 
 @layer base {
@@ -167,9 +174,9 @@ html:has(#alto-contraste:checked) {
   }
 }
 
-html:has(#menos-movimento:checked) *,
-html:has(#menos-movimento:checked) *::before,
-html:has(#menos-movimento:checked) *::after {
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   scroll-behavior: auto !important;
@@ -244,6 +251,26 @@ html:has(#menos-movimento:checked) *::after {
     }
   }
 
+  .page-loading,
+  .page-message {
+    max-width: 40rem;
+    margin: 4rem auto;
+    padding: 0 1.25rem;
+    text-align: center;
+  }
+  .page-message h1 {
+    color: var(--primary);
+    font-size: 2.25rem;
+  }
+  .page-message p {
+    margin: 1rem 0 1.5rem;
+  }
+  .page-message div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
 }
 
 @keyframes grow-in {
@@ -261,297 +288,205 @@ html:has(#menos-movimento:checked) *::after {
   transform-origin: bottom center;
 }
 
-/* ---------- Interações só com CSS ---------- */
-
-/* Campo que existe para o teclado e o leitor de tela, mas não aparece. */
-.oculto {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-.opcao,
-.marcador,
-.botao-marcavel,
-.zoom-botao {
-  position: relative;
-  cursor: pointer;
-}
-.marcador {
-  position: absolute;
-}
-:is(.opcao, .botao-marcavel, .zoom-botao):has(:focus-visible) {
-  outline: 3px solid var(--ring);
-  outline-offset: 4px;
-}
-
-/* Faixa de protótipo no topo das páginas com conta. */
-.aviso {
-  padding: 0.5rem 1rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--secondary);
-  color: var(--primary);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-/* Etapas: aparece a que está no endereço (#pergunta-2) ou, sem endereço, a primeira.
-   As outras ficam invisíveis, mas continuam valendo para a contagem de acertos. */
-.passos {
-  position: relative;
-  counter-reset: pontos;
-}
-.passo {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-  scroll-margin-top: 7rem;
-}
-.passo:target,
-.passos:not(:has(> .passo:target)) > .passo:first-child {
-  position: static;
-  height: auto;
-  overflow: visible;
-  visibility: visible;
-}
-
-/* Fórmulas longas quebram a linha em vez de sair da caixa. */
-.opcao > span:last-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-/* Opção escolhida. */
-.opcao:has(:checked) {
-  border-color: var(--pitaya);
-  background: var(--secondary);
-  color: var(--primary);
-}
-.letra {
-  background: var(--secondary);
-  color: var(--primary);
-}
-.opcao:has(:checked) .letra {
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
-.marca {
-  background: transparent;
-}
-.marca svg {
-  visibility: hidden;
-}
-.passo:target .opcao:has(:checked) .marca svg,
-.passos:not(:has(> .passo:target)) > .passo:first-child .opcao:has(:checked) .marca svg {
-  visibility: visible;
-}
-
-/* Marcadores A–D sobre a tela de treino acompanham a opção escolhida. */
-.marcador {
-  background: var(--pitaya);
-}
-.passo:has([value="A"]:checked) .marcador-a,
-.passo:has([value="B"]:checked) .marcador-b,
-.passo:has([value="C"]:checked) .marcador-c,
-.passo:has([value="D"]:checked) .marcador-d {
-  background: var(--primary);
-  box-shadow: 0 0 0 4px var(--pitaya);
-}
-
-/* O botão de continuar só fica ativo depois da escolha. */
-.aguarde {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.passo:not(:has(.opcao :checked)) .seguinte,
-.passo:has(.opcao :checked) .aguarde,
-.responder:invalid .seguinte,
-.responder:valid .aguarde {
-  display: none;
-}
-
-/* Verificar resposta. "certa" marca a opção correta; "valor" é o campo do cálculo. */
-.passo:not(:has(.opcao :checked)) .verificar,
-.passo:has(.valor:placeholder-shown):not(:has([value="D"]:checked)) .verificar {
-  display: none;
-}
-.passo:has(.valor:placeholder-shown):not(:has([value="D"]:checked)) .aguarde {
-  display: inline-flex;
-}
-.verificar > summary {
-  cursor: pointer;
-  list-style: none;
-}
-.verificar > summary::-webkit-details-marker {
-  display: none;
-}
-.verificar[open] > summary {
-  display: none;
-}
-.certo,
-.passo:has(.certa:checked):not(:has(.valor:invalid)) .errado {
-  display: none;
-}
-.passo:has(.certa:checked):not(:has(.valor:invalid)) .certo {
-  display: block;
-}
-
-/* Pontos: cada resposta certa soma 1 (ou 20%, na avaliação de 5 perguntas). */
-.certa:checked {
-  counter-increment: pontos;
-}
-.porcento .certa:checked {
-  counter-increment: pontos 20;
-}
-.pontos::after {
-  content: counter(pontos);
-}
-/* Passa com 4 ou 5 respostas certas. */
-.aprovado {
-  display: none;
-}
-.passos:has(#pergunta-1 .certa:checked):has(#pergunta-2 .certa:checked):has(#pergunta-3 .certa:checked):has(#pergunta-4 .certa:checked),
-.passos:has(#pergunta-1 .certa:checked):has(#pergunta-2 .certa:checked):has(#pergunta-3 .certa:checked):has(#pergunta-5 .certa:checked),
-.passos:has(#pergunta-1 .certa:checked):has(#pergunta-2 .certa:checked):has(#pergunta-4 .certa:checked):has(#pergunta-5 .certa:checked),
-.passos:has(#pergunta-1 .certa:checked):has(#pergunta-3 .certa:checked):has(#pergunta-4 .certa:checked):has(#pergunta-5 .certa:checked),
-.passos:has(#pergunta-2 .certa:checked):has(#pergunta-3 .certa:checked):has(#pergunta-4 .certa:checked):has(#pergunta-5 .certa:checked) {
-  .aprovado {
-    display: block;
+/* Questions: listen button, picture answers, voice answers and simple training pictures. */
+@layer components {
+  .listen-button {
+    flex-shrink: 0;
+    padding-inline: 1rem;
+    &.is-on {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
   }
-  .reprovado {
-    display: none;
+  .button-main svg,
+  .button-secondary svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
   }
-}
-
-/* Zoom da tela de treino. */
-.quadro {
-  overflow: auto;
-}
-.zoom {
-  display: flex;
-  gap: 0.5rem;
-}
-.zoom-botao {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--card);
-  padding: 0 0.9rem;
-  color: var(--primary);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-.zoom-botao:has(:checked) {
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
-.passo:has(.zoom-150:checked) .zoom-conteudo {
-  width: 150%;
-  zoom: 1.5;
-}
-.passo:has(.zoom-200:checked) .zoom-conteudo {
-  width: 200%;
-  zoom: 2;
-}
-
-/* Ajuda da Lia. */
-.lia > summary {
-  cursor: pointer;
-  list-style: none;
-}
-.lia > summary::-webkit-details-marker {
-  display: none;
-}
-.lia-painel {
-  position: fixed;
-  right: 1rem;
-  bottom: 11rem;
-  z-index: 50;
-  width: min(26rem, calc(100vw - 2rem));
-  max-height: 60vh;
-  overflow-y: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--card);
-  padding: 1.25rem;
-  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-}
-.lia-painel > p {
-  margin: 0.5rem 0 1rem;
-}
-.lia-pergunta {
-  margin-top: 0.5rem;
-  border-radius: 1rem;
-  background: var(--secondary);
-  padding: 0.75rem 1rem;
-}
-.lia-pergunta summary {
-  cursor: pointer;
-  color: var(--primary);
-  font-weight: 600;
-}
-.lia-pergunta p {
-  margin-top: 0.5rem;
-}
-@media (min-width: 64rem) {
-  .lia-painel {
-    right: 2rem;
-    bottom: 7rem;
+  .training-marker {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
   }
-}
+  .training-text {
+    font-size: clamp(12px, 1.5vw, 17px);
+    line-height: 1.25;
+  }
+  .sheet-cell {
+    padding: 1.1% 2%;
+  }
+  .question-context {
+    max-width: 48rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+  }
 
-/* Vagas: filtro por modelo, salvar e remover. */
-.filtro {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.filtro label:has(:checked) {
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
-body:has(#modelo-presencial:checked) .vaga:not(.presencial),
-body:has(#modelo-hibrido:checked) .vaga:not(.hibrido),
-article:has(.remover:checked) {
-  display: none;
-}
-.salvar span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-.salvar:has(:checked) .nao-salva,
-.salvar:not(:has(:checked)) .salva {
-  display: none;
-}
+  .choice-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    > :first-child {
+      flex: 1 1 15rem;
+    }
+    p {
+      margin-top: 0.75rem;
+      color: var(--muted-foreground);
+    }
+  }
+  .choice-title {
+    color: var(--primary);
+    font-size: clamp(1.875rem, 5vw, 2.25rem);
+  }
+  .answer-grid {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    @media (min-width: 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .answer {
+    display: flex;
+    min-height: 4.5rem;
+    align-items: center;
+    gap: 1rem;
+    border: 2px solid var(--border);
+    border-radius: calc(var(--radius) + 8px);
+    background: var(--card);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    line-height: 1.35;
+    &:hover {
+      border-color: var(--pitaya);
+    }
+    &.is-on {
+      border-color: var(--primary);
+      background: var(--secondary);
+      color: var(--primary);
+    }
+  }
+  .answer-picture {
+    display: flex;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--secondary);
+    color: var(--primary);
+    &:empty {
+      display: none;
+    }
+    svg {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+    .is-on & {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+  }
+  .answer-check {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
 
-/* Conforto e acesso: valem na página em que foram marcados. */
-html:has(#texto-grande:checked) {
-  font-size: 125%;
-}
-html:has(#texto-grande:checked) body {
-  font-size: 22.5px;
-}
-html:has(#font-scale [value="1.125"]:checked) {
-  font-size: 112.5%;
-}
-html:has(#font-scale [value="1.25"]:checked) {
-  font-size: 125%;
-}
-.excluir > summary {
-  cursor: pointer;
-}
+  .voice-answer {
+    margin-top: 1.25rem;
+  }
+  .voice-panel {
+    margin-top: 0.75rem;
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--card);
+    padding: 1rem;
+    p + p {
+      margin-top: 0.5rem;
+    }
+    &.is-listening {
+      background: var(--secondary);
+      p {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        color: var(--primary);
+      }
+    }
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+    }
+  }
+  .voice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .voice-message:not(:empty) {
+    margin-top: 0.75rem;
+    font-weight: 600;
+  }
+  .voice-revoke {
+    min-height: 2.75rem;
+    color: var(--primary);
+    text-align: left;
+    text-decoration: underline;
+  }
 
-/* Espaço no fim da página para o botão da Lia não cobrir o conteúdo. */
-@media (min-width: 64rem) {
-  .lg\:pl-72 > main {
-    padding-bottom: 8rem;
+  .training-picture {
+    position: absolute;
+    inset: 0;
+    background: var(--background);
+    text-align: left;
+  }
+  .training-item {
+    position: absolute;
+    display: flex;
+    height: 15%;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0 2%;
+    font-size: clamp(14px, 2vw, 20px);
+    line-height: 1.15;
+    svg {
+      width: 1.5em;
+      height: 1.5em;
+      flex-shrink: 0;
+    }
+    &.tone-bar {
+      border-bottom: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      font-weight: 700;
+    }
+    &.tone-strong {
+      font-weight: 700;
+    }
+    &.tone-mark {
+      background: var(--accent);
+      font-weight: 600;
+    }
+    &.tone-field,
+    &.tone-button {
+      border: 1px solid var(--muted-foreground);
+      border-radius: 0.6rem;
+      background: var(--card);
+    }
+    &.tone-button {
+      font-weight: 600;
+    }
+    &.tone-bubble {
+      border-radius: 1rem;
+      background: var(--accent);
+    }
   }
 }

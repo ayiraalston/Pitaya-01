@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Redefinir senha | Pitaya</title>
-    <meta name="description" content="Defina uma nova senha para sua conta Pitaya.">
+    <title data-en="Reset password | Pitaya">Redefinir senha | Pitaya</title>
+    <meta name="description" content="Defina uma nova senha para sua conta Pitaya." data-en-content="Set a new password for your Pitaya account.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Redefinir senha | Pitaya">
     <meta property="og:description" content="Defina uma nova senha para sua conta Pitaya.">
@@ -17,29 +17,39 @@
     <link rel="stylesheet" href="css/pages/redefinir-senha.css">
   </head>
   <body>
-    <p class="aviso">PROTÓTIPO · Dados de exemplo da Marlene. Nada do que você digitar é enviado ou salvo.</p>
-    <div class="min-h-screen bg-background p-4">
-      <div class="mx-auto flex max-w-lg justify-end">
-        <a class="button-secondary !min-h-11 !px-3" aria-label="EN — Mudar para inglês" href="en/redefinir-senha.html" hreflang="en">
-          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"></path></svg>
-          <span>EN</span>
-        </a>
-      </div>
-      <div class="flex min-h-[calc(100vh-5rem)] items-center justify-center">
-        <div class="card-botanical w-full max-w-lg p-7">
-          <span class="inline-flex items-center gap-3 text-primary">
-            <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
-            <span class="font-display text-3xl tracking-tight">Pitaya</span>
-          </span>
-          <h1 class="mt-7 text-4xl text-primary">Redefinir senha</h1>
-          <form class="mt-6" action="entrar.html">
-            <label class="font-semibold" for="new-password">Nova senha</label>
-            <input id="new-password" class="mt-2 min-h-14 w-full rounded-2xl border bg-background px-4" type="password" required autocomplete="new-password" minlength="6">
-            <button class="button-main mt-5 w-full">Salvar nova senha</button>
-          </form>
-          <a class="mt-5 inline-flex min-h-12 items-center font-semibold text-primary underline" href="entrar.html">Voltar para entrar</a>
+    <p id="loading" class="page-loading" role="status">Carregando… / Loading…</p>
+    <div id="page" hidden>
+      <div class="min-h-screen bg-background p-4">
+        <div class="mx-auto flex max-w-lg justify-end">
+          <button class="button-secondary !min-h-11 !px-3" type="button" aria-label="Mudar para inglês" data-en-aria-label="Switch to Portuguese" data-bind="onclick:toggleLanguage"><svg data-icon="globe" class="size-4"></svg><span data-text="otherLanguage"></span></button>
+        </div>
+        <div class="flex min-h-[calc(100vh-5rem)] items-center justify-center">
+          <div class="card-botanical w-full max-w-lg p-7">
+            <span class="inline-flex items-center gap-3 text-primary">
+              <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
+              <span class="font-display text-3xl tracking-tight">Pitaya</span>
+            </span>
+            <h1 class="mt-7 text-4xl text-primary" data-en="Reset password">Redefinir senha</h1>
+            <form data-if="valid" class="mt-6" data-bind="onsubmit:submit">
+              <label class="font-semibold" for="new-password" data-en="New password">Nova senha</label>
+              <input id="new-password" class="mt-2 min-h-14 w-full rounded-2xl border bg-background px-4" type="password" required autocomplete="new-password" minlength="6">
+              <button class="button-main mt-5 w-full" data-bind="disabled:busy" data-text="buttonLabel"></button>
+            </form>
+            <p data-if="!valid" class="mt-4 text-muted-foreground" data-en="Open this page using the recovery link sent to your email.">Abra esta página pelo link de recuperação enviado ao seu e-mail.</p>
+            <p data-if="message" class="mt-4 text-primary" role="alert" data-text="message"></p>
+            <a class="mt-5 inline-flex min-h-12 items-center font-semibold text-primary underline" href="entrar.html" data-en="Back to sign in">Voltar para entrar</a>
+          </div>
         </div>
       </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/core/app.js" data-root=""></script>
+    <script src="js/core/icons.js"></script>
+    <script src="js/core/view.js"></script>
+    <script src="js/core/page.js"></script>
+    <script src="js/core/api.js"></script>
+    <script src="js/pages/redefinir-senha.js"></script>
   </body>
 </html>

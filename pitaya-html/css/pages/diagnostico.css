@@ -1,4 +1,4 @@
-/* Estilos de diagnostico.html (e das versões em inglês). Cores, fontes e botões ficam em global.css. */
+/* Styles used by diagnostico.html. Colors, fonts and buttons are in global.css. */
 @layer utilities {
   .absolute {
     position: absolute;
@@ -15,6 +15,10 @@
   .inset-x-0 {
     left: 0;
     right: 0;
+  }
+  .inset-x-3 {
+    left: 0.75rem;
+    right: 0.75rem;
   }
   .inset-y-0 {
     top: 0;
@@ -83,6 +87,9 @@
   .z-40 {
     z-index: 40;
   }
+  .z-50 {
+    z-index: 50;
+  }
   .z-\[100\] {
     z-index: 100;
   }
@@ -101,11 +108,17 @@
   .mb-3 {
     margin-bottom: 0.75rem;
   }
+  .mb-4 {
+    margin-bottom: 1rem;
+  }
   .mb-5 {
     margin-bottom: 1.25rem;
   }
   .mb-\[3\%\] {
     margin-bottom: 3%;
+  }
+  .ml-8 {
+    margin-left: 2rem;
   }
   .mt-1 {
     margin-top: 0.25rem;
@@ -133,6 +146,9 @@
   }
   .mt-\[4\%\] {
     margin-top: 4%;
+  }
+  .block {
+    display: block;
   }
   .flex {
     display: flex;
@@ -204,8 +220,20 @@
   .h-full {
     height: 100%;
   }
+  .max-h-\[72vh\] {
+    max-height: 72vh;
+  }
   .\!min-h-11 {
     min-height: 2.75rem !important;
+  }
+  .\!min-h-12 {
+    min-height: 3rem !important;
+  }
+  .\!min-h-13 {
+    min-height: 3.25rem !important;
+  }
+  .min-h-0 {
+    min-height: 0;
   }
   .min-h-13 {
     min-height: 3.25rem;
@@ -230,6 +258,9 @@
   }
   .w-full {
     width: 100%;
+  }
+  .max-w-2xl {
+    max-width: 42rem;
   }
   .max-w-3xl {
     max-width: 48rem;
@@ -272,6 +303,9 @@
   .-translate-y-24 {
     --ty: -6rem;
     transform: translate(var(--tx, 0), var(--ty, 0));
+  }
+  .touch-none {
+    touch-action: none;
   }
   .grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -318,20 +352,32 @@
   :where(.space-y-2 > :not(:last-child)) {
     margin-bottom: 0.5rem;
   }
+  :where(.space-y-3 > :not(:last-child)) {
+    margin-bottom: 0.75rem;
+  }
   :where(.space-y-5 > :not(:last-child)) {
     margin-bottom: 1.25rem;
   }
   :where(.space-y-6 > :not(:last-child)) {
     margin-bottom: 1.5rem;
   }
+  .overflow-hidden {
+    overflow: hidden;
+  }
   .overflow-x-auto {
     overflow-x: auto;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
   }
   .\!rounded-full {
     border-radius: 9999px !important;
   }
   .rounded-2xl {
     border-radius: calc(var(--radius) + 8px);
+  }
+  .rounded-3xl {
+    border-radius: calc(var(--radius) + 12px);
   }
   .rounded-full {
     border-radius: 9999px;
@@ -390,6 +436,9 @@
   .bg-leaf {
     background-color: var(--leaf);
   }
+  .bg-pitaya {
+    background-color: var(--pitaya);
+  }
   .bg-primary {
     background-color: var(--primary);
   }
@@ -414,6 +463,9 @@
   .p-6 {
     padding: 1.5rem;
   }
+  .p-8 {
+    padding: 2rem;
+  }
   .p-\[4\%\] {
     padding: 4%;
   }
@@ -432,8 +484,14 @@
   .px-4 {
     padding-inline: 1rem;
   }
+  .px-5 {
+    padding-inline: 1.25rem;
+  }
   .px-\[4\%\] {
     padding-inline: 4%;
+  }
+  .py-6 {
+    padding-block: 1.5rem;
   }
   .pb-2 {
     padding-bottom: 0.5rem;
@@ -443,6 +501,9 @@
   }
   .pb-\[env\(safe-area-inset-bottom\)\] {
     padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pr-1 {
+    padding-right: 0.25rem;
   }
   .pt-8 {
     padding-top: 2rem;
@@ -471,6 +532,10 @@
     font-size: 2.25rem;
     line-height: var(--leading, calc(2.5 / 2.25));
   }
+  .text-base {
+    font-size: 1rem;
+    line-height: var(--leading, 1.5);
+  }
   .text-lg {
     font-size: 1.125rem;
     line-height: var(--leading, calc(1.75 / 1.125));
@@ -482,6 +547,10 @@
   .text-xl {
     font-size: 1.25rem;
     line-height: var(--leading, 1.4);
+  }
+  .text-xs {
+    font-size: 0.75rem;
+    line-height: var(--leading, calc(1 / 0.75));
   }
   .text-\[11px\] {
     font-size: 11px;
@@ -527,6 +596,9 @@
   .tracking-tight {
     letter-spacing: -0.025em;
   }
+  .text-destructive {
+    color: var(--destructive);
+  }
   .text-foreground {
     color: var(--foreground);
   }
@@ -542,11 +614,18 @@
   .text-primary-foreground {
     color: var(--primary-foreground);
   }
+  .text-secondary-foreground {
+    color: var(--secondary-foreground);
+  }
   .text-success-foreground {
     color: var(--success-foreground);
   }
   .underline {
     text-decoration-line: underline;
+  }
+  .shadow-2xl {
+    --shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    box-shadow: var(--ring-shadow, 0 0 #0000), var(--shadow);
   }
   .shadow-lg {
     --shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
@@ -556,11 +635,21 @@
     --shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
     box-shadow: var(--ring-shadow, 0 0 #0000), var(--shadow);
   }
+  .ring-4 {
+    --ring-shadow: 0 0 0 4px var(--ring-color, currentcolor);
+    box-shadow: var(--ring-shadow), var(--shadow, 0 0 #0000);
+  }
+  .ring-pitaya {
+    --ring-color: var(--pitaya);
+  }
   .outline-hidden {
     outline: none;
   }
   .backdrop-blur {
     backdrop-filter: blur(8px);
+  }
+  .transition {
+    transition: color 150ms, background-color 150ms, border-color 150ms, opacity 150ms, box-shadow 150ms, transform 150ms;
   }
   .last\:flex-none:last-child {
     flex: none;
@@ -576,8 +665,24 @@
     .hover\:bg-muted:hover {
       background-color: var(--muted);
     }
+    .hover\:bg-primary:hover {
+      background-color: var(--primary);
+    }
   }
   @media (min-width: 40rem) {
+    .sm\:inset-x-auto {
+      left: auto;
+      right: auto;
+    }
+    .sm\:bottom-8 {
+      bottom: 2rem;
+    }
+    .sm\:right-8 {
+      right: 2rem;
+    }
+    .sm\:w-\[420px\] {
+      width: 420px;
+    }
     .sm\:w-auto {
       width: auto;
     }
@@ -589,6 +694,9 @@
     }
     .sm\:px-8 {
       padding-inline: 2rem;
+    }
+    .sm\:py-10 {
+      padding-block: 2.5rem;
     }
     .sm\:text-5xl {
       font-size: 3rem;
@@ -620,4 +728,4 @@
   }
 }
 
-/* Escreva abaixo as regras só desta página. Elas valem mais que as classes acima. */
+/* Add your own rules for this page below. They win over the classes above. */

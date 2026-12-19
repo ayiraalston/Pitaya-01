@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Confirmando conta | Pitaya</title>
-    <meta name="description" content="Confirmação segura da sua conta Pitaya.">
+    <title data-en="Confirming account | Pitaya">Confirmando conta | Pitaya</title>
+    <meta name="description" content="Confirmação segura da sua conta Pitaya." data-en-content="Secure confirmation of your Pitaya account.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Confirmando conta | Pitaya">
     <meta property="og:description" content="Confirmação segura da sua conta Pitaya.">
@@ -17,35 +17,46 @@
     <link rel="stylesheet" href="css/pages/confirmar-conta.css">
   </head>
   <body>
-    <p class="aviso">PROTÓTIPO · Dados de exemplo da Marlene. Nada do que você digitar é enviado ou salvo.</p>
-    <div class="min-h-screen bg-background p-4">
-      <div class="mx-auto flex max-w-lg justify-end">
-        <a class="button-secondary !min-h-11 !px-3" aria-label="EN — Mudar para inglês" href="en/confirmar-conta.html" hreflang="en">
-          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"></path></svg>
-          <span>EN</span>
-        </a>
-      </div>
-      <div class="flex min-h-[calc(100vh-5rem)] items-center justify-center">
-        <div class="card-botanical w-full max-w-lg p-8 text-center">
-          <span class="inline-flex items-center gap-3 text-primary">
-            <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
-            <span class="font-display text-3xl tracking-tight">Pitaya</span>
-          </span>
-          <div class="mt-6 text-left">
-            <form action="questionario.html">
-              <h1 class="text-3xl text-primary">Só falta seu consentimento</h1>
-              <p class="mt-3 text-muted-foreground">Para criar seu perfil, confirme o aviso de privacidade. Guardamos somente as respostas, preferências e o progresso necessários para seu aprendizado.</p>
-              <label class="mt-5 block font-semibold" for="callback-name">Como você quer ser chamada(o)?</label>
-              <input id="callback-name" class="mt-2 min-h-14 w-full rounded-2xl border bg-background px-4" value="Marlene" required>
+    <p id="loading" class="page-loading" role="status">Carregando… / Loading…</p>
+    <div id="page" hidden>
+      <div class="min-h-screen bg-background p-4">
+        <div class="mx-auto flex max-w-lg justify-end">
+          <button class="button-secondary !min-h-11 !px-3" type="button" aria-label="Mudar para inglês" data-en-aria-label="Switch to Portuguese" data-bind="onclick:toggleLanguage"><svg data-icon="globe" class="size-4"></svg><span data-text="otherLanguage"></span></button>
+        </div>
+        <div class="flex min-h-[calc(100vh-5rem)] items-center justify-center">
+          <div class="card-botanical w-full max-w-lg p-8 text-center">
+            <span class="inline-flex items-center gap-3 text-primary">
+              <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
+              <span class="font-display text-3xl tracking-tight">Pitaya</span>
+            </span>
+            <h1 data-if="error" class="mt-6 text-3xl text-primary" data-en="We could not confirm your account">Não foi possível confirmar</h1>
+            <p data-if="error" class="mt-3 text-muted-foreground" role="alert" data-text="error"></p>
+            <a data-if="error" class="button-main mt-6" href="entrar.html" data-en="Back to sign in">Voltar para entrar</a>
+            <div data-if="needsConsent" class="mt-6 text-left">
+              <h1 class="text-3xl text-primary" data-en="Just your consent is needed">Só falta seu consentimento</h1>
+              <p class="mt-3 text-muted-foreground" data-en="To create your profile, please confirm the privacy notice. We store only the answers, preferences and progress needed for your learning.">Para criar seu perfil, confirme o aviso de privacidade. Guardamos somente as respostas, preferências e o progresso necessários para seu aprendizado.</p>
+              <label class="mt-5 block font-semibold" for="callback-name" data-en="What should we call you?">Como você quer ser chamada(o)?</label>
+              <input id="callback-name" class="mt-2 min-h-14 w-full rounded-2xl border bg-background px-4" data-bind="value:name oninput:setName">
               <label class="mt-5 flex items-start gap-3">
-                <input class="mt-1 size-5" type="checkbox" required>
-                <span>Li e aceito o aviso de privacidade apresentado no cadastro.</span>
+                <input class="mt-1 size-5" type="checkbox" data-bind="checked:consent onchange:setConsent">
+                <span data-en="I have read and accept the privacy notice shown during registration.">Li e aceito o aviso de privacidade apresentado no cadastro.</span>
               </label>
-              <button class="button-main mt-6 w-full" type="submit">Confirmar e continuar</button>
-            </form>
+              <button class="button-main mt-6 w-full" type="button" data-bind="disabled:cannotFinish onclick:finish" data-text="buttonLabel"></button>
+            </div>
+            <h1 data-if="preparing" class="mt-6 text-3xl text-primary" data-en="Preparing your garden…">Preparando seu jardim…</h1>
+            <p data-if="preparing" class="mt-3 text-muted-foreground" data-en="We are confirming your account and restoring your progress.">Estamos confirmando sua conta e recuperando seu progresso.</p>
           </div>
         </div>
       </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/core/app.js" data-root=""></script>
+    <script src="js/core/icons.js"></script>
+    <script src="js/core/view.js"></script>
+    <script src="js/core/page.js"></script>
+    <script src="js/core/api.js"></script>
+    <script src="js/pages/confirmar-conta.js"></script>
   </body>
 </html>
