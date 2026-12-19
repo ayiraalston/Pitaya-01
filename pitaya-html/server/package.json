@@ -9,7 +9,6 @@
     "compare:ai": "node --env-file-if-exists=.env scripts/compare-ai-vs-rules.js"
   },
   "dependencies": {
-    "@lovable.dev/ai-gateway": "^0.3.6",
     "@supabase/supabase-js": "^2.120.1"
   }
 }

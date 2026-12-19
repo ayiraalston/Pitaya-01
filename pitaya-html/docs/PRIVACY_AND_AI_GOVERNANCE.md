@@ -41,7 +41,7 @@ Este documento reúne o aviso de privacidade em linguagem simples, o mapeamento 
 
 ## 3. Segurança de chaves e limites de IA (Task 7)
 
-- **Chaves somente no servidor:** `LOVABLE_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` vivem apenas em `server/.env` (no `.gitignore`) e nunca vão para o código do navegador.
+- **Chaves somente no servidor:** `AI_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY` vivem apenas em `server/.env` (no `.gitignore`) e nunca vão para o código do navegador.
 - **Limites aplicados *antes* de enviar qualquer requisição (`server/ai-metering.js`):**
   - `PITAYA_AI_USER_DAILY_LIMIT=12` chamadas/dia por pessoa (1 trilha + até 4 lições + até 7 dúvidas à Lia).
   - `PITAYA_AI_DEMO_DAILY_LIMIT=20` chamadas/dia no endpoint público de demonstração (`askDemoCompanion`).
@@ -49,7 +49,7 @@ Este documento reúne o aviso de privacidade em linguagem simples, o mapeamento 
   - `PITAYA_AI_MONTHLY_TOKEN_CAP=1000000` tokens/mês no projeto.
 - **Cache (`server/ai-cache.js`):** explicações de lições e respostas frequentes da Lia são reutilizadas por até 24h usando chaves sem PII, reduzindo chamadas repetidas.
 - **Provedor, cotas e custos:**
-  - O plano Lovable utilizado no protótipo inclui **4 créditos de IA por mês**, descritos como benefício temporário — **não** assumimos créditos gratuitos ilimitados nem ativamos cobrança automática.
+  - O cliente de IA é independente de provedor (padrão OpenAI-compatible via `fetch` nativo: OpenAI, Google Gemini, Groq ou Ollama local). **Não** assumimos cotas gratuitas ilimitadas nem ativamos cobrança automática.
   - O resumo de uso (`getAiUsageSummary`) separa explicitamente: **(1) uso medido** (chamadas, tokens de entrada/saída, latência, falhas e acertos de cache), **(2) custo no free tier** (`US$ 0` dentro da cota temporária) e **(3) custo pago estimado** (calculado somente quando o operador informa tarifas verificadas em `PITAYA_AI_INPUT_RATE_PER_1M` e `PITAYA_AI_OUTPUT_RATE_PER_1M`).
 - **Modo sem IA (`PITAYA_AI_ENABLED=false`):** toda a jornada (questionário, diagnóstico, trilha por regras, lições revisadas, avaliações, credenciais, vagas e Lia revisada) continua funcionando integralmente sem IA.
 

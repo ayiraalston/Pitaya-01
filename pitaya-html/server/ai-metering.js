@@ -89,7 +89,7 @@ function appendJsonl(record) {
 function recordAiUsage({
   feature,
   actorKey = "demo",
-  model = "openai/gpt-6.1-sol",
+  model = process.env.AI_MODEL || "gpt-4o-mini",
   inputTokens = 0,
   outputTokens = 0,
   usageReported = false,
@@ -274,10 +274,10 @@ function getAiUsageSummary(rates = {}) {
       byFeature,
     },
     cost: {
-      // Lovable plan currently lists 4 AI credits/month as a temporary benefit (not guaranteed for production).
+      // Free-tier quotas are limited and subject to provider terms; never assumed unlimited for production.
       freeTierCostUsd: 0,
       freeTierNote:
-        "Free-tier credits (e.g. Lovable 4 AI credits/month) are temporary and capped; do not assume unlimited free usage.",
+        "Free-tier provider quotas are capped and subject to terms; do not assume unlimited free usage or enable automatic billing.",
       ratesVerified,
       inputRatePer1MUsd: ratesVerified ? inputRatePer1M : null,
       outputRatePer1MUsd: ratesVerified ? outputRatePer1M : null,

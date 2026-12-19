@@ -1,4 +1,5 @@
-// AI calls through Lovable's gateway with metering, budget caps, PII checks, caching and no-AI fallback.
+// Provider-agnostic AI client using native fetch() (OpenAI-compatible API: OpenAI, Gemini, Groq, Ollama).
+// Includes metering, budget caps, PII checks, caching and no-AI fallback.
 // Every caller has a reviewed deterministic fallback for when AI is disabled, capped or unavailable.
 "use strict";
 const { companionFallback, interfaceHelp } = require("./content.js");
@@ -6,7 +7,15 @@ const metering = require("./ai-metering.js");
 const cache = require("./ai-cache.js");
 const privacy = require("./ai-privacy.js");
 
-const MODEL = "openai/gpt-6.1-sol";
+const DEFAULT_BASE_URL = "https://api.openai.com/v1";
+const DEFAULT_MODEL = "gpt-4o-mini";
+
+function providerConfig() {
+  const baseUrl = String(process.env.AI_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, "");
+  const model = String(process.env.AI_MODEL || DEFAULT_MODEL).trim();
+  const apiKey = String(process.env.AI_API_KEY || "").trim();
+  return { baseUrl, model, apiKey };
+}
 
 async function generateStructured({
   instructions,
@@ -17,12 +26,14 @@ async function generateStructured({
   actorKey = "demo",
   aiEnabledOverride,
 }) {
+  const { baseUrl, model, apiKey } = providerConfig();
+
   const budget = metering.checkAiBudget(actorKey, { aiEnabledOverride });
   if (!budget.allowed) {
     metering.recordAiUsage({
       feature,
       actorKey,
-      model: MODEL,
+      model,
       success: false,
       aiDisabled: budget.reason === "ai_disabled",
       blockedReason: budget.reason === "ai_disabled" ? null : budget.reason,
@@ -36,7 +47,7 @@ async function generateStructured({
     metering.recordAiUsage({
       feature,
       actorKey,
-      model: MODEL,
+      model,
       success: false,
       blockedReason: "pii_safety_guard",
       errorCode: safety.violations.join(","),
@@ -46,51 +57,71 @@ async function generateStructured({
     });
   }
 
-  if (!process.env.LOVABLE_API_KEY) {
+  const isLocalProvider = /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\b/i.test(baseUrl);
+  if (!apiKey && !isLocalProvider) {
     metering.recordAiUsage({
       feature,
       actorKey,
-      model: MODEL,
+      model,
       success: false,
       errorCode: "missing_api_key",
     });
-    throw Object.assign(new Error("LOVABLE_API_KEY is not configured"), {
+    throw Object.assign(new Error("AI_API_KEY is not configured"), {
       code: "missing_api_key",
     });
   }
 
   const startedAt = Date.now();
-  let output = "";
   let inputTokens = 0;
   let outputTokens = 0;
   let usageReported = false;
 
   try {
-    const { streamResponse } = await import("@lovable.dev/ai-gateway");
-    const stream = await streamResponse({
-      model: MODEL,
-      instructions,
-      input,
-      reasoning: { effort: "low" },
-      max_output_tokens: maxTokens,
-      text: {
-        format: { type: "json_schema", name: "kare_structured_response", schema, strict: true },
-      },
+    const headers = { "content-type": "application/json" };
+    if (apiKey) headers.authorization = `Bearer ${apiKey}`;
+
+    const response = await fetch(`${baseUrl}/chat/completions`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        model,
+        max_tokens: maxTokens,
+        temperature: 0.2,
+        response_format: {
+          type: "json_schema",
+          json_schema: { name: "pitaya_structured_response", schema, strict: true },
+        },
+        messages: [
+          { role: "system", content: instructions },
+          { role: "user", content: input },
+        ],
+      }),
     });
-    for await (const event of stream) {
-      if (event.type === "response.output_text.delta") output += event.delta;
-      if (event.type === "response.completed" && event.response && event.response.usage) {
-        inputTokens = Number(event.response.usage.input_tokens || 0);
-        outputTokens = Number(event.response.usage.output_tokens || 0);
-        usageReported = true;
-      }
+
+    if (!response.ok) {
+      throw Object.assign(new Error(`AI provider returned HTTP ${response.status}`), {
+        code: `http_${response.status}`,
+      });
     }
-    const result = JSON.parse(output);
+
+    const payload = await response.json();
+    if (payload && payload.usage) {
+      inputTokens = Number(payload.usage.prompt_tokens ?? payload.usage.input_tokens ?? 0);
+      outputTokens = Number(payload.usage.completion_tokens ?? payload.usage.output_tokens ?? 0);
+      usageReported = true;
+    }
+
+    const text = payload?.choices?.[0]?.message?.content;
+    if (typeof text !== "string" || !text.trim()) {
+      throw Object.assign(new Error("AI provider returned empty content"), { code: "empty_output" });
+    }
+
+    const result = JSON.parse(text);
     checkShape(result, schema);
     metering.recordAiUsage({
       feature,
       actorKey,
-      model: MODEL,
+      model,
       inputTokens: usageReported ? inputTokens : 0,
       outputTokens: usageReported ? outputTokens : 0,
       usageReported,
@@ -102,7 +133,7 @@ async function generateStructured({
     metering.recordAiUsage({
       feature,
       actorKey,
-      model: MODEL,
+      model,
       inputTokens: usageReported ? inputTokens : 0,
       outputTokens: usageReported ? outputTokens : 0,
       usageReported,
@@ -135,6 +166,7 @@ function checkShape(value, schema) {
 const educatorInstructions = `You are Pitaya Educator, a supportive competency-based digital workplace instructor for adult learners in Brazil. Recognize existing professional experience. Never infer ability from age, residence or education. Write in clear, respectful Brazilian Portuguese by default, and use English when the task requests English or bilingual output. Use only supplied competency IDs and reviewed source references. Never invent software buttons, controls, screenshot coordinates, accreditation or sources. Use realistic sample workplace situations. In learner-facing content, label examples as demo or sample content (demonstração or exemplo in Portuguese), never as fictional or fictício/fictícia. Keep explanations concise, practical and non-patronizing. AI personalizes explanations only; backend systems control assessment and credentials.`;
 
 async function generateCompanionGuidance(data, demo, options = {}) {
+  const { model } = providerConfig();
   const actorKey = options.actorKey || (demo ? "demo" : "account");
   const feature = demo ? "demo_companion" : "companion";
   const { input: safeData } = privacy.sanitizeCompanionInput(data);
@@ -142,7 +174,7 @@ async function generateCompanionGuidance(data, demo, options = {}) {
   const key = cache.companionCacheKey({ ...safeData, demo });
   const cached = cache.getCached(key);
   if (cached) {
-    metering.recordAiUsage({ feature, actorKey, model: MODEL, success: true, cacheHit: true });
+    metering.recordAiUsage({ feature, actorKey, model, success: true, cacheHit: true });
     return { response: cached, aiGenerated: true, cached: true };
   }
 
