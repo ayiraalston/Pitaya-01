@@ -32,7 +32,7 @@ test("age and “retired” never change rule-based results, job order or AI req
   assert.ok(audit.sameAiRequestsAcrossAges && audit.sameAiRequestsWithCue);
   // The check is only useful if age was really stored and results can differ.
   for (const row of audit.rows) assert.equal(row.storedAge, row.version);
-  assert.ok(audit.rows.every((row) => row.requestCount === 2));
+  assert.ok(audit.rows.every((row) => row.requestCount === (row.result.lessons.length ? 1 : 0)));
   assert.ok(audit.differentResults >= 8);
 });
 test("the check finds a rule that uses age", async () => {
@@ -107,11 +107,10 @@ test("ordinary AI variation alone is rarely called an age effect", async () => {
   }
   assert.ok(alarms <= 6, `${alarms} false alarms in 40`);
 });
-test("AI_PATHWAYS=off uses the deterministic pathway without calling the AI", async () => {
+test("pathway selection is deterministic without calling the AI", async () => {
   const original = ai.generateStructured;
   let calls = 0;
   ai.generateStructured = async () => ((calls += 1), Promise.reject(new Error("must not be called")));
-  process.env.AI_PATHWAYS = "off";
   try {
     const account = { supabase: memoryDatabase(), userId: "synthetic-person" };
     await accountFunctions.saveQuestionnaire({ answers: profiles[0].answers, completed: true }, account);
@@ -121,6 +120,5 @@ test("AI_PATHWAYS=off uses the deterministic pathway without calling the AI", as
     assert.ok(result.lessonIds.length >= 3);
   } finally {
     ai.generateStructured = original;
-    delete process.env.AI_PATHWAYS;
   }
 });

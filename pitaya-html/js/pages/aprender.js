@@ -11,15 +11,8 @@ Pitaya.page({
       hasPath: true,
       pathTitle: t(path.title, path.titleEn),
       pathSummary: t(path.summary, path.summaryEn),
-      pathSource: path.aiGenerated
-        ? t(
-            "Personalizada por IA com competências revisadas.",
-            "AI-personalized using reviewed competencies.",
-          )
-        : t(
-            "Trilha curada de contingência; a IA não estava disponível.",
-            "Reviewed fallback pathway; AI was unavailable.",
-          ),
+      pathSource: t("Trilha baseada nas competências da sua área e no diagnóstico.",
+        "Based on the skills required in your field and your diagnostic results."),
       lessons: path.lessonIds
         .map((id) => getBlueprint(id))
         .filter(Boolean)
@@ -32,6 +25,7 @@ Pitaya.page({
             category: local(getCompetency(lesson.competencyId).category),
             done,
             title: local(lesson.title),
+            why: local(path.recommendations[index].why),
             summary: local(lesson.summary),
             duration: lesson.duration,
             url: Pitaya.url("licao.html", { id: lesson.id }),

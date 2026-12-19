@@ -22,6 +22,7 @@ Pitaya.page({
             key: lesson.id,
             number: index + 1,
             title: local(lesson.title),
+            why: local(path.recommendations[index].why),
           })),
       }),
       busy: ctx.busy,

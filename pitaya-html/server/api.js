@@ -9,6 +9,7 @@ const check = require("./check.js");
 const ai = require("./ai.js");
 const grading = require("./grading.js");
 const diagnostic = require("./diagnostic.js");
+const { buildPath } = require("./pathway.js");
 const engine = require("./engine.js");
 
 const ASSESSMENTS = ["EML-03", "XLS-03"];
@@ -74,7 +75,7 @@ async function getBootstrap(input, { supabase, userId }) {
       evidenceCount: item.evidence_count,
       correctCount: item.correct_count,
     })),
-    learningPath: path && pathView(path),
+    learningPath: path && { id: path.id, ...planView(check.storedAnswers(questionnaire?.answers), competencies) },
     progress: progress.map((item) => ({
       lessonId: item.lesson_id,
       competencyId: item.lessons ? item.lessons.competency_id : "",
@@ -340,37 +341,19 @@ async function submitDiagnosticResponse(input, { supabase, userId }) {
 
 // ---------- Pathway ----------
 
-const fallbackPaths = {
-  finance: ["lesson-xls-sum", "lesson-xls-filter", "lesson-job-upload"],
-  administrative: ["lesson-eml-forward", "lesson-xls-sum", "lesson-doc-pdf", "lesson-job-upload"],
-  retail: ["lesson-wpp-replies", "lesson-eml-forward", "lesson-xls-sum", "lesson-job-upload"],
-  service: ["lesson-eml-forward", "lesson-wpp-replies", "lesson-doc-pdf", "lesson-job-upload"],
-  general: ["lesson-eml-forward", "lesson-xls-sum", "lesson-doc-pdf", "lesson-job-upload"],
-};
-const SUMMARY_EN =
-  "A short sequence that builds on your experience and develops the digital competencies most relevant to your goals.";
-const titleEn = (pathway) =>
-  pathway === "finance" ? "Your pathway back to finance" : "Your pathway to new opportunities";
-
-function pathView(path) {
+// Recompute on bootstrap so a newly earned credential immediately retires its lesson.
+function planView(answers, rows) {
+  const plan = buildPath(answers, rows);
+  const count = plan.lessonIds.length;
   return {
-    id: path.id,
-    pathwayType: path.pathway_type,
-    title: path.title,
-    titleEn: path.title_en || titleEn(path.pathway_type),
-    summary: path.summary,
-    summaryEn: path.summary_en || SUMMARY_EN,
-    lessonIds: path.lesson_ids,
-    aiGenerated: path.ai_generated,
+    ...plan, aiGenerated: false,
+    title: "Sua trilha personalizada", titleEn: "Your personalized pathway",
+    summary: count ? "Pratique as competências da sua área, começando pelas lacunas de base."
+      : "Não há outras lições revisadas para suas necessidades atuais.",
+    summaryEn: count ? "Practice skills for your field, starting with foundational gaps."
+      : "There are no additional reviewed lessons for your current needs.",
   };
 }
-
-// The only answers the AI sees: goal, timing, experience, interests, tools, topics, devices,
-// daily time, learning style and digital familiarity. Employment situation, internet access,
-// work conditions, location and accessibility needs stay on the server.
-const AI_QUESTIONS = ["q1", "q3", "q4", "q5", "q6", "q7", "q8", "q10", "q11", "familiarity"];
-const answersForAi = (answers) =>
-  Object.fromEntries(AI_QUESTIONS.filter((id) => answers[id]).map((id) => [id, answers[id]]));
 
 async function generateLearningPath(input, { supabase, userId }) {
   const [answers, competencies] = await Promise.all([
@@ -382,54 +365,7 @@ async function generateLearningPath(input, { supabase, userId }) {
         .eq("user_id", userId),
     ),
   ]);
-  const pathway = engine.inferPathway(answers);
-  const allowed = content.lessonBlueprints.map((item) => item.id);
-  let result = {
-    pathwayType: pathway,
-    title:
-      pathway === "finance"
-        ? "Sua trilha para retomar as finanças"
-        : "Sua trilha para novas oportunidades",
-    titleEn: titleEn(pathway),
-    summary:
-      "Uma sequência curta que aproveita sua experiência e desenvolve as competências digitais mais relevantes para seus objetivos.",
-    summaryEn: SUMMARY_EN,
-    lessonIds: engine.recommendLessons(fallbackPaths[pathway], answers),
-  };
-  let aiGenerated = false;
-  try {
-    // Set this if the age-fairness check finds an effect: see fairness/RESULTS.md.
-    if (process.env.AI_PATHWAYS === "off") throw new Error("AI pathways are turned off");
-    const text = { type: "string" };
-    result = await ai.generateStructured({
-      instructions: ai.educatorInstructions,
-      input: `Create a personalized learning pathway in Brazilian Portuguese and English. Choose only from these approved lesson IDs: ${allowed.join(", ")}. The pathway types are career_specific, general_readiness, or rapid_upskilling. Select 3 to 4 lessons. Do not repeat demonstrated skills unless needed as a prerequisite. Learner questionnaire: ${JSON.stringify(answersForAi(answers))}. Competency evidence: ${JSON.stringify(competencies)}. Return pathwayType, lessonIds, Portuguese title and summary, plus faithful English titleEn and summaryEn translations.`,
-      schema: {
-        type: "object",
-        properties: {
-          pathwayType: {
-            type: "string",
-            enum: ["career_specific", "general_readiness", "rapid_upskilling"],
-          },
-          title: text,
-          titleEn: text,
-          summary: text,
-          summaryEn: text,
-          lessonIds: {
-            type: "array",
-            items: { type: "string", enum: allowed },
-            minItems: 3,
-            maxItems: 4,
-          },
-        },
-        required: ["pathwayType", "title", "titleEn", "summary", "summaryEn", "lessonIds"],
-        additionalProperties: false,
-      },
-    });
-    aiGenerated = true;
-  } catch (error) {
-    console.error("Reviewed pathway used instead of AI:", error.message);
-  }
+  const result = planView(answers, competencies);
   const path = await must(
     supabase
       .from("learning_paths")
@@ -441,7 +377,7 @@ async function generateLearningPath(input, { supabase, userId }) {
         summary: result.summary,
         summary_en: result.summaryEn,
         lesson_ids: result.lessonIds,
-        ai_generated: aiGenerated,
+        ai_generated: result.aiGenerated,
       })
       .select("*")
       .single(),
@@ -452,7 +388,7 @@ async function generateLearningPath(input, { supabase, userId }) {
       .update({ onboarding_step: "learning", updated_at: now() })
       .eq("user_id", userId),
   );
-  return pathView(path);
+  return { id: path.id, ...result };
 }
 
 // ---------- Lessons ----------
