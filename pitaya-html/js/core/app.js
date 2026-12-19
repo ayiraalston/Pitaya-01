@@ -1,4 +1,4 @@
-// Shared by every page: language, accessibility preferences, narration and links.
+// Shared by every page: language, accessibility preferences, narration, microphone and links.
 (function () {
   "use strict";
   const STORE = "kare-ui-preferences";
@@ -21,6 +21,7 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) prefs.reducedMotion = true;
 
   const listeners = [];
+  let narration = null; // What is being read aloud now: { text }.
 
   function applyPreferences() {
     const html = document.documentElement;
@@ -49,8 +50,10 @@
     setPreferences(patch) {
       Object.assign(prefs, patch);
       applyPreferences();
-      listeners.forEach((listener) => listener());
+      Pitaya.refresh();
     },
+    /** Draws the page and the menus again. */
+    refresh: () => listeners.forEach((listener) => listener()),
     onPreferences: (listener) => listeners.push(listener),
 
     param: (name) => new URLSearchParams(location.search).get(name) || "",
@@ -62,17 +65,100 @@
       return `${page}${query}`;
     },
 
+    canSpeak: "speechSynthesis" in window,
+    isSpeaking: (text) => Boolean(narration) && (text === undefined || narration.text === text),
     speak(text) {
-      if (!("speechSynthesis" in window)) return;
+      if (!Pitaya.canSpeak) return;
+      Pitaya.voice.stop(); // The microphone must not hear the narration.
       speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = Pitaya.locale();
-      utterance.rate = prefs.narrationRate;
-      speechSynthesis.speak(utterance);
+      const current = (narration = { text });
+      const finished = () => {
+        if (narration !== current) return;
+        narration = null;
+        Pitaya.refresh();
+      };
+      // One sentence at a time: some browsers cut long texts in the middle.
+      const sentences = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+      sentences.forEach((sentence, index) => {
+        const utterance = new SpeechSynthesisUtterance(sentence);
+        utterance.lang = Pitaya.locale();
+        utterance.rate = prefs.narrationRate;
+        if (index === sentences.length - 1) utterance.onend = finished;
+        utterance.onerror = finished;
+        speechSynthesis.speak(utterance);
+      });
+      Pitaya.refresh();
     },
     stopSpeaking() {
-      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      if (!Pitaya.canSpeak) return;
+      speechSynthesis.cancel();
+      if (!narration) return;
+      narration = null;
+      Pitaya.refresh();
     },
+  });
+
+  // Microphone, only after the person agrees on this page. `allowed` is never saved: each page asks.
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let listening = null;
+  const voice = (Pitaya.voice = {
+    supported: Boolean(Recognition),
+    allowed: false,
+    /** Listens to one sentence. onStop gets "heard", "silent", "stopped", "blocked" or "failed". */
+    listen({ onText, onStop }) {
+      if (!voice.supported || !voice.allowed) return;
+      voice.stop();
+      Pitaya.stopSpeaking();
+      const recognition = new Recognition();
+      let reason = "silent";
+      const finish = () => {
+        if (listening !== session) return;
+        listening = null;
+        clearTimeout(limit);
+        onStop(reason);
+      };
+      const session = (listening = {
+        stop() {
+          reason = "stopped";
+          recognition.abort(); // Throws away what was being said.
+          finish();
+        },
+      });
+      const limit = setTimeout(() => session.stop(), 20000);
+      recognition.lang = Pitaya.locale();
+      recognition.interimResults = false;
+      recognition.continuous = false;
+      recognition.onresult = (event) => {
+        if (listening !== session) return;
+        reason = "heard";
+        onText(event.results[0][0].transcript);
+      };
+      recognition.onerror = ({ error }) => {
+        if (["not-allowed", "service-not-allowed", "audio-capture"].includes(error)) {
+          reason = "blocked";
+          voice.allowed = false;
+        } else if (error !== "no-speech") reason = "failed";
+        finish();
+      };
+      recognition.onend = finish;
+      try {
+        recognition.start();
+      } catch {
+        reason = "failed";
+        setTimeout(finish);
+      }
+    },
+    stop() {
+      if (listening) listening.stop();
+    },
+  });
+  // Leaving the page turns off the microphone and the narration.
+  window.addEventListener("pagehide", () => {
+    voice.stop();
+    Pitaya.stopSpeaking();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) voice.stop();
   });
 
   // Names every page can use in its HTML without declaring them in its own script.
@@ -85,6 +171,7 @@
     increaseText: () =>
       Pitaya.setPreferences({ fontScale: prefs.fontScale >= 1.25 ? 1 : prefs.fontScale + 0.125 }),
     readPage(event) {
+      if (Pitaya.isSpeaking()) return Pitaya.stopSpeaking(); // A second press stops it.
       const header = event.currentTarget.closest("header");
       const title = header.querySelector("h1").textContent;
       const description = header.querySelector("[data-description]");
