@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="Lesson | Pitaya">Lição | Pitaya</title>
+    <meta name="description" content="Lição interativa com demonstração e prática visual." data-en-content="Interactive lesson with demonstration and visual practice.">
+    <meta property="og:site_name" content="Pitaya">
+    <meta property="og:title" content="Lição | Pitaya">
+    <meta property="og:description" content="Lição interativa com demonstração e prática visual.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/pages/licao.css">
+  </head>
+  <body>
+    <p id="loading" class="page-loading" role="status">Preparando sua lição com conteúdo revisado… / Preparing your lesson…</p>
+    <div id="page" hidden>
+      <div class="mx-auto max-w-5xl">
+        <a class="mb-5 inline-flex min-h-12 items-center gap-2 font-semibold text-primary" href="aprender.html"><svg data-icon="arrow-left" class="size-5"></svg><span data-en="Back to Learn">Voltar para Aprender</span></a>
+        <div data-component="lifecycle" data-props="current=3 compact=true"></div>
+        <div class="mt-5">
+          <header class="mb-8">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-pitaya" data-text="eyebrow"></p>
+                <h1 class="text-4xl text-primary sm:text-5xl" data-text="title"></h1>
+                <p class="mt-4 max-w-3xl text-lg text-muted-foreground" data-text="description" data-description></p>
+              </div>
+              <button class="button-secondary shrink-0 !min-h-12 !px-3" type="button" aria-label="Ouvir esta página" data-en-aria-label="Hear this page" data-bind="onclick:readPage">
+                <svg data-icon="volume" class="size-5"></svg>
+              </button>
+            </div>
+          </header>
+        </div>
+        <div class="mb-5 flex gap-2" aria-label="Progresso da lição" data-en-aria-label="Lesson progress">
+          <span data-each="steps" class="h-2 flex-1 rounded-full" data-class="reached ? bg-pitaya : bg-secondary"></span>
+        </div>
+        <div data-component="assignment" data-props="competencyId:competencyId"></div>
+        <section class="card-botanical p-5 sm:p-8">
+          <div data-if="introStep">
+            <span class="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-sm font-bold text-success-foreground"><svg data-icon="sparkles" class="size-4"></svg><span data-en="Why this matters">Por que isso importa</span></span>
+            <p class="mt-5 text-xl leading-relaxed" data-text="relevance"></p>
+            <p class="mt-5 leading-relaxed text-muted-foreground" data-text="explanation"></p>
+          </div>
+          <div data-if="demoStep">
+            <div class="flex items-center gap-3">
+              <svg data-icon="eye" class="size-7 text-pitaya"></svg>
+              <h2 class="text-3xl text-primary" data-en="Watch the demonstration">Observe a demonstração</h2>
+            </div>
+            <ol class="mt-6 space-y-4">
+              <li data-each="demonstration" class="flex items-start gap-4 rounded-2xl bg-background p-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-primary" data-text="number"></span><span data-text="text"></span></li>
+            </ol>
+            <p class="mt-5 text-sm text-muted-foreground" data-en="Practice screens are training recreations with sample data, not AI-fabricated screenshots.">As telas da prática são recriações educacionais com dados de exemplo, não capturas fabricadas por IA.</p>
+          </div>
+          <div data-if="question">
+            <p class="mb-4 text-sm font-bold uppercase tracking-widest text-pitaya" data-text="practiceLabel"></p>
+            <div data-component="visual-question" data-props="question:question selected:selected onSelect:select disabled:locked"></div>
+            <div data-component="work-product" data-props="question:question value:workValue onChange:setWorkValue disabled:locked"></div>
+            <div data-if="feedback" class="mt-5 flex items-start gap-3 rounded-2xl p-4" data-class="correct ? bg-accent text-success-foreground : bg-secondary text-secondary-foreground" role="status">
+              <svg data-if="correct" data-icon="check" class="mt-1 size-6 shrink-0"></svg>
+              <svg data-if="!correct" data-icon="x" class="mt-1 size-6 shrink-0"></svg>
+              <div>
+                <strong data-text="feedbackTitle"></strong>
+                <p class="mt-1" data-text="feedbackText"></p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 flex justify-end">
+            <button class="button-main" type="button" data-bind="disabled:cannotContinue onclick:next"><span data-text="nextLabel"></span><svg data-icon="arrow-right" class="size-5"></svg></button>
+          </div>
+          <p data-if="failed" class="mt-4 text-destructive" role="alert" data-en="We could not continue. Your answer remains here; please try again.">Não foi possível continuar. Sua resposta continua nesta tela; tente novamente.</p>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/core/app.js" data-root=""></script>
+    <script src="js/core/icons.js"></script>
+    <script src="js/core/view.js"></script>
+    <script src="js/core/page.js"></script>
+    <script src="js/core/api.js"></script>
+    <script src="js/data/workplace-lessons.js"></script>
+    <script src="js/data/content.js"></script>
+    <script src="js/data/companion-help.js"></script>
+    <script src="js/components/companion.js"></script>
+    <script src="js/components/lifecycle.js"></script>
+    <script src="js/components/visual-question.js"></script>
+    <script src="js/components/assignment.js"></script>
+    <script src="js/components/work-product.js"></script>
+    <script src="js/components/app-shell.js"></script>
+    <script src="js/pages/licao.js"></script>
+  </body>
+</html>

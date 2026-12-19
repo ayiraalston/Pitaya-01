@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Perfil e acessibilidade | Pitaya</title>
-    <meta name="description" content="Gerencie seus dados essenciais e preferências de acessibilidade.">
+    <title data-en="Profile and accessibility | Pitaya">Perfil e acessibilidade | Pitaya</title>
+    <meta name="description" content="Gerencie seus dados essenciais e preferências de acessibilidade." data-en-content="Manage your essential details and accessibility preferences.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Perfil e acessibilidade | Pitaya">
     <meta property="og:description" content="Gerencie seus dados essenciais e preferências de acessibilidade.">
@@ -17,189 +17,110 @@
     <link rel="stylesheet" href="css/pages/perfil.css">
   </head>
   <body>
-    <div class="min-h-screen bg-background">
-      <a class="fixed left-3 top-3 z-[100] -translate-y-24 rounded-lg bg-primary p-3 text-primary-foreground focus:translate-y-0" href="#main-content">Pular para o conteúdo</a>
-      <p class="aviso">PROTÓTIPO · Dados de exemplo da Marlene. Nada do que você digitar é enviado ou salvo.</p>
-      <aside class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r bg-card p-6 lg:flex">
-        <a href="inicio.html" aria-label="Pitaya — Início">
-          <span class="inline-flex items-center gap-3 text-primary">
-            <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
-            <span class="font-display text-3xl tracking-tight">Pitaya</span>
-          </span>
-        </a>
-        <p class="mt-3 text-sm text-muted-foreground">Experiência que continua florescendo.</p>
-        <nav class="mt-10 flex-1 space-y-2" aria-label="Navegação principal">
-          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="inicio.html">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-            <span>Início</span>
-          </a>
-          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="aprender.html">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
-            <span>Aprender</span>
-          </a>
-          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="jardim.html">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
-            <span>Meu Jardim</span>
-          </a>
-          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold text-foreground hover:bg-muted" href="oportunidades.html">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M22 13a18.15 18.15 0 0 1-20 0"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-            <span>Oportunidades</span>
-          </a>
-          <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 font-semibold bg-secondary text-primary" href="perfil.html">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
-            <span>Perfil</span>
-          </a>
-        </nav>
-        <a class="mb-3 flex min-h-13 items-center gap-3 rounded-2xl bg-accent px-4 font-semibold text-success-foreground" href="passaporte.html">
-          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
-          <span>Passaporte Digital</span>
-        </a>
-        <a class="flex min-h-13 items-center gap-3 rounded-2xl px-4 text-left font-semibold text-muted-foreground hover:bg-muted" href="entrar.html">
-          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path></svg>
-          <span>Sair da conta</span>
-        </a>
-      </aside>
-      <div class="lg:pl-72">
-        <header class="sticky top-0 z-30 flex min-h-20 items-center justify-between border-b bg-background/95 px-4 backdrop-blur sm:px-8">
-          <a class="lg:hidden" href="inicio.html" aria-label="Pitaya — Início">
-            <span class="inline-flex items-center gap-3 text-primary">
-              <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
-            </span>
-          </a>
-          <div class="hidden text-sm text-muted-foreground lg:block">Aprendizado no seu ritmo, sem pressa e sem comparação.</div>
-          <div class="flex items-center gap-2">
-            <label class="button-secondary !min-h-11 !px-3 botao-marcavel">
-              <input class="oculto" type="checkbox" id="texto-grande" aria-label="Aumentar texto">
-              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
-              <span class="font-display text-xl">A</span>
-            </label>
-            <a class="button-secondary !min-h-11 !px-4" aria-label="EN — Mudar para inglês" href="en/perfil.html" hreflang="en">EN</a>
+    <p id="loading" class="page-loading" role="status">Carregando… / Loading…</p>
+    <div id="page" hidden>
+      <div class="mx-auto max-w-4xl">
+        <header class="mb-8">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h1 class="text-4xl text-primary sm:text-5xl" data-en="Profile and accessibility">Perfil e acessibilidade</h1>
+              <p class="mt-4 max-w-3xl text-lg text-muted-foreground" data-en="Adjust Pitaya to your way of learning. You can change these choices anytime." data-description>Ajuste o Pitaya para o seu jeito de aprender. Suas escolhas podem ser alteradas a qualquer momento.</p>
+            </div>
+            <button class="button-secondary shrink-0 !min-h-12 !px-3" type="button" aria-label="Ouvir esta página" data-en-aria-label="Hear this page" data-bind="onclick:readPage">
+              <svg data-icon="volume" class="size-5"></svg>
+            </button>
           </div>
         </header>
-        <main id="main-content" class="mx-auto max-w-7xl px-4 pb-32 pt-8 sm:px-8 lg:pb-16">
-          <div class="mx-auto max-w-4xl">
-            <header class="mb-8">
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <h1 class="text-4xl text-primary sm:text-5xl">Perfil e acessibilidade</h1>
-                  <p class="mt-4 max-w-3xl text-lg text-muted-foreground">Ajuste o Pitaya para o seu jeito de aprender. Suas escolhas podem ser alteradas a qualquer momento.</p>
-                </div>
-              </div>
-            </header>
-            <div class="card-botanical p-6 sm:p-8">
-              <h2 class="text-2xl text-primary">Seus dados essenciais</h2>
-              <div class="mt-5 grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label class="mb-2 block font-semibold" for="profile-name">Nome preferido</label>
-                  <input id="profile-name" class="min-h-14 w-full rounded-xl border bg-background px-4" required minlength="2" value="Marlene">
-                </div>
-                <div>
-                  <label class="mb-2 block font-semibold" for="profile-age">Faixa etária (opcional)</label>
-                  <select id="profile-age" class="min-h-14 w-full rounded-xl border bg-background px-4">
-                    <option value="">Prefiro não responder</option>
-                    <option value="under-40">Menos de 40</option>
-                    <option value="40-49">40–49</option>
-                    <option value="50-59" selected>50–59</option>
-                    <option value="60-69">60–69</option>
-                    <option value="70-plus">70+</option>
-                  </select>
-                </div>
-              </div>
-              <h2 class="mt-8 text-2xl text-primary">Conforto e acesso</h2>
-              <div class="mt-4 space-y-3">
-                <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl bg-background p-4">
-                  <input class="size-5" type="checkbox" id="alto-contraste">
-                  <span>Alto contraste</span>
-                </label>
-                <label class="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl bg-background p-4">
-                  <input class="size-5" type="checkbox" id="menos-movimento">
-                  <span>Reduzir animações e movimento</span>
-                </label>
-              </div>
-              <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label class="mb-2 block font-semibold" for="font-scale">Tamanho do texto</label>
-                  <select id="font-scale" class="min-h-14 w-full rounded-xl border bg-background px-4">
-                    <option value="1" selected>Padrão</option>
-                    <option value="1.125">Grande</option>
-                    <option value="1.25">Extra grande</option>
-                  </select>
-                </div>
-              </div>
-              <p class="mt-5 text-sm text-muted-foreground">Os ajustes valem enquanto esta página estiver aberta. Para mudar o idioma, use o botão EN no topo.</p>
+        <form class="card-botanical p-6 sm:p-8" data-bind="onsubmit:save">
+          <h2 class="text-2xl text-primary" data-en="Your essential details">Seus dados essenciais</h2>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-2 block font-semibold" for="profile-name" data-en="Preferred name">Nome preferido</label>
+              <input id="profile-name" class="min-h-14 w-full rounded-xl border bg-background px-4" required minlength="2" data-bind="value:name oninput:setName">
             </div>
-            <section class="mt-6 rounded-2xl border border-destructive p-6">
-              <h2 class="text-2xl text-destructive">Excluir conta</h2>
-              <p class="mt-2 text-muted-foreground">Apaga permanentemente sua conta, respostas, progresso, vagas salvas e credenciais. Esta ação não pode ser desfeita.</p>
-              <details class="excluir">
-                <summary class="mt-5 inline-flex min-h-13 items-center gap-2 rounded-full border border-destructive px-5 font-bold text-destructive">
-                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
-                  <span>Excluir minha conta</span>
-                </summary>
-                <div class="mt-5 rounded-2xl bg-background p-4">
-                  <p>Este é só um exemplo: não existe uma conta para apagar.</p>
-                  <a class="button-secondary mt-5" href="index.html">Sair para a página inicial</a>
-                </div>
-              </details>
-            </section>
+            <div>
+              <label class="mb-2 block font-semibold" for="profile-age" data-en="Age range (optional)">Faixa etária (opcional)</label>
+              <select id="profile-age" class="min-h-14 w-full rounded-xl border bg-background px-4" data-bind="value:age onchange:setAge">
+                <option value="" data-en="Prefer not to answer">Prefiro não responder</option>
+                <option value="under-40" data-en="Under 40">Menos de 40</option>
+                <option value="40-49">40–49</option>
+                <option value="50-59">50–59</option>
+                <option value="60-69">60–69</option>
+                <option value="70-plus">70+</option>
+              </select>
+            </div>
           </div>
-        </main>
-      </div>
-      <nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t bg-card px-1 pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Navegação principal">
-        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="inicio.html">
-          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
-          <span class="leading-tight">Início</span>
-        </a>
-        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="aprender.html">
-          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
-          <span class="leading-tight">Aprender</span>
-        </a>
-        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="jardim.html">
-          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
-          <span class="leading-tight">Meu Jardim</span>
-        </a>
-        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold" href="oportunidades.html">
-          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M22 13a18.15 18.15 0 0 1-20 0"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
-          <span class="leading-tight">Oportunidades</span>
-        </a>
-        <a class="flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] font-bold text-pitaya" href="perfil.html">
-          <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
-          <span class="leading-tight">Perfil</span>
-        </a>
-      </nav>
-      <details class="lia">
-        <summary class="button-main fixed bottom-24 right-4 z-40 size-16 !rounded-full !p-0 shadow-xl lg:bottom-8 lg:right-8" aria-label="Abrir ajuda da Lia">
-          <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
-        </summary>
-        <section class="lia-painel" aria-label="Ajuda da Lia">
-          <h2 class="text-2xl text-primary">Lia</h2>
-          <p>Olá! Sou Lia, sua guia Pitaya. Escolha uma pergunta:</p>
-          <details class="lia-pergunta" name="lia">
-            <summary>Como começo uma lição?</summary>
-            <p>Abra Aprender e escolha Começar ou Abrir lição. Escolha uma resposta e use Verificar resposta; depois, Continuar.</p>
-          </details>
-          <details class="lia-pergunta" name="lia">
-            <summary>O que é o Meu Jardim?</summary>
-            <p>Cada planta mostra uma área de aprendizagem. Elas crescem quando você aprende e nunca murcham quando você faz uma pausa.</p>
-          </details>
-          <details class="lia-pergunta" name="lia">
-            <summary>Como deixo o texto maior?</summary>
-            <p>Use o botão A no topo da página. No Perfil você também encontra o alto contraste. Os ajustes valem só na página aberta.</p>
-          </details>
-          <details class="lia-pergunta" name="lia">
-            <summary>Como mudo o idioma?</summary>
-            <p>Use o botão EN no topo da página. Para voltar ao português, use PT.</p>
-          </details>
-          <details class="lia-pergunta" name="lia">
-            <summary>As vagas são reais?</summary>
-            <p>Não, são exemplos. Use Buscar vagas reais para abrir uma busca externa. Você não precisa terminar as lições para procurar trabalho.</p>
-          </details>
-          <details class="lia-pergunta" name="lia">
-            <summary>Para que serve o Passaporte?</summary>
-            <p>Ele reúne as credenciais de conhecimento. Elas exigem pelo menos 80% na avaliação independente.</p>
-          </details>
+          <h2 class="mt-8 text-2xl text-primary" data-en="Comfort and access">Conforto e acesso</h2>
+          <div class="mt-4 space-y-3">
+            <label data-each="switches" class="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl bg-background p-4">
+              <input class="size-5" type="checkbox" data-bind="checked:checked onchange:change">
+              <span data-text="label"></span>
+            </label>
+          </div>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="mb-2 block font-semibold" for="font-scale" data-en="Text size">Tamanho do texto</label>
+              <select id="font-scale" class="min-h-14 w-full rounded-xl border bg-background px-4" data-bind="value:fontScale onchange:setFontScale">
+                <option value="1" data-en="Default">Padrão</option>
+                <option value="1.125" data-en="Large">Grande</option>
+                <option value="1.25" data-en="Extra large">Extra grande</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-2 block font-semibold" for="narration-rate" data-en="Narration speed">Velocidade da narração</label>
+              <select id="narration-rate" class="min-h-14 w-full rounded-xl border bg-background px-4" data-bind="value:narrationRate onchange:setNarrationRate">
+                <option value="0.75" data-en="Slower">Mais lenta</option>
+                <option value="1" data-en="Default">Padrão</option>
+                <option value="1.2" data-en="Faster">Mais rápida</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-5">
+            <label class="mb-2 block font-semibold" for="profile-language" data-en="App language">Idioma do aplicativo</label>
+            <select id="profile-language" class="min-h-14 w-full rounded-xl border bg-background px-4" data-bind="value:language onchange:setLanguage">
+              <option value="pt">Português (Brasil)</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <button class="button-main mt-7" data-bind="disabled:cannotSave" data-text="saveLabel"></button>
+          <p data-if="saved" class="mt-3 inline-flex items-center gap-2 text-success-foreground" role="status"><svg data-icon="check" class="size-5"></svg><span data-en="Preferences saved to your account.">Preferências salvas na sua conta.</span></p>
+          <p data-if="failed" class="mt-3 text-destructive" role="alert" data-en="Could not save. Please try again.">Não foi possível salvar. Tente novamente.</p>
+        </form>
+        <section class="card-botanical mt-6 p-6 sm:p-8">
+          <div class="flex items-start gap-3">
+            <svg data-icon="message-warning" class="mt-1 size-6 text-pitaya"></svg>
+            <div>
+              <h2 class="text-2xl text-primary" data-en="Found incorrect content?">Encontrou um conteúdo incorreto?</h2>
+              <p class="mt-2 text-muted-foreground" data-en="AI guidance may contain errors. Tell us what happened for review; do not include personal data.">A orientação por IA pode conter erros. Conte o que aconteceu para nossa revisão; não inclua dados pessoais.</p>
+            </div>
+          </div>
+          <form class="mt-4" data-bind="onsubmit:sendFeedback">
+            <label class="font-semibold" for="feedback" data-en="Review message">Mensagem para revisão</label>
+            <textarea id="feedback" class="mt-2 min-h-32 w-full rounded-xl border bg-background p-4" required minlength="3" maxlength="1500" data-bind="value:feedback oninput:setFeedback"></textarea>
+            <button class="button-secondary mt-3" data-bind="disabled:sendingFeedback" data-en="Send for review">Enviar para revisão</button>
+            <p data-if="feedbackSent" class="mt-3 text-success-foreground" role="status" data-en="Thank you. Your report was saved for review.">Obrigado. Seu relato foi salvo para revisão.</p>
+          </form>
         </section>
-      </details>
+        <section class="mt-6 rounded-2xl border border-destructive p-6">
+          <h2 class="text-2xl text-destructive" data-en="Delete account">Excluir conta</h2>
+          <p class="mt-2 text-muted-foreground" data-en="Permanently deletes your account, answers, progress, saved jobs and credentials. This cannot be undone.">Apaga permanentemente sua conta, respostas, progresso, vagas salvas e credenciais. Esta ação não pode ser desfeita.</p>
+          <button class="mt-5 inline-flex min-h-13 items-center gap-2 rounded-full border border-destructive px-5 font-bold text-destructive" type="button" data-bind="onclick:deleteAccount"><svg data-icon="trash" class="size-5"></svg><span data-en="Delete my account">Excluir minha conta</span></button>
+        </section>
+      </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/core/app.js" data-root=""></script>
+    <script src="js/core/icons.js"></script>
+    <script src="js/core/view.js"></script>
+    <script src="js/core/page.js"></script>
+    <script src="js/core/api.js"></script>
+    <script src="js/data/workplace-lessons.js"></script>
+    <script src="js/data/content.js"></script>
+    <script src="js/data/companion-help.js"></script>
+    <script src="js/components/companion.js"></script>
+    <script src="js/components/app-shell.js"></script>
+    <script src="js/pages/perfil.js"></script>
   </body>
 </html>

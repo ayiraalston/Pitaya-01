@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Recursos na comunidade | Pitaya</title>
-    <meta name="description" content="Recursos públicos de aprendizagem digital e emprego em São Paulo.">
+    <title data-en="Community resources | Pitaya">Recursos na comunidade | Pitaya</title>
+    <meta name="description" content="Recursos públicos de aprendizagem digital e emprego em São Paulo." data-en-content="Public digital learning and employment resources in São Paulo.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Recursos na comunidade | Pitaya">
     <meta property="og:description" content="Recursos públicos de aprendizagem digital e emprego em São Paulo.">
@@ -17,65 +17,37 @@
     <link rel="stylesheet" href="css/pages/recursos.css">
   </head>
   <body>
-    <div class="min-h-screen bg-background px-4 py-6">
-      <div class="mx-auto max-w-5xl">
-        <header class="flex items-center justify-between gap-3">
-          <a href="index.html" aria-label="Pitaya">
-            <span class="inline-flex items-center gap-3 text-primary">
-              <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
-              <span class="font-display text-3xl tracking-tight">Pitaya</span>
-            </span>
-          </a>
-          <a class="button-secondary !min-h-11 !px-3" aria-label="EN — Mudar para inglês" href="en/recursos.html" hreflang="en">
-            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"></path></svg>
-            <span>EN</span>
-          </a>
-        </header>
-        <a class="mb-6 mt-6 inline-flex min-h-12 items-center gap-2 font-semibold text-primary" href="index.html">
-          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
-          <span>Voltar</span>
-        </a>
-        <h1 class="text-4xl text-primary sm:text-5xl">Recursos para aprender perto de você</h1>
-        <p class="mt-4 max-w-3xl text-muted-foreground">Links oficiais para consultar oportunidades públicas de formação e emprego. Estas organizações não são apresentadas como parceiras do Pitaya; horários, unidades e vagas devem ser confirmados nos canais oficiais.</p>
-        <div class="mt-8 grid gap-5 md:grid-cols-2">
-          <article class="card-botanical p-6">
-            <svg class="mb-4 size-6 text-pitaya" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <h2 class="text-2xl text-primary">Escola do Trabalhador 4.0</h2>
-            <p class="mt-3 text-muted-foreground">Cursos gratuitos oferecidos pelo Governo do Estado de São Paulo. Consulte disponibilidade e regras no site oficial.</p>
-            <a class="button-secondary mt-5" target="_blank" rel="noreferrer" href="https://escoladotrabalhador40.com.br/">
-              <span>Consultar site oficial</span>
-              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+    <div id="page" hidden>
+      <div class="min-h-screen bg-background px-4 py-6">
+        <div class="mx-auto max-w-5xl">
+          <header class="flex items-center justify-between gap-3">
+            <a href="index.html" aria-label="Pitaya">
+              <span class="inline-flex items-center gap-3 text-primary">
+                <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
+                <span class="font-display text-3xl tracking-tight">Pitaya</span>
+              </span>
             </a>
-          </article>
-          <article class="card-botanical p-6">
-            <svg class="mb-4 size-6 text-pitaya" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <h2 class="text-2xl text-primary">Fundação Bradesco — Escola Virtual</h2>
-            <p class="mt-3 text-muted-foreground">Cursos on-line gratuitos de tecnologia e desenvolvimento profissional.</p>
-            <a class="button-secondary mt-5" target="_blank" rel="noreferrer" href="https://www.ev.org.br/">
-              <span>Consultar site oficial</span>
-              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
-            </a>
-          </article>
-          <article class="card-botanical p-6">
-            <svg class="mb-4 size-6 text-pitaya" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <h2 class="text-2xl text-primary">CATE</h2>
-            <p class="mt-3 text-muted-foreground">Centro de Apoio ao Trabalho e Empreendedorismo da Prefeitura de São Paulo. Consulte unidades e serviços atualizados.</p>
-            <a class="button-secondary mt-5" target="_blank" rel="noreferrer" href="https://prefeitura.sp.gov.br/web/trabalho_emprego/w/cate">
-              <span>Consultar site oficial</span>
-              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
-            </a>
-          </article>
-          <article class="card-botanical p-6">
-            <svg class="mb-4 size-6 text-pitaya" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <h2 class="text-2xl text-primary">CEU Perus</h2>
-            <p class="mt-3 text-muted-foreground">Equipamento público da região de Perus. Consulte diretamente a programação e a disponibilidade de atividades digitais.</p>
-            <a class="button-secondary mt-5" target="_blank" rel="noreferrer" href="https://prefeitura.sp.gov.br/web/cultura/w/ceu/279452">
-              <span>Consultar site oficial</span>
-              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
-            </a>
-          </article>
+            <button class="button-secondary !min-h-11 !px-3" type="button" aria-label="Mudar para inglês" data-en-aria-label="Switch to Portuguese" data-bind="onclick:toggleLanguage"><svg data-icon="globe" class="size-4"></svg><span data-text="otherLanguage"></span></button>
+          </header>
+          <a class="mb-6 mt-6 inline-flex min-h-12 items-center gap-2 font-semibold text-primary" href="index.html"><svg data-icon="arrow-left" class="size-5"></svg><span data-en="Back">Voltar</span></a>
+          <h1 class="text-4xl text-primary sm:text-5xl" data-en="Learning resources near you">Recursos para aprender perto de você</h1>
+          <p class="mt-4 max-w-3xl text-muted-foreground" data-en="Official links for public training and employment opportunities. These organizations are not presented as Pitaya partners; confirm hours, locations and vacancies through official channels.">Links oficiais para consultar oportunidades públicas de formação e emprego. Estas organizações não são apresentadas como parceiras do Pitaya; horários, unidades e vagas devem ser confirmados nos canais oficiais.</p>
+          <div class="mt-8 grid gap-5 md:grid-cols-2">
+            <article data-each="resources" class="card-botanical p-6">
+              <svg data-icon="map-pin" class="mb-4 size-6 text-pitaya"></svg>
+              <h2 class="text-2xl text-primary" data-text="name"></h2>
+              <p class="mt-3 text-muted-foreground" data-text="description"></p>
+              <a class="button-secondary mt-5" target="_blank" rel="noreferrer" data-bind="href:url"><span data-en="Visit official website">Consultar site oficial</span><svg data-icon="external-link" class="size-4"></svg></a>
+            </article>
+          </div>
         </div>
       </div>
     </div>
+
+    <script src="js/core/app.js" data-root=""></script>
+    <script src="js/core/icons.js"></script>
+    <script src="js/core/view.js"></script>
+    <script src="js/core/page.js"></script>
+    <script src="js/pages/recursos.js"></script>
   </body>
 </html>

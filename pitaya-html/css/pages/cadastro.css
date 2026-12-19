@@ -1,4 +1,4 @@
-/* Estilos de cadastro.html (e das versões em inglês). Cores, fontes e botões ficam em global.css. */
+/* Styles used by cadastro.html. Colors, fonts and buttons are in global.css. */
 @layer utilities {
   .mx-auto {
     margin-inline: auto;
@@ -26,6 +26,9 @@
   }
   .mt-3 {
     margin-top: 0.75rem;
+  }
+  .mt-4 {
+    margin-top: 1rem;
   }
   .mt-5 {
     margin-top: 1.25rem;
@@ -127,6 +130,9 @@
   .rounded-full {
     border-radius: 9999px;
   }
+  .rounded-xl {
+    border-radius: calc(var(--radius) + 4px);
+  }
   .border {
     border-width: 1px;
   }
@@ -139,11 +145,17 @@
   .bg-border {
     background-color: var(--border);
   }
+  .bg-secondary {
+    background-color: var(--secondary);
+  }
   .bg-white {
     background-color: #fff;
   }
   .object-contain {
     object-fit: contain;
+  }
+  .p-3 {
+    padding: 0.75rem;
   }
   .p-4 {
     padding: 1rem;
@@ -225,4 +237,4 @@
   }
 }
 
-/* Escreva abaixo as regras só desta página. Elas valem mais que as classes acima. */
+/* Add your own rules for this page below. They win over the classes above. */

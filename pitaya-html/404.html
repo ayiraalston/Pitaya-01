@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Página não encontrada | Pitaya</title>
-    <meta name="description" content="A página que você procura não existe ou foi movida.">
+    <title data-en="Page not found | Pitaya">Página não encontrada | Pitaya</title>
+    <meta name="description" content="A página que você procura não existe ou foi movida." data-en-content="The page you are looking for does not exist or was moved.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Página não encontrada | Pitaya">
     <meta property="og:description" content="A página que você procura não existe ou foi movida.">
@@ -17,15 +17,23 @@
     <link rel="stylesheet" href="css/pages/404.css">
   </head>
   <body>
-    <div class="flex min-h-screen items-center justify-center bg-background px-4">
-      <div class="max-w-md text-center">
-        <h1 class="text-7xl font-bold text-foreground">404</h1>
-        <h2 class="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
-        <p class="mt-2 text-sm text-muted-foreground">A página que você procura não existe ou foi movida.</p>
-        <div class="mt-6">
-          <a class="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90" href="index.html">Voltar ao início</a>
+    <div id="page">
+      <div class="flex min-h-screen items-center justify-center bg-background px-4">
+        <div class="max-w-md text-center">
+          <h1 class="text-7xl font-bold text-foreground">404</h1>
+          <h2 class="mt-4 text-xl font-semibold text-foreground" data-en="Page not found">Página não encontrada</h2>
+          <p class="mt-2 text-sm text-muted-foreground" data-en="The page you're looking for doesn't exist or has been moved.">A página que você procura não existe ou foi movida.</p>
+          <div class="mt-6">
+            <a class="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90" href="index.html" data-en="Go home">Voltar ao início</a>
+          </div>
         </div>
       </div>
     </div>
+
+    <script src="js/core/app.js" data-root=""></script>
+    <script src="js/core/icons.js"></script>
+    <script src="js/core/view.js"></script>
+    <script src="js/core/page.js"></script>
+    <script src="js/pages/404.js"></script>
   </body>
 </html>

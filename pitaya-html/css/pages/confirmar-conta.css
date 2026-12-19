@@ -1,4 +1,4 @@
-/* Estilos de confirmar-conta.html (e das versões em inglês). Cores, fontes e botões ficam em global.css. */
+/* Styles used by confirmar-conta.html. Colors, fonts and buttons are in global.css. */
 @layer utilities {
   .mx-auto {
     margin-inline: auto;
@@ -126,4 +126,4 @@
   }
 }
 
-/* Escreva abaixo as regras só desta página. Elas valem mais que as classes acima. */
+/* Add your own rules for this page below. They win over the classes above. */
