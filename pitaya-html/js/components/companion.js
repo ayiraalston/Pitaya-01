@@ -122,8 +122,9 @@
       <p data-if="serviceNotice" class="mt-3 text-sm text-muted-foreground" role="status" data-en="AI is unavailable right now. This guidance comes from Pitaya’s help guide; you can try again.">A IA está indisponível agora. Esta orientação vem do guia do Pitaya; você pode tentar novamente.</p>
       <form class="mt-4" data-bind="onsubmit:send">
         <label class="mb-2 block text-sm font-semibold" for="companion-message" data-en="Type your question">Escreva sua pergunta</label>
+        <p id="companion-privacy" class="mb-2 text-sm text-muted-foreground" data-en="Your message may be sent to an AI service. Do not type your name, phone number, documents, address or passwords.">Sua mensagem pode ser enviada a um serviço de IA. Não escreva seu nome, telefone, documentos, endereço ou senhas.</p>
         <div class="flex gap-2">
-          <input id="companion-message" class="min-h-13 min-w-0 flex-1 rounded-2xl border bg-background px-4" placeholder="Como posso continuar?" data-en-placeholder="How can I continue?" maxlength="1000" data-bind="value:input oninput:setInput">
+          <input id="companion-message" aria-describedby="companion-privacy" class="min-h-13 min-w-0 flex-1 rounded-2xl border bg-background px-4" placeholder="Como posso continuar?" data-en-placeholder="How can I continue?" maxlength="1000" data-bind="value:input oninput:setInput">
           <button class="button-main !min-h-13 !px-4" type="submit" aria-label="Enviar pergunta" data-en-aria-label="Send question" data-bind="disabled:cannotSend">
             <svg data-icon="send" class="size-5"></svg>
           </button>
