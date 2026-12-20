@@ -12,7 +12,7 @@
           <button class="button-secondary !min-h-12 !px-4" type="button" aria-label="Mudar para inglês" data-en-aria-label="Switch to Portuguese" data-bind="onclick:toggleLanguage" data-text="otherLanguage"></button>
         </div>
         <h1 id="quiz-title" class="mt-10 text-4xl leading-tight text-primary outline-hidden sm:text-5xl" tabindex="-1" data-focus data-en="Before you begin">Antes de começar</h1>
-        <p id="quiz-instruction-description" class="mt-4 text-xl leading-relaxed text-foreground" data-en="This quiz helps discover what you already know and what you can practise. It is not a pass-or-fail test.">Este quiz ajuda a descobrir o que você já sabe e o que pode praticar. Não é uma prova de aprovação ou reprovação.</p>
+        <p id="quiz-instruction-description" class="mt-4 text-xl leading-relaxed text-foreground" data-en="This quiz helps discover what you already know and what you can practice. It is not a pass-or-fail test.">Este quiz ajuda a descobrir o que você já sabe e o que pode praticar. Não é uma prova de aprovação ou reprovação.</p>
         <ol class="mt-8 space-y-6">
           <li data-each="steps" class="flex items-start gap-4 text-lg leading-relaxed">
             <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-primary" aria-hidden="true" data-text="number"></span>
