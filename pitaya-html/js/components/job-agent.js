@@ -213,7 +213,6 @@
       <header>
         <h1 data-en="Job agent">Agente de vagas</h1>
         <p class="agent-lead" data-en="It does more than search. It sets a goal, reads every ad, and changes its plan based on what it finds.">Ele faz mais do que buscar. Define um objetivo, lê cada anúncio e muda de plano conforme o que encontra.</p>
-        <p class="agent-concept"><strong data-en="Concept: planned Maturi integration.">Conceito: integração planejada com a Maturi.</strong> <span data-en="Sample jobs and invented companies, not real openings. Maturi is not involved in this demo. The agent decides with written rules, not a live AI model yet.">Vagas de exemplo e empresas inventadas, não são vagas reais. A Maturi não participa desta demonstração. O agente decide com regras escritas, ainda não com um modelo de IA ao vivo.</span></p>
       </header>
 
       <section class="card-botanical agent-person">
