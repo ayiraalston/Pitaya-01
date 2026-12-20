@@ -4,7 +4,7 @@ Pitaya.page({
   load: () => Pitaya.api("getBootstrap"),
   setup: (ctx, data) => () => {
     const { t, local } = Pitaya;
-    const { getBlueprint, demoJobs } = PitayaData;
+    const { getBlueprint, currentJobs } = PitayaData;
     const path = data.learningPath;
     const finished = data.progress.filter(item => item.status === "completed");
     const completed = finished.length;
@@ -26,7 +26,7 @@ Pitaya.page({
         : t("Criar minha trilha", "Create my pathway"),
       completed,
       credentialCount: data.credentials.length,
-      jobCount: demoJobs.length,
+      jobCount: currentJobs().length,
     };
   },
 });

@@ -3,6 +3,7 @@ Pitaya.page({
   account: true,
   load: () => Pitaya.api("getBootstrap"),
   setup(ctx, data) {
+    const jobLocation = Pitaya.jobLocation(() => ctx.update());
     const { t } = Pitaya;
     const shown = data.competencies.filter(item => ["credential_earned", "demonstrated"].includes(item.status))
       .map(item => item.competencyId);
@@ -29,7 +30,7 @@ Pitaya.page({
 
     return () => {
       const wanted = applied.term.toLocaleLowerCase(Pitaya.locale());
-      const jobs = PitayaData.matchOpportunities(shown, Pitaya.prefs.language)
+      const jobs = PitayaData.matchOpportunities(shown, Pitaya.prefs.language, undefined, jobLocation)
         .filter(job => !applied.workMode || job.originalMode === applied.workMode)
         .filter((job) =>
           `${job.title} ${job.requiredSkills.join(" ")}`
@@ -37,7 +38,8 @@ Pitaya.page({
             .includes(wanted),
         );
       return {
-        savedCount: savedIds.size,
+        jobLocation,
+        savedCount: PitayaData.currentJobs().filter(job => savedIds.has(job.id)).length,
         term,
         workMode,
         setTerm: (event) => (term = event.target.value),

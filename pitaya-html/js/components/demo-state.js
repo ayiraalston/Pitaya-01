@@ -47,14 +47,12 @@
     profile: demoProfiles.find((item) => item.id === saved.profileId) || null,
     completed: saved.completed || [],
     practiceProgress: saved.practiceProgress || {},
-    commute: saved.commute || "skills",
     toLearn: saved.toLearn || [], // Skills added from the job agent.
 
     start(profile) {
       demo.profile = profile;
       demo.completed = [];
       demo.practiceProgress = {};
-      demo.commute = "skills";
       demo.toLearn = [];
       demo.resetQuiz(defaults());
     },
@@ -70,7 +68,7 @@
     save() {
       try {
         const state = { profileId: demo.profile.id, completed: demo.completed,
-          version: 2, commute: demo.commute, practiceProgress: demo.practiceProgress, toLearn: demo.toLearn, answers: demo.answers, responses: demo.responses };
+          version: 2, practiceProgress: demo.practiceProgress, toLearn: demo.toLearn, answers: demo.answers, responses: demo.responses };
         localStorage.setItem(STORE, JSON.stringify(state));
       } catch {
         /* no-op */

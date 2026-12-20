@@ -2,8 +2,9 @@
 Pitaya.page({
   setup(ctx) {
     const { demo, jobAgent } = Pitaya;
+    const area = Pitaya.param("area");
     const agent = jobAgent(ctx, {
-      area: demo.area,
+      area: Object.hasOwn(PitayaData.jobAgentAreas, area) ? area : demo.area,
       experience: demo.answers.q4,
       have: demo.demonstrated(),
       name: demo.profile.name,

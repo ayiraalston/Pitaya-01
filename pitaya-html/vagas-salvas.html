@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-en="Saved jobs | Pitaya">Vagas salvas | Pitaya</title>
-    <meta name="description" content="Retome seus exemplos de vagas salvos." data-en-content="Return to your saved job examples.">
+    <meta name="description" content="Retome seus vagas salvos." data-en-content="Return to your saved jobs.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Vagas salvas | Pitaya">
-    <meta property="og:description" content="Retome seus exemplos de vagas salvos.">
+    <meta property="og:description" content="Retome seus vagas salvos.">
     <meta property="og:type" content="website">
     <link rel="icon" href="img/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
           <div class="flex items-start justify-between gap-4">
             <div>
               <h1 class="text-4xl text-primary sm:text-5xl" data-en="Saved jobs">Vagas salvas</h1>
-              <p class="mt-4 max-w-3xl text-lg text-muted-foreground" data-en="Examples you saved to compare competencies and revisit later." data-description>Exemplos que você guardou para comparar competências e retomar depois.</p>
+              <p class="mt-4 max-w-3xl text-lg text-muted-foreground" data-en="Jobs you saved to compare competencies and revisit later." data-description>Vagas que você guardou para comparar competências e retomar depois.</p>
             </div>
             <button class="button-secondary shrink-0 !min-h-12 !px-3" type="button" aria-label="Ouvir esta página" data-en-aria-label="Hear this page" data-bind="onclick:readPage">
               <svg data-icon="volume" class="size-5"></svg>
@@ -33,16 +33,16 @@
           </div>
         </header>
         <div data-if="empty" class="card-botanical p-8 text-center">
-          <p data-en="You have not saved job examples yet.">Você ainda não salvou exemplos de vagas.</p>
+          <p data-en="You have not saved jobs yet.">Você ainda não salvou vagas.</p>
           <a class="button-main mt-5" href="oportunidades.html" data-en="Explore opportunities">Explorar oportunidades</a>
         </div>
         <div data-if="!empty" class="space-y-4">
           <article data-each="jobs" class="card-botanical p-6">
-            <span class="text-xs font-bold text-pitaya" data-en="DEMO JOB">VAGA DE DEMONSTRAÇÃO</span>
+            <span class="text-xs font-bold text-pitaya">Gupy</span>
             <h2 class="mt-2 text-2xl text-primary" data-text="title"></h2>
             <p class="text-muted-foreground"><span data-text="company"></span> · <span data-text="location"></span></p>
             <div class="mt-4 flex flex-wrap gap-3">
-              <a class="button-secondary" target="_blank" rel="noreferrer" data-bind="href:searchUrl"><span data-en="Search real jobs">Buscar vagas reais</span><svg data-icon="external-link" class="size-4"></svg></a>
+              <a class="button-secondary" target="_blank" rel="noreferrer" data-bind="href:searchUrl"><span data-en="View on Gupy">Ver na Gupy</span><svg data-icon="external-link" class="size-4"></svg></a>
               <button class="button-secondary" type="button" data-bind="onclick:remove"><svg data-icon="bookmark-x" class="size-4"></svg><span data-en="Remove">Remover</span></button>
             </div>
           </article>

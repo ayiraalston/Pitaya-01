@@ -1,5 +1,5 @@
 // The job agent: it has a goal, uses tools, looks at what came back and decides the next step.
-// The decisions are written rules over sample ads (js/data/sample-jobs.js), not a live AI model.
+// The decisions are written rules over reviewed summaries, not a live AI model.
 // It never receives age, name or email. Plain script, shared by the pages and the tests.
 (function (root) {
   "use strict";
@@ -65,7 +65,7 @@
     return jobs.filter((job) => simple(`${job.title.pt} ${job.ad.pt}`).includes(wanted));
   };
   const readSkills = (job) =>
-    Object.keys(SKILL_WORDS).filter((id) => SKILL_WORDS[id].test(job.ad.pt));
+    job.skillIds ?? Object.keys(SKILL_WORDS).filter((id) => SKILL_WORDS[id].test(job.ad.pt));
   const findWarning = (job) => WARNINGS.find(({ sign }) => sign.test(job.ad.pt));
 
   function compare(job, have) {
@@ -84,7 +84,11 @@
    * profile: { area, experience: [q4 answers], have: [skill ids the person showed] }
    * Returns the steps in the order they happened, and what the agent chose.
    */
-  function runJobAgent(profile, jobs = data.sampleJobs) {
+  function runJobAgent(profile, jobs = data.currentJobs().map(job => ({
+    id: job.id, area: job.area, city: job.city, company: job.company, place: job.location, url: job.applicationUrl, expiresAt: job.expiresAt,
+    title: text(job.title, job.english.title), ad: text(job.description, job.english.description),
+    mode: text(job.workMode, job.english.workMode), skillIds: job.skillIds,
+  }))) {
     const name = (id) => data.getCompetency(id).name;
     const join = (ids, language) => ids.map((id) => name(id)[language]).join(", ");
     const have = profile.have || [];
@@ -163,7 +167,9 @@
 
     for (let next = decide(); next; next = decide()) {
       step("decision", { text: next.why });
-      const found = searchAds(jobs, next.words.pt);
+      const found = !tried.size && jobs.some(job => job.area)
+        ? jobs.filter(job => job.area === area)
+        : searchAds(jobs, next.words.pt);
       tried.add(next.words.pt);
       const fresh = found.filter((job) => !read.has(job.id));
       const repeated = found.length - fresh.length;
@@ -178,8 +184,8 @@
         read.set(job.id, item);
         const reason = {
           unsafe: () => text(`Sinal de golpe: ${item.warning.pt}.`, `Scam warning: it ${item.warning.en}.`),
-          ready: () => text(`Você já mostrou tudo o que pede: ${join(item.matched, "pt")}.`,
-            `You already showed everything it asks for: ${join(item.matched, "en")}.`),
+          ready: () => text(`Competências em comum: ${join(item.matched, "pt")}.`,
+            `Matching skills: ${join(item.matched, "en")}.`),
           stretch: () => text(`Falta: ${join(item.missing, "pt")}.`, `Missing: ${join(item.missing, "en")}.`),
           far: () => text(`Pede várias coisas que você ainda não mostrou: ${join(item.missing, "pt")}.`,
             `Asks for several skills you have not shown yet: ${join(item.missing, "en")}.`),
@@ -190,8 +196,10 @@
 
     const now = counts();
     const complete = now.ready >= GOAL.ready && now.stretch >= GOAL.stretch;
-    const closest = (a, b) => a.missing.length - b.missing.length || a.search - b.search;
-    const ready = kept("ready").slice(0, GOAL.ready);
+    const closest = (a, b) => Number(b.job.area === area) - Number(a.job.area === area)
+      || Number(b.job.city === profile.city) - Number(a.job.city === profile.city)
+      || b.matched.length - a.matched.length || a.missing.length - b.missing.length || a.search - b.search;
+    const ready = kept("ready").sort(closest).slice(0, GOAL.ready);
     const stretch = kept("stretch").sort(closest).slice(0, GOAL.stretch);
     step("finish", {
       text: complete

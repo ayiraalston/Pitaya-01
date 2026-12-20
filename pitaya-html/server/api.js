@@ -185,7 +185,7 @@ async function deleteOwnAccount(input, { userId, admin }) {
 // ---------- Jobs ----------
 
 async function saveJob(input, { supabase, userId }) {
-  const job = content.demoJobs.find((item) => item.id === input.jobId);
+  const job = content.currentJobs().find((item) => item.id === input.jobId);
   if (!job) throw check.invalid("jobId");
   await must(
     supabase

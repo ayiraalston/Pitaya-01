@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-en="Opportunities | Pitaya">Oportunidades | Pitaya</title>
-    <meta name="description" content="Compare competências com exemplos de vagas e encontre buscas externas." data-en-content="Compare competencies with job examples and find external searches.">
+    <meta name="description" content="Compare competências com vagas e encontre buscas externas." data-en-content="Compare competencies with jobs and find external searches.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Oportunidades | Pitaya">
-    <meta property="og:description" content="Compare competências com exemplos de vagas e encontre buscas externas.">
+    <meta property="og:description" content="Compare competências com vagas e encontre buscas externas.">
     <meta property="og:type" content="website">
     <link rel="icon" href="img/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,12 +31,13 @@
             </button>
           </div>
         </header>
+        <div data-component="job-location" data-props="location:jobLocation"></div>
         <section class="card-botanical agent-invite">
-          <div><h2 data-en="Let the job agent search for you">Deixe o agente de vagas procurar para você</h2><p data-en="It starts from your skills, reads each ad and changes its plan when the results do not fit. Concept with sample jobs.">Ele parte das suas competências, lê cada anúncio e muda de plano quando os resultados não servem. Conceito com vagas de exemplo.</p></div>
+          <div><h2 data-en="Let the job agent search for you">Deixe o agente de vagas procurar para você</h2><p data-en="It starts from your skills, reads each ad and changes its plan when the results do not fit.">Ele parte das suas competências, lê cada anúncio e muda de plano quando os resultados não servem.</p></div>
           <a class="button-main" href="agente.html"><svg data-icon="sparkles" class="size-5"></svg><span data-en="Open the job agent">Abrir o agente de vagas</span></a>
         </section>
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-secondary p-4">
-          <p class="text-sm"><strong data-en="Demo mode:">Modo demonstração:</strong> <span data-en="the jobs below are examples, not open opportunities. Salary not provided.">as vagas abaixo são exemplos, não oportunidades abertas. Salário não informado.</span></p>
+          <p class="text-sm"><span data-en="Gupy listings checked December 20, 2026. Confirm availability with the employer.">Vagas da Gupy consultadas em 20/12/2026. Confirme a disponibilidade com a empresa.</span></p>
           <a class="inline-flex min-h-11 items-center gap-2 font-bold text-primary" href="vagas-salvas.html"><svg data-icon="bookmark" class="size-4"></svg><span data-en="Saved jobs">Vagas salvas</span> (<span data-text="savedCount"></span>)</a>
         </div>
         <form class="card-botanical mb-6 grid gap-3 p-4 sm:grid-cols-[1fr_220px_auto]" data-bind="onsubmit:search">
@@ -56,14 +57,14 @@
         </form>
         <div data-if="empty" class="card-botanical p-8 text-center">
           <svg data-icon="briefcase" class="mx-auto size-10 text-pitaya"></svg>
-          <h2 class="mt-4 text-2xl text-primary" data-en="No examples match your search">Nenhum exemplo corresponde à busca</h2>
+          <h2 class="mt-4 text-2xl text-primary" data-en="No jobs match your search">Nenhuma vaga corresponde à busca</h2>
           <button class="button-secondary mt-5" type="button" data-bind="onclick:clear" data-en="Clear filters">Limpar filtros</button>
         </div>
         <div data-if="!empty" class="space-y-5">
           <article data-each="jobs" class="card-botanical p-6">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary" data-en="DEMO JOB">VAGA DE DEMONSTRAÇÃO</span>
+                <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary" >Gupy</span>
                 <h2 class="mt-3 text-3xl text-primary" data-text="title"></h2>
                 <p class="mt-1 text-muted-foreground" data-text="company"></p>
               </div>
@@ -82,7 +83,7 @@
             </div>
             <div class="mt-5 flex flex-wrap gap-3">
               <a class="button-main" data-bind="href:url" data-en="View details">Ver detalhes</a>
-              <a class="button-secondary" target="_blank" rel="noreferrer" data-bind="href:searchUrl"><span data-en="Search real jobs">Buscar vagas reais</span><svg data-icon="external-link" class="size-4"></svg></a>
+              <a class="button-secondary" target="_blank" rel="noreferrer" data-bind="href:searchUrl"><span data-en="View on Gupy">Ver na Gupy</span><svg data-icon="external-link" class="size-4"></svg></a>
             </div>
           </article>
         </div>
@@ -98,6 +99,7 @@
     <script src="js/core/api.js"></script>
     <script src="js/data/workplace-lessons.js"></script>
     <script src="js/data/content.js"></script>
+    <script src="js/components/job-location.js"></script>
     <script src="js/data/companion-help.js"></script>
     <script src="js/components/companion.js"></script>
     <script src="js/components/app-shell.js"></script>

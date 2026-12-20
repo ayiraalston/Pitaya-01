@@ -242,58 +242,91 @@
     shortLesson("lesson-stock", "INV-02"),
   ];
 
-  const demoJobs = [
-    {
-      id: "demo-finance-01", title: "Auxiliar Financeiro", company: "Comercial Horizonte — empresa de demonstração", location: "Perus, São Paulo", workMode: "Presencial", employmentType: "CLT — exemplo", salaryRange: null,
-      description: "Exemplo de vaga para demonstrar a comparação de competências: organização de contas, planilhas e comunicação por e-mail. Não representa uma oportunidade aberta.",
-      requiredSkills: ["Planilhas", "E-mail profissional", "Organização de documentos"], preferredSkills: ["Filtros", "Função SOMA"], matchedCompetencies: ["E-mail profissional", "Organização de documentos"], developmentSkills: ["Função SOMA", "Filtros"], source: "Dados de demonstração Pitaya",
-      originalUrl: "https://www.linkedin.com/jobs/search/?keywords=Auxiliar%20Financeiro%20Perus", applicationUrl: "https://www.linkedin.com/jobs/search/?keywords=Auxiliar%20Financeiro%20Perus", retrievedAt: "Perfil de demonstração", postedAt: null, expiresAt: null, isDemo: true,
-      english: { title: "Finance Assistant", company: "Comercial Horizonte — demo company", location: "Perus, São Paulo", workMode: "On-site", employmentType: "CLT — example", description: "A demo job demonstrating competency comparison: organizing accounts, spreadsheets and email communication. It does not represent an open opportunity.", requiredSkills: ["Spreadsheets", "Professional email", "Document organization"], preferredSkills: ["Filters", "SUM function"], matchedCompetencies: ["Professional email", "Document organization"], developmentSkills: ["SUM function", "Filters"], source: "Pitaya demonstration data", retrievedAt: "Demonstration profile" },
-   },
-    {
-      id: "demo-service-01", title: "Atendente via Chat", company: "Rede Bom Atendimento — empresa de demonstração", location: "São Paulo", workMode: "Híbrido", employmentType: "CLT — exemplo", salaryRange: null,
-      description: "Exemplo de vaga para demonstrar uma trilha de atendimento digital, comunicação escrita e cadastro de clientes. Não representa uma oportunidade aberta.",
-      requiredSkills: ["Atendimento", "E-mail profissional", "Cadastro digital"], preferredSkills: ["WhatsApp Business", "Documentos"], matchedCompetencies: ["Atendimento", "WhatsApp Business"], developmentSkills: ["E-mail profissional", "Documentos"], source: "Dados de demonstração Pitaya",
-      originalUrl: "https://www.linkedin.com/jobs/search/?keywords=Atendente%20via%20Chat%20Sao%20Paulo", applicationUrl: "https://www.linkedin.com/jobs/search/?keywords=Atendente%20via%20Chat%20Sao%20Paulo", retrievedAt: "Perfil de demonstração", postedAt: null, expiresAt: null, isDemo: true,
-      english: { title: "Chat Customer Service Representative", company: "Rede Bom Atendimento — demo company", location: "São Paulo", workMode: "Hybrid", employmentType: "CLT — example", description: "A demo job demonstrating a digital customer service pathway, written communication and customer registration. It does not represent an open opportunity.", requiredSkills: ["Customer service", "Professional email", "Digital registration"], preferredSkills: ["WhatsApp Business", "Documents"], matchedCompetencies: ["Customer service", "WhatsApp Business"], developmentSkills: ["Professional email", "Documents"], source: "Pitaya demonstration data", retrievedAt: "Demonstration profile" },
-   },
-    {
-      id: "demo-admin-01", title: "Auxiliar Administrativo", company: "Instituto Crescer — organização de demonstração", location: "Zona Norte, São Paulo", workMode: "Presencial", employmentType: "CLT — exemplo", salaryRange: null,
-      description: "Exemplo de vaga para demonstrar competências transferíveis de escritório, documentos e candidaturas on-line. Não representa uma oportunidade aberta.",
-      requiredSkills: ["Documentos", "E-mail profissional", "Planilhas básicas"], preferredSkills: ["Candidaturas on-line"], matchedCompetencies: ["Atendimento", "Documentos"], developmentSkills: ["Planilhas básicas", "Candidaturas on-line"], source: "Dados de demonstração Pitaya",
-      originalUrl: "https://www.linkedin.com/jobs/search/?keywords=Auxiliar%20Administrativo%20Sao%20Paulo", applicationUrl: "https://www.linkedin.com/jobs/search/?keywords=Auxiliar%20Administrativo%20Sao%20Paulo", retrievedAt: "Perfil de demonstração", postedAt: null, expiresAt: null, isDemo: true,
-      english: { title: "Administrative Assistant", company: "Instituto Crescer — demo organization", location: "North Zone, São Paulo", workMode: "On-site", employmentType: "CLT — example", description: "A demo job demonstrating transferable office, document and online application skills. It does not represent an open opportunity.", requiredSkills: ["Documents", "Professional email", "Basic spreadsheets"], preferredSkills: ["Online applications"], matchedCompetencies: ["Customer service", "Documents"], developmentSkills: ["Basic spreadsheets", "Online applications"], source: "Pitaya demonstration data", retrievedAt: "Demonstration profile" },
-   },
+  // Reviewed summaries. Skill IDs represent relevant practice, not every hiring requirement.
+  function posting(area, city, host, number, company, title, description, skillIds, expiresAt, { temporary, contractor, hybrid, link } = {}) {
+    const url = link || `https://${host}.gupy.io/jobs/${number}`;
+    const skills = lang => skillIds.map(id => getCompetency(id).name[lang]);
+    return {
+      id: "gupy-" + number, company, area, city, location: city + ", SP", workMode: hybrid ? "Híbrido" : "Presencial",
+      title: title.pt, description: description.pt, skillIds, requiredSkills: skills("pt"),
+      employmentType: contractor ? "Pessoa jurídica" : temporary ? "Temporário" : "Efetivo",
+      source: "Gupy", applicationUrl: url, originalUrl: url, retrievedAt: "2026-12-20", expiresAt,
+      english: { title: title.en, description: description.en, workMode: hybrid ? "Hybrid" : "On-site",
+        employmentType: contractor ? "Contractor" : temporary ? "Temporary" : "Permanent", requiredSkills: skills("en") },
+    };
+  }
+  const postings = [
+    posting("finance", "São Paulo", "abtatividades", "12847834", "ABT Atividades", text("Assistente Financeiro", "Finance Assistant"),
+      text("Registrar pagamentos recorrentes em planilhas e conferir os vencimentos.",
+        "Record recurring payments in spreadsheets and check due dates."), ["XLS-03"], "2027-01-05"),
+    posting("administrative", "São Paulo", "grupotecnoset", "12859673", "Grupo Tecnoset", text("Assistente Administrativo", "Administrative Assistant"),
+      text("Organizar documentos, filtrar planilhas e somar valores no Excel.",
+        "Organize documents, filter spreadsheets and total values in Excel."), ["XLS-05", "XLS-03"], "2027-01-08", { temporary: true }),
+    posting("service", "São Paulo", "necxt", "12864423", "Necxt", text("Atendimento Receptivo SAC — Voz e Chat", "Customer Support — Phone and Chat"),
+      text("Atender clientes por telefone e chat e esclarecer dúvidas sobre cobranças.",
+        "Handle calls and chats about billing questions."), ["WPP-03"], "2027-01-09"),
+    posting("retail", "São Paulo", "artwalk", "12718366", "Artwalk", text("Estoquista — Oscar Freire", "Stock Clerk — Oscar Freire"),
+      text("Organizar o estoque e repor produtos na loja.",
+        "Keep stock organized and replenish products in the store."), ["INV-02"], "2026-12-31"),
+    posting("finance", "Barueri", "p4engenharia", "12892616", "P4 Engenharia",
+      text("Analista de Controladoria — FP&A", "Financial Planning and Analysis Analyst"),
+      text("Conferir resultados financeiros e revisar o orçamento anual.", "Check financial results and review the annual budget."),
+      ["XLS-03"], "2027-01-12", { contractor: true, link: "https://p4engenharia.gupy.io/job/eyJqb2JJZCI6MTI4OTI2MTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0%3D?jobBoardSource=gupy_portal" }),
+    posting("finance", "Santana de Parnaíba", "simpress", "12860013", "Simpress",
+      text("Analista de Planejamento Financeiro Pleno", "Financial Planning Analyst"),
+      text("Comparar despesas com o orçamento e preparar relatórios. Exige experiência na área.",
+        "Compare spending against budgets and prepare reports. Prior financial planning experience required."),
+      ["XLS-03"], "2027-01-08"),
+    posting("administrative", "Guarulhos", "rondolog", "13025296", "Rondolog",
+      text("Assistente Administrativo — Diurno", "Administrative Assistant — Day Shift"),
+      text("Conferir despesas de transporte e acompanhar pedidos de compras.", "Check transport costs and track purchase orders."),
+      ["ERP-01"], "2027-01-10", { link: "https://rondolog.gupy.io/job/eyJqb2JJZCI6MTMwMjUyOTYsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0%3D?jobBoardSource=gupy_portal" }),
+    posting("administrative", "Guarulhos", "emergentcoldlatam", "12898494", "Emergent Cold LatAm",
+      text("Assistente Administrativo", "Administrative Assistant"),
+      text("Registrar a circulação de documentos e atender fornecedores por telefone.", "Log incoming and outgoing documents and take supplier calls."),
+      ["DOC-05"], "2027-01-01"),
+    posting("service", "Osasco", "pitzi", "12982663", "Pitzi",
+      text("Analista de Experiência do Cliente", "Customer Experience Analyst"),
+      text("Prestar atendimento por WhatsApp, chat e e-mail.", "Support customers over WhatsApp, chat and email."),
+      ["WPP-03", "EML-03"], "2027-01-29", { hybrid: true, link: "https://pitzi.gupy.io/job/eyJqb2JJZCI6MTI5ODI2NjMsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0%3D?jobBoardSource=gupy_portal" }),
+    posting("service", "Barueri", "gruposinal", "12796346", "Grupo Sinal",
+      text("Recepcionista — Alphaville", "Receptionist — Alphaville"),
+      text("Recepcionar clientes, encaminhar ligações e registrar dados no sistema.", "Greet customers, route calls and log details in the system."),
+      ["CRM-01"], "2027-01-29"),
+    posting("retail", "Barueri", "swift", "12947549", "Swift",
+      text("Atendente de Loja — Atacadão Alphaville", "Store Assistant — Atacadão Alphaville"),
+      text("Ajudar clientes, receber mercadorias e repor produtos na loja.", "Help customers, receive deliveries and restock shelves."),
+      ["INV-02"], "2027-01-25", { link: "https://swift.gupy.io/job/eyJqb2JJZCI6MTI5NDc1NDksInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0%3D?jobBoardSource=gupy_portal" }),
+    posting("retail", "Guarulhos", "grupocaio", "12856431", "Grupo Caio",
+      text("Estoquista", "Stock Clerk"),
+      text("Conferir mercadorias e registrar entradas e saídas em planilhas.", "Check deliveries and log stock movements in spreadsheets."),
+      ["INV-02"], "2027-01-08", { link: "https://grupocaio.gupy.io/job/eyJqb2JJZCI6MTI4NTY0MzEsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0%3D?jobBoardSource=gupy_portal" }),
   ];
+  function currentJobs(now = new Date()) {
+    const parts = new Intl.DateTimeFormat("en", {
+      timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(now);
+    const day = ["year", "month", "day"].map(type => parts.find(part => part.type === type).value).join("-");
+    return postings.filter(job => job.expiresAt >= day);
+  }
 
   const demoProfiles = [
     { id: "finance", name: "Marlene", role: "Experiência em administração financeira", roleEn: "Experience in financial administration", description: "Já trabalhou em escritório, conhece e-mail e planilhas básicas. Quer voltar à área financeira.", descriptionEn: "She has office experience, knows email and basic spreadsheets, and wants to return to finance.", lessonIds: ["lesson-xls-sum", "lesson-xls-filter", "lesson-job-upload"], pathway: "Retomada financeira", pathwayEn: "Financial return", stage: 2 },
   ];
 
   function jobForLanguage(job, language) {
-    // Saved demo rows may retain older wording; display the current reviewed copy.
-    const current = job.isDemo ? demoJobs.find((item) => item.id === job.id) ?? job : job;
-    const english = current.english;
-    return language === "en" && english ? { ...current, ...english } : current;
+    return language === "en" ? { ...job, ...job.english } : job;
   }
-  // Translate after matching. Keep unassessed requirements distinct from confirmed gaps.
-  const jobSkills = {
-    "demo-finance-01": ["XLS-03", "EML-03", "DOC-05"],
-    "demo-service-01": ["WPP-03", "EML-03", "CRM-01"],
-    "demo-admin-01": ["DOC-05", "EML-03", "XLS-03"],
-  };
-  function matchOpportunities(skillIds, language, preference = "skills") {
+  function matchOpportunities(skillIds, language, now, { area, city } = {}) {
     const have = new Set(skillIds);
     const label = id => getCompetency(id).name[language];
-    return demoJobs.map(job => {
-      const ids = jobSkills[job.id];
-      const preferred = (preference === "perus" && job.location.split(",")[0].trim() === "Perus") ||
-        (preference === "hybrid" && job.workMode === "Híbrido");
-      return { ...jobForLanguage(job, language), preferred, skillCount: ids.length,
+    return currentJobs(now).filter(job => !area || job.area === area).map(job => {
+      const ids = job.skillIds;
+      return { ...jobForLanguage(job, language), skillCount: ids.length,
         originalMode: job.workMode,
         matchedCompetencies: ids.filter(id => have.has(id)).map(label),
         developmentSkills: ids.filter(id => !have.has(id)).map(label) };
-    }).sort((a, b) => Number(b.preferred) - Number(a.preferred) ||
+    }).sort((a, b) => Number(b.city === city) - Number(a.city === city) ||
       b.matchedCompetencies.length - a.matchedCompetencies.length);
   }
   function getCompetency(id) { return competencies.find((item) => item.id === id); }
@@ -311,6 +344,6 @@
     return [first, ...layered];
   }
 
-  Object.assign(data, { matchOpportunities, topicSkills, questionnaireQuestions, onboardingQuestions, profileQuestions, chooseAnswer, competencies, diagnosticQuestions, lessonBlueprints, demoJobs, demoProfiles, jobForLanguage, getCompetency, getBlueprint, getQuestion, questionsForCompetency });
+  Object.assign(data, { matchOpportunities, topicSkills, questionnaireQuestions, onboardingQuestions, profileQuestions, chooseAnswer, competencies, diagnosticQuestions, lessonBlueprints, currentJobs, demoProfiles, jobForLanguage, getCompetency, getBlueprint, getQuestion, questionsForCompetency });
   if (typeof module !== "undefined") module.exports = data;
 })(typeof globalThis !== "undefined" ? globalThis : window);

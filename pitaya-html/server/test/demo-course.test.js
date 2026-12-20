@@ -155,13 +155,22 @@ test("job-agent skills survive reload and link to two practice items for every j
   assert.ok(!open("inicio").demo.plan().some(r => r.skillId === "CRM-01"));
 });
 
-test("opportunity order reflects skill evidence and travel preference in both languages", () => {
+test("opportunity order reflects skill evidence on Gupy in both languages", () => {
   const { matchOpportunities } = require("../content.js");
   for (const language of ["pt", "en"]) {
-    assert.equal(matchOpportunities(["WPP-03"], language)[0].id, "demo-service-01");
-    assert.equal(matchOpportunities(["WPP-03"], language, "perus")[0].id, "demo-finance-01");
-    assert.equal(matchOpportunities(["XLS-03"], language, "hybrid")[0].id, "demo-service-01");
-    assert.ok(matchOpportunities([], language).every(j => !j.matchedCompetencies.length));
+    const jobs = skills => matchOpportunities(skills, language, new Date("2026-12-20T12:00Z"));
+    assert.equal(jobs(["WPP-03"])[0].id, "gupy-12864423");
+    assert.equal(jobs(["XLS-03"])[0].id, "gupy-12847834");
+    assert.equal(jobs(["XLS-05"])[0].id, "gupy-12859673");
+    assert.ok(jobs([]).every(j => !j.matchedCompetencies.length && /^https:\/\/[a-z0-9-]+\.gupy\.io\/jobs?\//.test(j.applicationUrl)));
+    for (const area of ["finance", "administrative", "retail", "service"]) {
+      const list = city => matchOpportunities(["XLS-03", "WPP-03"], language, new Date("2026-12-20T12:00Z"), { area, city });
+      assert.equal(list().length, 3);
+      for (const job of list()) assert.equal(list(job.city)[0].city, job.city);
+    }
+    assert.equal(new Set(jobs([]).map(job => job.applicationUrl)).size, 12);
+    assert.equal(matchOpportunities([], language, new Date("2027-01-30T02:59Z")).length, 2);
+    assert.equal(matchOpportunities([], language, new Date("2027-01-30T03:00Z")).length, 0);
   }
 });
 

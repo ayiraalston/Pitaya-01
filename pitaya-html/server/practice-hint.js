@@ -55,8 +55,23 @@ function makePracticeHint({ enabled, generate, dailyLimit = 30, clock = Date.now
   };
 }
 
+async function groqHint({ instructions, input, schema }, apiKey, request = fetch) {
+  const response = await request("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    signal: AbortSignal.timeout(3500),
+    headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "openai/gpt-oss-20b", reasoning_effort: "low", max_completion_tokens: 512,
+      messages: [{ role: "system", content: instructions }, { role: "user", content: input }],
+      response_format: { type: "json_schema", json_schema: { name: "practice_step", strict: true, schema } },
+    }),
+  });
+  if (!response.ok) throw new Error("Hint unavailable");
+  return JSON.parse((await response.json()).choices[0].message.content);
+}
+
 const practiceHint = makePracticeHint({
-  enabled: () => process.env.PITAYA_DEMO_HINTS === "on" && Boolean(process.env.LOVABLE_API_KEY),
-  generate: ai.generateStructured,
+  enabled: () => process.env.PITAYA_DEMO_HINTS === "on" && Boolean(process.env.GROQ_API_KEY || process.env.LOVABLE_API_KEY),
+  generate: args => process.env.GROQ_API_KEY ? groqHint(args, process.env.GROQ_API_KEY) : ai.generateStructured(args),
 });
-module.exports = { makePracticeHint, practiceHint };
+module.exports = { makePracticeHint, practiceHint, groqHint };

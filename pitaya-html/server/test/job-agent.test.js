@@ -4,10 +4,11 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const content = require("../content.js");
 require("../../js/data/sample-jobs.js");
-const { runJobAgent, sampleJobs, jobAgentSkills } = require("../../js/data/job-agent.js");
+const { runJobAgent: runWithJobs, sampleJobs, jobAgentSkills } = require("../../js/data/job-agent.js");
 const check = require("../check.js");
 const { buildPath } = require("../pathway.js");
 
+const runJobAgent = (profile, jobs = sampleJobs) => runWithJobs(profile, jobs);
 const marlene = { area: "finance", experience: ["admin", "finance"], have: ["EML-03", "EML-04", "DOC-05"] };
 const searches = (run) => run.steps.filter((s) => s.type === "search").map((s) => s.words.pt);
 
