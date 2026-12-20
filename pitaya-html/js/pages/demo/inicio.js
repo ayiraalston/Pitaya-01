@@ -8,7 +8,6 @@ Pitaya.page({
     const lesson = PitayaData.getBlueprint(nextId);
     return {
       name: profile.name,
-      stage: completed.length > 1 ? 3 : profile.stage,
       pathway: t(profile.pathway, profile.pathwayEn),
       lessonTitle: local(lesson.title),
       lessonSummary: local(lesson.summary),

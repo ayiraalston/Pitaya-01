@@ -16,7 +16,6 @@ Pitaya.page({
       : path ? t(path.summary, path.summaryEn) : t("Veja suas recomendações.", "See your recommendations.");
     return {
       greeting: `${t("Olá", "Hello")}, ${data.profile ? data.profile.preferredName : ""}!`,
-      stage: data.credentials.length ? 4 : completed ? 3 : path ? 2 : 1,
       hasLesson: Boolean(lesson),
       lessonTitle: lesson ? local(lesson.title) : t("Sua trilha", "Your pathway"),
       lessonSummary: summary,
