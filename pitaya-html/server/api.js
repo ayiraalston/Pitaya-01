@@ -15,7 +15,7 @@ const engine = require("./engine.js");
 const ASSESSMENTS = ["EML-03", "XLS-03"];
 const now = () => new Date().toISOString();
 const catalog = require("./lesson-catalog.js");
-
+const { practiceHint } = require("./practice-hint.js");
 
 /** Returns the data of a database answer or throws its error. */
 async function must(query) {
@@ -659,7 +659,7 @@ const askCompanion = async (input) => ai.generateCompanionGuidance(companionInpu
 const askDemoCompanion = async (input) => ai.generateCompanionGuidance(companionInput(input), true);
 
 module.exports = {
-  publicFunctions: { verifyCredential, askDemoCompanion },
+  publicFunctions: { verifyCredential, askDemoCompanion, practiceHint },
   accountFunctions: {
     ensureProfile,
     getBootstrap,

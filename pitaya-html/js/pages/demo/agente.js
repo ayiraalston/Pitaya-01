@@ -5,7 +5,7 @@ Pitaya.page({
     const agent = jobAgent(ctx, {
       area: demo.area,
       experience: demo.answers.q4,
-      have: demo.results().filter(item => item.demonstrated).map(item => item.skillId),
+      have: demo.demonstrated(),
       name: demo.profile.name,
       canChange: true,
       toLearn: () => demo.toLearn,

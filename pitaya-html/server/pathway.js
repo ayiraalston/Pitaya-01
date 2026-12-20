@@ -1,13 +1,9 @@
 // The diagnostic and planner share catalog competency IDs. See ../SKILL_RESULTS.md.
 "use strict";
-const { getBlueprint, getCompetency } = require("./content.js");
+const { getBlueprint, getCompetency, topicSkills } = require("./content.js");
 const { requiredSkills, foundation } = require("./diagnostic.js");
 const { inferPathway } = require("./engine.js");
 
-const interests = {
-  email: "EML-03", excel: "XLS-03", documents: "DOC-05",
-  applications: "JOB-04", "customer-tech": "WPP-03",
-};
 const transfers = [
   {
     experience: ["customer", "retail", "food"], skillId: "WPP-03",
@@ -32,7 +28,7 @@ function buildPath(answers, rows) {
   const skills = new Set(required);
   const matches = new Map(transfers.filter(t => t.experience.some(id => answers.q4?.includes(id)))
     .map(t => [t.skillId, t]));
-  const preferred = interests[answers.q7?.[0]];
+  const preferred = topicSkills[answers.q7?.[0]];
   if (preferred) skills.add(preferred);
   const chosen = new Set(answers.toLearn ?? []); // Added by the learner from a job ad.
   for (const id of chosen) skills.add(id);
@@ -57,9 +53,10 @@ function buildPath(answers, rows) {
   }
 
   const priority = item => {
+    if (item.skillId === preferred) return -2;
     if (item.status === "gap" && item.skillId.startsWith("SEC-")) return -1;
     if (item.status === "gap") return foundation.includes(item.skillId) ? 0 : 1;
-    if (item.skillId === preferred || chosen.has(item.skillId)) return 2;
+    if (chosen.has(item.skillId)) return 2;
     return item.transferable ? 3 : 4;
   };
   const visited = new Set();
@@ -68,12 +65,16 @@ function buildPath(answers, rows) {
     const { skillId, lessonId } = item;
     visited.add(skillId);
     const skill = getCompetency(skillId);
-    for (const id of skill.prerequisites) include(results.find(r => r.skillId === id));
+    if (skillId !== preferred) for (const id of skill.prerequisites) include(results.find(r => r.skillId === id));
     if (!lessonId || (skipResume && skillId === "JOB-04")) return;
     const transfer = matches.get(skillId);
     const name = skill.name;
     let why;
-    if (transfer) why = { pt: transfer.pt, en: transfer.en };
+    if (skillId === preferred) why = {
+      pt: `Você escolheu começar por “${name.pt}”.`,
+      en: `You chose to start with “${name.en}”.`,
+    };
+    else if (transfer) why = { pt: transfer.pt, en: transfer.en };
     else if (item.status === "gap") why = {
       pt: `O diagnóstico indicou que vale praticar “${name.pt}” (${item.correct} de ${item.answered} acertos).`,
       en: `Your diagnostic suggests practicing “${name.en}” (${item.correct} of ${item.answered} correct).`,
@@ -82,7 +83,7 @@ function buildPath(answers, rows) {
       pt: `Você adicionou “${name.pt}” a partir de uma vaga.`,
       en: `You added “${name.en}” from a job ad.`,
     };
-    else if (preferred === skillId || !required.includes(skillId)) why = {
+    else if (!required.includes(skillId)) why = {
       pt: `“${name.pt}” ajuda você a praticar o tema escolhido no questionário.`,
       en: `“${name.en}” helps you practice the topic you chose in the questionnaire.`,
     };

@@ -8,12 +8,21 @@
     reception: "EML-03", "data-entry": "DIG-02", retail: "POS-03", logistics: "INV-02",
     remote: "CLD-04", entrepreneur: "WPP-03",
   };
-  const topic = {
-    basics: "DIG-02", ai: "DIG-03", email: "EML-03", excel: "XLS-03", documents: "DOC-05",
-    applications: "JOB-04", "customer-tech": "WPP-03", payments: "POS-03", safety: "SEC-05",
-  };
+  const topic = window.PitayaData.topicSkills;
   // Local follow-ups use separate IDs from the account-only question bank.
   const extra = {
+    "EML-04": [["O que a gerente precisa saber sobre uma cobrança duplicada?", "What does your manager need to know about a duplicate charge?"],
+      ["O que aconteceu, o impacto e o que já foi feito", "What happened, the impact and the action taken"], ["Apenas que deu errado", "Only that something went wrong"], ["Uma suspeita sem conferir", "An unchecked suspicion"],
+      ["Relate os fatos e a ação tomada para facilitar a decisão.", "State the facts and action taken to help the manager decide."]],
+    "VDO-02": [["Como testar o áudio antes da entrevista?", "How do you test audio before the interview?"],
+      ["Fazer uma chamada de teste", "Make a test call"], ["Desligar o celular", "Turn off the phone"], ["Esperar a entrevista terminar", "Wait until the interview ends"],
+      ["Uma chamada de teste permite ajustar o microfone antes de começar.", "A test call lets you adjust the microphone before starting."]],
+    "CRM-01": [["Você prometeu ligar amanhã e vai folgar. Como garantir o retorno?", "You promised a call tomorrow but have the day off. What helps the team follow up?"],
+      ["Registrar o pedido, o prazo e quem vai ligar", "Record the request, deadline and who will call"], ["Guardar de memória", "Rely on memory"], ["Apagar a conversa", "Delete the chat"],
+      ["A equipe precisa saber o que fazer e quando.", "The team needs to know what to do and when."]],
+    "ERP-01": [["Há dois pedidos no mesmo nome. Qual conferir?", "Two orders have the same name. Which do you check?"],
+      ["O que corresponde ao número informado", "The one matching the order number"], ["Sempre o mais caro", "Always the most expensive"], ["O primeiro da lista", "The first in the list"],
+      ["O número distingue pedidos com nomes iguais.", "The number distinguishes orders with matching names."]],
     "SEC-01": [["Como conferir uma oferta que exige Pix?", "How do you check a job offer that demands a Pix payment?"],
       ["Pagar uma parte", "Pay part of the fee"], ["Procurar o canal oficial da empresa", "Find the company’s official contact"], ["Enviar o cartão", "Send your card"],
       ["Confirme a vaga diretamente com a empresa antes de enviar qualquer dado.", "Check the vacancy directly with the company before sharing any details."]],
@@ -75,6 +84,7 @@
     return { skillId, lessonId: getBlueprint(skillId).id, answered: answered.length,
       correct, demonstrated: correct === 2, name: getCompetency(skillId).name };
   });
+  demo.demonstrated = () => demo.results().filter(r => r.demonstrated).map(r => r.skillId);
   demo.plan = () => {
     const results = demo.results();
     const plan = results.every(r => r.answered === 2)

@@ -25,10 +25,20 @@ Pitaya.page({
     return () => {
       const finished = index === questions.length;
       const results = demo.results();
+      const labels = id => PitayaData.onboardingQuestions.find(item => item.id === id).options
+        .filter(o => demo.answers[id].includes(o.id)).map(o => local(o.label)).join(" · ");
       return {
         instructions: !started,
         asking: started && !finished,
         finished,
+        transfer: demo.answers.q4.some(id => ["customer", "retail", "food"].includes(id))
+          ? t("Atender no balcão ajuda a ouvir o cliente e responder pelo chat.", "Counter service helps you listen to customers and respond in chat.")
+          : demo.answers.q4.some(id => ["finance", "admin"].includes(id))
+            ? t("Conferir documentos no escritório ajuda a revisar valores e destinatários antes de enviar um arquivo.", "Checking office paperwork helps you review amounts and recipients before sending a file.")
+            : "",
+        tools: labels("q6"),
+        experience: labels("q4"),
+        selectedTopic: labels("q7"),
         continueLabel: t("Continuar", "Continue"),
         start: () => { started = true; ctx.update(); },
         number: index + 1,

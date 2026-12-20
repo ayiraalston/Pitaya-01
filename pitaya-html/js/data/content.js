@@ -64,10 +64,10 @@
       option("unsure", "Não tenho certeza", "I am not sure", "help"),
     ] },
     { id: "q7", stage: "onboarding", title: text("O que você quer aprender primeiro?", "What would you like to learn first?"), multiple: false, required: true, options: [
-      option("basics", "Usar o computador e o celular", "Using a computer and phone", "monitor"),
+      option("basics", "Proteger minhas contas no celular", "Protecting my accounts on my phone", "monitor"),
       option("email", "E-mail e mensagens de trabalho", "Email and work messages", "mail"),
       option("excel", "Excel e planilhas", "Excel and spreadsheets", "table"),
-      option("documents", "Documentos e apresentações", "Documents and slides", "file-text"),
+      option("documents", "Digitalizar documentos em PDF", "Scanning documents to PDF", "file-text"),
       option("applications", "Enviar currículo pela internet", "Applying for jobs online", "send"),
       option("customer-tech", "Ferramentas para atender clientes", "Tools for serving customers", "headset"),
       option("payments", "Pagamentos digitais", "Digital payments", "credit-card"),
@@ -216,6 +216,12 @@
     return { id, competencyId, title: skill.name, summary: skill.objective, duration: 5, hasAssessment: false };
   }
 
+  // q7 is shared by the signed-in planner and offline demo. "recommend" leaves ordering to evidence.
+  const topicSkills = {
+    basics: "DIG-02", ai: "DIG-03", email: "EML-03", excel: "XLS-03", documents: "DOC-05",
+    applications: "JOB-04", "customer-tech": "WPP-03", payments: "POS-03", safety: "SEC-05",
+  };
+
   const lessonBlueprints = [
     { id: "lesson-eml-forward", competencyId: "EML-03", title: text("Compartilhando informações por e-mail com segurança", "Sharing information by email safely"), summary: text("Envie só o que cada pessoa precisa, sem expor conversas ou anexos internos.", "Send each person only what they need, without exposing internal threads or attachments."), duration: 12, hasAssessment: true },
     { id: "lesson-xls-sum", competencyId: "XLS-03", title: text("Fechamento financeiro com SOMASES e SE", "Financial close with SUMIFS and IF"), summary: text("Confira duplicatas, combine critérios, projete uma reserva e concilie o orçamento para a gerente.", "Check duplicates, combine criteria, forecast a reserve and reconcile the budget for your manager."), duration: 30, hasAssessment: true },
@@ -270,6 +276,26 @@
     const english = current.english;
     return language === "en" && english ? { ...current, ...english } : current;
   }
+  // Translate after matching. Keep unassessed requirements distinct from confirmed gaps.
+  const jobSkills = {
+    "demo-finance-01": ["XLS-03", "EML-03", "DOC-05"],
+    "demo-service-01": ["WPP-03", "EML-03", "CRM-01"],
+    "demo-admin-01": ["DOC-05", "EML-03", "XLS-03"],
+  };
+  function matchOpportunities(skillIds, language, preference = "skills") {
+    const have = new Set(skillIds);
+    const label = id => getCompetency(id).name[language];
+    return demoJobs.map(job => {
+      const ids = jobSkills[job.id];
+      const preferred = (preference === "perus" && job.location.split(",")[0].trim() === "Perus") ||
+        (preference === "hybrid" && job.workMode === "Híbrido");
+      return { ...jobForLanguage(job, language), preferred, skillCount: ids.length,
+        originalMode: job.workMode,
+        matchedCompetencies: ids.filter(id => have.has(id)).map(label),
+        developmentSkills: ids.filter(id => !have.has(id)).map(label) };
+    }).sort((a, b) => Number(b.preferred) - Number(a.preferred) ||
+      b.matchedCompetencies.length - a.matchedCompetencies.length);
+  }
   function getCompetency(id) { return competencies.find((item) => item.id === id); }
   function getBlueprint(idOrCompetency) { return lessonBlueprints.find((item) => item.id === idOrCompetency || item.competencyId === idOrCompetency); }
   function getQuestion(id) { return diagnosticQuestions.find((item) => item.id === id); }
@@ -285,6 +311,6 @@
     return [first, ...layered];
   }
 
-  Object.assign(data, { questionnaireQuestions, onboardingQuestions, profileQuestions, chooseAnswer, competencies, diagnosticQuestions, lessonBlueprints, demoJobs, demoProfiles, jobForLanguage, getCompetency, getBlueprint, getQuestion, questionsForCompetency });
+  Object.assign(data, { matchOpportunities, topicSkills, questionnaireQuestions, onboardingQuestions, profileQuestions, chooseAnswer, competencies, diagnosticQuestions, lessonBlueprints, demoJobs, demoProfiles, jobForLanguage, getCompetency, getBlueprint, getQuestion, questionsForCompetency });
   if (typeof module !== "undefined") module.exports = data;
 })(typeof globalThis !== "undefined" ? globalThis : window);

@@ -3,7 +3,12 @@ Pitaya.page({
     const { t, local, demo } = Pitaya;
     const finished = demo.results().every(r => r.answered === 2);
     const plan = demo.plan();
+    const preferred = PitayaData.topicSkills[demo.answers.q7[0]];
+    const demonstrated = finished && demo.demonstrated().includes(preferred);
     return {
+      skipped: demonstrated && t(
+        `Você já demonstrou “${local(PitayaData.getCompetency(preferred).name)}” com dois acertos. Pulamos essa lição.`,
+        `You demonstrated “${local(PitayaData.getCompetency(preferred).name)}” with two correct answers. We skipped that lesson.`),
       description: plan.some(item => item.fromJob)
         ? t("Sua trilha inclui competências escolhidas nas vagas.", "Your pathway includes skills you chose from job ads.")
         : !finished

@@ -34,7 +34,7 @@ test("same finance goal, different spreadsheet evidence, identical outcomes acro
   assert.deepEqual(proficient, await plan("d", "70-plus", 2));
   const shared = ["lesson-copy-paste", "lesson-downloads", "lesson-safe-recruitment",
     "lesson-phishing", "lesson-drive-viewer", "lesson-job-upload", "lesson-order-search", "lesson-doc-pdf"];
-  assert.deepEqual(novice.lessonIds, ["lesson-eml-forward", "lesson-xls-sum", "lesson-xls-filter", ...shared]);
+  assert.deepEqual(novice.lessonIds, ["lesson-xls-sum", "lesson-eml-forward", "lesson-xls-filter", ...shared]);
   assert.deepEqual(proficient.lessonIds, ["lesson-eml-forward", ...shared]);
 });
 

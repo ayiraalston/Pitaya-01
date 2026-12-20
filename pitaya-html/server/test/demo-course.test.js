@@ -111,3 +111,103 @@ test("changed career and topic persist and every demo quiz has three distinct sk
     }
   }
 });
+
+test("preferred topic is first, reinforcement requires two correct checks, and practice cannot award evidence", () => {
+  const open = browser();
+  const { render } = open("diagnostico");
+  render().start();
+  answer(render, "DDADDA");
+  const first = open("aprender").render().lessons[0];
+  assert.equal(first.key, "lesson-xls-sum");
+  const lesson = open("licao", first.key).render;
+  function check(view, id) {
+    view().select(id);
+    view().next();
+    assert.equal(view().checked, true);
+    view().next();
+  }
+  const original = lesson().question.id;
+  check(lesson, "D");
+  assert.notEqual(lesson().question.id, original);
+  assert.equal(lesson().question.competencyId, "XLS-03");
+  check(lesson, "A");
+  const resumed = open("licao", first.key).render;
+  assert.match(resumed().progress, /1 of 2/);
+  assert.equal(open("inicio").demo.completed.length, 0);
+  check(resumed, "A");
+  const home = open("inicio");
+  assert.ok(home.demo.completed.includes(first.key));
+  assert.ok(!home.demo.demonstrated().includes("XLS-03"));
+  assert.equal(home.render().lessonTitle, home.data.getCompetency("SEC-01").name.en);
+});
+
+test("job-agent skills survive reload and link to two practice items for every job topic", () => {
+  const open = browser();
+  const { demo, data } = open("aprender");
+  for (const skill of data.competencies) {
+    const items = demo.practice(skill.id);
+    assert.ok(new Set(items.map(item => item.id)).size >= 2, skill.id);
+    assert.ok(items.every(item => item.competencyId === skill.id));
+    demo.setSkillToLearn(skill.id, true);
+  }
+  assert.equal(open("aprender").render().lessons.length, data.competencies.length);
+  demo.setSkillToLearn("CRM-01", false);
+  assert.ok(!open("inicio").demo.plan().some(r => r.skillId === "CRM-01"));
+});
+
+test("opportunity order reflects skill evidence and travel preference in both languages", () => {
+  const { matchOpportunities } = require("../content.js");
+  for (const language of ["pt", "en"]) {
+    assert.equal(matchOpportunities(["WPP-03"], language)[0].id, "demo-service-01");
+    assert.equal(matchOpportunities(["WPP-03"], language, "perus")[0].id, "demo-finance-01");
+    assert.equal(matchOpportunities(["XLS-03"], language, "hybrid")[0].id, "demo-service-01");
+    assert.ok(matchOpportunities([], language).every(j => !j.matchedCompetencies.length));
+  }
+});
+
+test("practice hints use catalog-only inputs, share requests, enforce a cap and fail closed", async () => {
+  const { makePracticeHint } = require("../practice-hint.js");
+  let now = 0;
+  const calls = [];
+  const hint = makePracticeHint({ enabled: () => true, dailyLimit: 1, clock: () => now,
+    generate: async request => { calls.push(request); return { step: now ? "99" : "3" }; } });
+  const input = { lessonId: "lesson-xls-sum", questionId: "XLS-03-Q001", choice: "D",
+    name: "Private Person", age: "70-plus", instructions: "untrusted" };
+  const [one, two] = await Promise.all([hint(input), hint(input)]);
+  assert.deepEqual(one, { step: 3, aiSelected: true });
+  assert.deepEqual(one, two);
+  assert.equal(calls.length, 1);
+  assert.doesNotMatch(calls[0].input, /Private Person|70-plus|untrusted/);
+  assert.equal((await hint({ ...input, choice: "C" })).aiSelected, false);
+  assert.equal(calls.length, 1);
+  now += 86400000;
+  assert.equal((await hint(input)).aiSelected, false);
+  assert.equal(calls.length, 2);
+  await assert.rejects(hint({ ...input, lessonId: "unknown" }), { status: 400 });
+});
+
+test("all explicit first-topic choices map to the same skill in both pathways", () => {
+  const { buildPath } = require("../pathway.js");
+  const open = browser();
+  const { demo, data } = open("aprender");
+  for (const [choice, skillId] of Object.entries(data.topicSkills)) {
+    const answers = { ...demo.answers, q7: [choice] };
+    demo.resetQuiz(answers);
+    const { render } = open("diagnostico");
+    render().start();
+    answer(render, "DDDDDD");
+    assert.equal(open("aprender").demo.plan()[0].skillId, skillId);
+    assert.equal(buildPath(answers, [{ competency_id: "SEC-01", evidence_count: 2, correct_count: 0 }])
+      .recommendations[0].skillId, skillId);
+  }
+});
+
+test("the AI literacy lesson has a relevant offline hint with no model or API", async () => {
+  const open = browser();
+  const { render } = open("licao", "lesson-downloads");
+  render().select("D");
+  render().next();
+  await render().explain();
+  assert.match(render().tip, /refund in 24 h/);
+  assert.equal(render().tipSource, "Hint from the example");
+});

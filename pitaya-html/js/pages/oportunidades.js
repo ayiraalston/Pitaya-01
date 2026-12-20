@@ -4,7 +4,8 @@ Pitaya.page({
   load: () => Pitaya.api("getBootstrap"),
   setup(ctx, data) {
     const { t } = Pitaya;
-    const { demoJobs, jobForLanguage } = PitayaData;
+    const shown = data.competencies.filter(item => ["credential_earned", "demonstrated"].includes(item.status))
+      .map(item => item.competencyId);
     const savedIds = new Set(data.savedJobs.map((job) => job.id));
     let term = Pitaya.param("q");
     let workMode = Pitaya.param("mode");
@@ -28,9 +29,8 @@ Pitaya.page({
 
     return () => {
       const wanted = applied.term.toLocaleLowerCase(Pitaya.locale());
-      const jobs = demoJobs
-        .filter((original) => !applied.workMode || original.workMode === applied.workMode)
-        .map((original) => jobForLanguage(original, Pitaya.prefs.language))
+      const jobs = PitayaData.matchOpportunities(shown, Pitaya.prefs.language)
+        .filter(job => !applied.workMode || job.originalMode === applied.workMode)
         .filter((job) =>
           `${job.title} ${job.requiredSkills.join(" ")}`
             .toLocaleLowerCase(Pitaya.locale())
@@ -60,8 +60,8 @@ Pitaya.page({
             location: job.location,
             workMode: job.workMode,
             employmentType: job.employmentType,
-            matched: job.matchedCompetencies.join(" · "),
-            toDevelop: job.developmentSkills.join(" · "),
+            matched: job.matchedCompetencies.join(" · ") || t("Nenhuma confirmada ainda", "None confirmed yet"),
+            toDevelop: job.developmentSkills.join(" · ") || t("Todas demonstradas", "All demonstrated"),
             saved,
             cannotSave: saved || ctx.busy,
             save: () => save(job.id),
