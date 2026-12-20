@@ -42,7 +42,7 @@ test("equal scores produce different lessons across page loads, including a mid-
   const open = browser();
   const first = open("diagnostico");
   first.render().start();
-  answer(first.render, "ADB");
+  answer(first.render, "ADA");
   const resumed = open("diagnostico");
   assert.equal(resumed.render().number, 4);
   answer(resumed.render, "BDA");
@@ -56,7 +56,7 @@ test("equal scores produce different lessons across page loads, including a mid-
   assert.match(sheet.steps[1].screen, /=SUM\(B2:B5\)/);
   assert.equal(sheet.question.competencyId, "XLS-03");
   resumed.render().retry();
-  answer(resumed.render, "DABDAA");
+  answer(resumed.render, "DAADAA");
   assert.equal(resumed.render().correct, 4);
   const safety = open("aprender").render().lessons;
   assert.equal(safety.length, 1);
@@ -71,17 +71,17 @@ test("one correct answer still needs practice and a perfect retake clears recomm
   const open = browser();
   const { render } = open("diagnostico");
   render().start();
-  answer(render, "AABBAA");
+  answer(render, "AAABAA");
   assert.equal(open("aprender").render().lessons.length, 0);
   assert.equal(open("inicio").render().hasLesson, false);
   render().retry();
-  answer(render, "AABBAD");
+  answer(render, "AAABAD");
   const lessons = open("aprender").render().lessons;
   assert.equal(lessons.length, 1);
   assert.equal(lessons[0].key, "lesson-eml-forward");
   assert.match(lessons[0].reason, /1 of 2/);
   render().retry();
-  answer(render, "AABBAA");
+  answer(render, "AAABAA");
   assert.equal(open("aprender").render().lessons.length, 0);
 });
 
@@ -97,7 +97,7 @@ test("changed career and topic persist and every demo quiz has three distinct sk
   render().skip();
   const changed = open("diagnostico").demo;
   assert.equal(changed.queue[1].competencyId, "WPP-03");
-  assert.equal(changed.queue[2].competencyId, "DIG-03");
+  assert.equal(changed.queue[2].competencyId, "DIG-02");
   const options = id => data.onboardingQuestions.find(q => q.id === id).options;
   for (const job of options("q5")) for (const topic of options("q7")) {
     demo.resetQuiz({ ...demo.answers, q5: [job.id], q7: [topic.id] });

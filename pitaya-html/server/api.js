@@ -130,6 +130,21 @@ async function saveProfileAnswers(input, { supabase, userId }) {
   return { success: true };
 }
 
+/** Adds a skill found in a job ad to the learner's plan, or removes it. */
+async function setSkillToLearn(input, { supabase, userId }) {
+  const skillId = check.oneOf(input.skillId, "skillId", content.competencies.map((skill) => skill.id));
+  const wanted = check.oneOf(input.wanted, "wanted", [true, false]);
+  const answers = await readAnswers(supabase, userId);
+  const others = (answers.toLearn || []).filter((id) => id !== skillId);
+  answers.toLearn = wanted ? [...others, skillId] : others;
+  await must(
+    supabase
+      .from("questionnaire_responses")
+      .upsert({ user_id: userId, answers, updated_at: now() }),
+  );
+  return { toLearn: answers.toLearn };
+}
+
 async function updateAccessibility(input, { supabase, userId }) {
   const update = {
     accessibility: check.record(
@@ -650,6 +665,7 @@ module.exports = {
     getBootstrap,
     saveQuestionnaire,
     saveProfileAnswers,
+    setSkillToLearn,
     updateAccessibility,
     submitFeedback,
     deleteOwnAccount,

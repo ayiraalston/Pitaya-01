@@ -171,6 +171,6 @@ test("voice understands a safe answer that starts with no", () => {
 });
 test("voice accepts the letters shown beside the answers", () => {
   const options = spokenOptions(content.getQuestion("DIG-02-Q001"), "pt", true);
-  for (const [spoken, id] of [["letra B", "B"], ["bê", "B"], ["opção cê", "C"], ["copiar", "A"], ["ainda não sei", "D"], ["xis", undefined]])
+  for (const [spoken, id] of [["letra B", "B"], ["bê", "B"], ["opção cê", "C"], ["não enviar e ligar para ela", "A"], ["ainda não sei", "D"], ["xis", undefined]])
     assert.deepEqual(matchSpokenAnswer(spoken, options), id ? [id] : [], spoken);
 });

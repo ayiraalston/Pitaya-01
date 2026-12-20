@@ -26,7 +26,7 @@ const answerKey = {
   "XLS-05-W004": "A",
   "DIG-02-Q001": "A",
   "DIG-03-Q001": "A",
-  "EML-03-Q001": "B",
+  "EML-03-Q001": "A",
   "EML-03-Q002": "A",
   "EML-03-Q003": "A",
   "EML-03-Q004": "A",

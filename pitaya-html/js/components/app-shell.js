@@ -9,7 +9,7 @@
       <aside class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r bg-card p-6 lg:flex">
         <a href="inicio.html" aria-label="Pitaya — Início" data-en-aria-label="Pitaya — Home">
           <span class="inline-flex items-center gap-3 text-primary">
-            <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
+            <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.png" width="48" height="48">
             <span class="font-display text-3xl tracking-tight">Pitaya</span>
           </span>
         </a>
@@ -24,7 +24,7 @@
         <header class="sticky top-0 z-30 flex min-h-20 items-center justify-between border-b bg-background/95 px-4 backdrop-blur sm:px-8">
           <a class="lg:hidden" href="inicio.html" aria-label="Pitaya — Início" data-en-aria-label="Pitaya — Home">
             <span class="inline-flex items-center gap-3 text-primary">
-              <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.svg" width="48" height="48">
+              <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="img/pitaya-logo.png" width="48" height="48">
             </span>
           </a>
           <div class="hidden text-sm text-muted-foreground lg:block" data-en="Learning at your pace, with no rush or comparison.">Aprendizado no seu ritmo, sem pressa e sem comparação.</div>
@@ -58,7 +58,7 @@
       url: "oportunidades.html",
       icon: "briefcase",
       name: ["Oportunidades", "Opportunities"],
-      pages: ["vaga.html"],
+      pages: ["vaga.html", "agente.html"],
     },
     { url: "perfil.html", icon: "user", name: ["Perfil", "Profile"], pages: [] },
   ];

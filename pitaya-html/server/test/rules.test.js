@@ -36,7 +36,7 @@ test("demonstrated knowledge needs two correct answers", () => {
 test("assessments pass at 80% and fail below it", () => {
   const answers = (correct) =>
     Object.fromEntries(
-      ["B", "A", "A", "A", "A"].map((key, index) => [
+      ["A", "A", "A", "A", "A"].map((key, index) => [
         `EML-03-Q00${index + 1}`,
         index < correct ? key : "C",
       ]),

@@ -16,7 +16,6 @@
     "XLS-03-W005": "C",
     "XLS-05-W002": "B",
     "XLS-05-W003": "C",
-    "EML-03-Q001": "B",
   };
   const workValues = {
     "XLS-03-W002": 750,
@@ -39,7 +38,7 @@
   });
   const demo = (P.demo = {
     answers: { ...defaults(), ...saved.answers },
-    responses: saved.responses || {},
+    responses: saved.version === 2 ? saved.responses || {} : {},
     resetQuiz(answers = demo.answers) {
       demo.answers = answers;
       demo.responses = {};
@@ -47,20 +46,27 @@
     },
     profile: demoProfiles.find((item) => item.id === saved.profileId) || null,
     completed: saved.completed || [],
+    toLearn: saved.toLearn || [], // Skills added from the job agent.
 
     start(profile) {
       demo.profile = profile;
       demo.completed = [];
+      demo.toLearn = [];
       demo.resetQuiz(defaults());
     },
     complete(lessonId) {
       if (!demo.completed.includes(lessonId)) demo.completed.push(lessonId);
       demo.save();
     },
+    setSkillToLearn(skillId, wanted) {
+      demo.toLearn = demo.toLearn.filter((id) => id !== skillId);
+      if (wanted) demo.toLearn.push(skillId);
+      demo.save();
+    },
     save() {
       try {
         const state = { profileId: demo.profile.id, completed: demo.completed,
-          answers: demo.answers, responses: demo.responses };
+          version: 2, toLearn: demo.toLearn, answers: demo.answers, responses: demo.responses };
         localStorage.setItem(STORE, JSON.stringify(state));
       } catch {
         /* no-op */

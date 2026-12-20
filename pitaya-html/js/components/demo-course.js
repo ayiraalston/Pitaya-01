@@ -9,7 +9,7 @@
     remote: "CLD-04", entrepreneur: "WPP-03",
   };
   const topic = {
-    basics: "DIG-03", email: "EML-03", excel: "XLS-03", documents: "DOC-05",
+    basics: "DIG-02", ai: "DIG-03", email: "EML-03", excel: "XLS-03", documents: "DOC-05",
     applications: "JOB-04", "customer-tech": "WPP-03", payments: "POS-03", safety: "SEC-05",
   };
   // Local follow-ups use separate IDs from the account-only question bank.
@@ -20,12 +20,12 @@
     "SEC-05": [["Um SMS pede a senha da folha de pagamento. O que fazer?", "A text asks for your payroll password. What do you do?"],
       ["Enviar a senha", "Send the password"], ["Abrir o aplicativo oficial por conta própria", "Open the official app independently"], ["Tocar no link", "Tap the link"],
       ["Use um canal conhecido para verificar o aviso.", "Use a known channel to check the alert."]],
-    "DIG-02": [["Você copiou um código. Como inserir no pedido?", "You copied a code. How do you insert it into an order?"],
-      ["Colar", "Paste"], ["Recortar", "Cut"], ["Desfazer", "Undo"],
-      ["Colar insere o código copiado no campo escolhido.", "Paste inserts the copied code in the selected field."]],
-    "DIG-03": [["Como localizar a nota que acabou de baixar?", "How do you find the invoice you just downloaded?"],
-      ["Abrir a maior", "Open the largest"], ["Excluir as antigas", "Delete old ones"], ["Ver os arquivos mais recentes em Downloads", "Check recent files in Downloads"],
-      ["Confira a data e o nome do arquivo baixado.", "Check the download date and file name."]],
+    "DIG-02": [["Alguém pede seu código de acesso pelo chat. O que fazer?", "Someone asks for your login code in chat. What should you do?"],
+      ["Guardar o código e confirmar o contato por telefone", "Keep the code private and call the contact"], ["Enviar uma foto", "Send a photo"], ["Encaminhar o código", "Forward the code"],
+      ["O código pode dar acesso à sua conta. Nunca o compartilhe.", "The code can grant access to your account. Keep it private."]],
+    "DIG-03": [["A IA sugeriu uma data de entrega que você não informou. E agora?", "AI suggested a delivery date you never provided. What now?"],
+      ["Enviar a resposta", "Send the reply"], ["Inventar outra data", "Invent another date"], ["Conferir o pedido antes de responder", "Check the order before replying"],
+      ["Confirme os fatos no sistema antes de enviar o texto da IA.", "Verify facts in the order system before sending AI text."]],
     "CLD-04": [["A equipe só pode consultar uma planilha. Que acesso dar?", "The team may only read a sheet. Which access should you give?"],
       ["Editor", "Editor"], ["Comentador", "Commenter"], ["Leitor", "Viewer"],
       ["Leitor permite consultar a planilha sem modificar as células.", "Viewer allows reading without editing cells."]],
@@ -50,7 +50,11 @@
   }
 
   const { q5, q7 } = demo.answers;
-  const job = [...q5].reverse().map(id => career[id]).find(Boolean) || "EML-03";
+  const goal = [...q5].reverse().find(id => career[id]);
+  const job = career[goal] || "EML-03";
+  demo.area = goal === "finance-assistant" ? "finance"
+    : ["customer-service", "reception"].includes(goal) ? "service"
+    : ["retail", "entrepreneur"].includes(goal) ? "retail" : "administrative";
   const skills = [...new Set(["SEC-01", job, topic[q7[0]], "EML-03", "DOC-05"].filter(Boolean))].slice(0, 3);
   demo.queue = [0, 1].flatMap(index => skills.map(id => checks(id)[index]));
   demo.practice = id => {
@@ -71,5 +75,18 @@
     return { skillId, lessonId: getBlueprint(skillId).id, answered: answered.length,
       correct, demonstrated: correct === 2, name: getCompetency(skillId).name };
   });
-  demo.plan = () => demo.results().filter(r => r.answered === 2 && !r.demonstrated);
+  demo.plan = () => {
+    const results = demo.results();
+    const plan = results.every(r => r.answered === 2)
+      ? results.filter(r => !r.demonstrated).map(r => ({ ...r, preferred: r.skillId === topic[q7[0]] }))
+      : [];
+    plan.sort((a, b) => Number(b.preferred) - Number(a.preferred));
+    for (const skillId of demo.toLearn) {
+      const lesson = getBlueprint(skillId);
+      if (!lesson || plan.some(r => r.skillId === skillId) ||
+          results.some(r => r.skillId === skillId && r.demonstrated)) continue;
+      plan.push({ skillId, lessonId: lesson.id, fromJob: true });
+    }
+    return plan;
+  };
 })();

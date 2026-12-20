@@ -3,12 +3,11 @@ Pitaya.page({
     const { t, local, demo } = Pitaya;
     const { profile, completed } = demo;
     const finished = demo.results().every(r => r.answered === 2);
-    const plan = finished ? demo.plan() : [];
+    const plan = demo.plan();
     const next = plan.find(r => !completed.includes(r.lessonId));
     const lesson = next && demo.blueprint(next.lessonId);
     return {
       name: profile.name,
-      stage: completed.length > 1 ? 3 : profile.stage,
       pathway: t("Sua trilha", "Your pathway"),
       hasLesson: Boolean(lesson),
       lessonTitle: lesson ? local(lesson.title) : !finished
