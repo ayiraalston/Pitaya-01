@@ -264,11 +264,6 @@
         </section>
         <p class="agent-muted" data-en="The agent never applies for you. You decide where to apply. A match does not predict hiring.">O agente nunca se candidata por você. Você decide onde se candidatar. Uma vaga que serve não prevê contratação.</p>
       </div>
-
-      <details class="agent-about">
-        <summary data-en="How this demo works">Como esta demonstração funciona</summary>
-        <p data-en="The steps are not a recording. The agent runs each time and decides from the skills above and the ads it reads. In this demo the decisions follow written rules, not a live AI model, and the job site is a small set of sample ads. The planned version would use an AI model to read real ads and choose searches, with a job partner’s permission.">Os passos não são uma gravação. O agente roda a cada vez e decide pelas competências acima e pelos anúncios que lê. Nesta demonstração, as decisões seguem regras escritas, não um modelo de IA ao vivo, e o site de vagas é um pequeno conjunto de anúncios de exemplo. A versão planejada usaria um modelo de IA para ler anúncios reais e escolher buscas, com permissão de um parceiro de vagas.</p>
-      </details>
     </div>`,
     data: ({ agent }) => agent,
   });

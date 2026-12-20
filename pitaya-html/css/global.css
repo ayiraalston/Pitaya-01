@@ -757,14 +757,6 @@
   .agent-error {
     color: var(--destructive);
   }
-  .agent-about {
-    summary {
-      min-height: 2.75rem;
-      cursor: pointer;
-      color: var(--primary);
-      font-weight: 700;
-    }
-  }
   .agent-invite {
     display: flex;
     flex-wrap: wrap;
