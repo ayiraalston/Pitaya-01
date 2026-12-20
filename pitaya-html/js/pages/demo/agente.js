@@ -2,16 +2,11 @@
 Pitaya.page({
   setup(ctx) {
     const { demo, jobAgent } = Pitaya;
+    const area = Pitaya.param("area");
     const agent = jobAgent(ctx, {
-      area: "finance",
-      experience: ["admin", "finance"],
-      // Email and documents from her office work, plus what she finished in this demo.
-      have: [
-        "EML-03",
-        "EML-04",
-        "DOC-05",
-        ...demo.completed.map((id) => PitayaData.getBlueprint(id).competencyId),
-      ],
+      area: Object.hasOwn(PitayaData.jobAgentAreas, area) ? area : demo.area,
+      experience: demo.answers.q4,
+      have: demo.demonstrated(),
       name: demo.profile.name,
       canChange: true,
       toLearn: () => demo.toLearn,

@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-en="Opportunity details | Pitaya">Detalhes da oportunidade | Pitaya</title>
-    <meta name="description" content="Compare um exemplo de vaga com suas competências." data-en-content="Compare a job example with your competencies.">
+    <meta name="description" content="Compare uma vaga com suas competências." data-en-content="Compare a job with your competencies.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Detalhes da oportunidade | Pitaya">
-    <meta property="og:description" content="Compare um exemplo de vaga com suas competências.">
+    <meta property="og:description" content="Compare uma vaga com suas competências.">
     <meta property="og:type" content="website">
     <link rel="icon" href="img/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
     <p id="loading" class="page-loading" role="status">Carregando… / Loading…</p>
     <div id="page" hidden>
       <div data-if="!found" class="card-botanical p-8">
-        <h1 class="text-3xl text-primary" data-en="Job example not found">Exemplo de vaga não encontrado</h1>
+        <h1 class="text-3xl text-primary" data-en="Job not found">Vaga não encontrada</h1>
         <a class="button-main mt-5" href="oportunidades.html" data-en="View opportunities">Ver oportunidades</a>
       </div>
       <div data-if="found" class="mx-auto max-w-4xl">
@@ -28,7 +28,7 @@
         <header class="mb-8">
           <div class="flex items-start justify-between gap-4">
             <div>
-              <p class="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-pitaya" data-en="Demo job">Vaga de demonstração</p>
+              <p class="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-pitaya">Gupy</p>
               <h1 class="text-4xl text-primary sm:text-5xl" data-text="title"></h1>
               <p class="mt-4 max-w-3xl text-lg text-muted-foreground" data-text="description" data-description></p>
             </div>
@@ -38,7 +38,7 @@
           </div>
         </header>
         <section class="card-botanical p-6 sm:p-8">
-          <div class="flex flex-wrap gap-3 text-sm"><span class="inline-flex items-center gap-2"><svg data-icon="map-pin" class="size-4"></svg><span data-text="location"></span></span><span data-text="workMode"></span><span data-text="employmentType"></span><span data-en="Salary not provided">Salário não informado</span></div>
+          <div class="flex flex-wrap gap-3 text-sm"><span class="inline-flex items-center gap-2"><svg data-icon="map-pin" class="size-4"></svg><span data-text="location"></span></span><span data-text="workMode"></span><span data-text="employmentType"></span></div>
           <p class="mt-6 leading-relaxed" data-text="text"></p>
           <h2 class="mt-7 text-2xl text-primary" data-en="Identified competencies">Competências identificadas</h2>
           <ul class="mt-3 grid gap-2 sm:grid-cols-2">
@@ -49,12 +49,12 @@
               <svg data-icon="graduation-cap" class="mt-1 size-6 shrink-0 text-success-foreground"></svg>
               <div>
                 <h2 class="text-2xl text-primary" data-en="You can apply without waiting">Você pode se candidatar sem esperar</h2>
-                <p class="mt-2" data-en="Lessons are optional and do not guarantee interviews or employment. This demo job does not accept applications; use the links to search real opportunities.">As lições são opcionais e não garantem entrevista ou contratação. Esta vaga de demonstração não aceita candidaturas; use os links para buscar oportunidades reais.</p>
+                <p class="mt-2" data-en="Check the full requirements and deadline on Gupy.">Confira todos os requisitos e o prazo na Gupy.</p>
               </div>
             </div>
           </div>
           <div class="mt-6 flex flex-wrap gap-3">
-            <a class="button-main" target="_blank" rel="noreferrer" data-bind="href:linkedinUrl"><span data-en="Search LinkedIn">Buscar no LinkedIn</span><svg data-icon="external-link" class="size-4"></svg></a>
+            <a class="button-main" target="_blank" rel="noreferrer" data-bind="href:applicationUrl"><span data-en="View on Gupy">Ver na Gupy</span><svg data-icon="external-link" class="size-4"></svg></a>
             <a class="button-secondary" target="_blank" rel="noreferrer" data-bind="href:glassdoorUrl"><span data-en="Search Glassdoor">Buscar no Glassdoor</span><svg data-icon="external-link" class="size-4"></svg></a>
           </div>
           <p class="mt-5 text-sm text-muted-foreground"><span data-en="Source">Fonte</span>: <span data-text="source"></span>. <span data-en="No live APIs or restricted pages were queried.">Não houve consulta a APIs ao vivo nem coleta de páginas restritas.</span></p>

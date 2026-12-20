@@ -30,6 +30,12 @@
     let shown = 0;
     let timer = null;
     let failed = false;
+    const jobLocation = P.jobLocation(() => {
+      stopTimer();
+      run = null;
+      shown = 0;
+      ctx.update();
+    });
 
     const finished = () => Boolean(run) && shown === run.steps.length;
     function stopTimer() {
@@ -50,7 +56,7 @@
       ctx.update();
     }
     function start() {
-      run = runJobAgent({ area: profile.area, experience: profile.experience, have });
+      run = runJobAgent({ city: jobLocation.city, area: profile.area, experience: profile.experience, have });
       shown = 1;
       if (prefs.reducedMotion) {
         showAll();
@@ -84,7 +90,7 @@
     const skillName = (id) => local(getCompetency(id).name);
     function card(item) {
       return {
-        key: item.job.id,
+        key: item.job.id, sourceUrl: item.job.url, deadline: item.job.expiresAt,
         title: local(item.job.title),
         place: `${item.job.company} · ${item.job.place} · ${local(item.job.mode)}`,
         ad: local(item.job.ad),
@@ -109,6 +115,7 @@
       const done = finished();
       const areaName = local(jobAgentAreas[profile.area] || jobAgentAreas.administrative);
       return {
+        jobLocation,
         person: t(`O que o agente sabe sobre ${profile.name}`, `What the agent knows about ${profile.name}`),
         areaText: t(`Objetivo: trabalhar em “${areaName}”.`, `Goal: “${areaName}” work.`),
         canChange: Boolean(profile.canChange),
@@ -188,7 +195,7 @@
 
   const jobCard = (missing) => `
           <article data-each="${missing ? "stretch" : "ready"}" class="card-botanical agent-job">
-            <span class="agent-sample" data-en="Sample job">Vaga de exemplo</span>
+            <a class="agent-sample" target="_blank" rel="noreferrer" data-bind="href:sourceUrl"><span data-en="View on Gupy · Apply by">Ver na Gupy · Até</span> <span data-text="deadline"></span> ↗</a>
             <h3 data-text="title"></h3>
             <p class="agent-muted" data-text="place"></p>
             <p data-text="ad"></p>
@@ -212,12 +219,13 @@
     <div class="agent">
       <header>
         <h1 data-en="Job agent">Agente de vagas</h1>
-        <p class="agent-lead" data-en="It does more than search. It sets a goal, reads every ad, and changes its plan based on what it finds.">Ele faz mais do que buscar. Define um objetivo, lê cada anúncio e muda de plano conforme o que encontra.</p>
+        <p class="agent-lead" data-en="Compare your skills with Gupy listings reviewed December 20, 2026. Check full requirements with each employer.">Compare suas competências com vagas da Gupy consultadas em 20/12/2026. Confira os requisitos com cada empresa.</p>
       </header>
 
       <section class="card-botanical agent-person">
         <h2 data-text="person"></h2>
         <p data-text="areaText"></p>
+        <div data-component="job-location" data-props="location:jobLocation"></div>
         <p data-if="canChange" data-en="Turn a skill on or off and run it again. The agent will make different choices.">Ligue ou desligue uma competência e rode de novo. O agente vai fazer outras escolhas.</p>
         <p data-if="noSkills" data-en="No job skills shown in the quiz yet. The agent will look for places to start.">O quiz ainda não mostrou competências para vagas. O agente vai procurar por onde começar.</p>
         <div class="agent-chips">
@@ -250,8 +258,9 @@
       <p class="sr-status" role="status" data-text="status"></p>
 
       <div data-if="done" class="agent-outcome">
+        <p data-if="!hasReady"><a data-if="!hasStretch" href="https://portal.gupy.io/" target="_blank" rel="noreferrer" data-en="No close matches. Explore Gupy.">Nenhuma vaga próxima do seu perfil. Explore a Gupy.</a></p>
         <section data-if="hasReady">
-          <h2 data-en="Jobs you can do now">Vagas que você já pode fazer</h2>
+          <h2 data-en="Jobs matching your skills">Vagas com competências em comum</h2>
           <div class="agent-jobs">${jobCard(false)}
           </div>
         </section>

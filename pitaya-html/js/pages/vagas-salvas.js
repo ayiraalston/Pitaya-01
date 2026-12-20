@@ -3,7 +3,8 @@ Pitaya.page({
   account: true,
   load: () => Pitaya.api("getBootstrap"),
   setup(ctx, data) {
-    let { savedJobs } = data;
+    const ids = new Set(data.savedJobs.map(job => job.id));
+    let savedJobs = PitayaData.currentJobs().filter(job => ids.has(job.id));
     const remove = (jobId) =>
       Pitaya.run(ctx, async () => {
         await Pitaya.api("removeSavedJob", { jobId });

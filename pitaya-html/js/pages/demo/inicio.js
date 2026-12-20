@@ -1,22 +1,28 @@
-// Demo home.
 Pitaya.page({
   setup: () => () => {
     const { t, local, demo } = Pitaya;
     const { profile, completed } = demo;
-    const nextId =
-      profile.lessonIds.find((id) => !completed.includes(id)) || profile.lessonIds[0];
-    const lesson = PitayaData.getBlueprint(nextId);
+    const finished = demo.results().every(r => r.answered === 2);
+    const plan = demo.plan();
+    const next = plan.find(r => !completed.includes(r.lessonId));
+    const lesson = next && demo.blueprint(next.lessonId);
     return {
       name: profile.name,
-      pathway: t(profile.pathway, profile.pathwayEn),
-      lessonTitle: local(lesson.title),
-      lessonSummary: local(lesson.summary),
-      duration: lesson.duration,
-      lessonUrl: Pitaya.url("licao.html", { id: lesson.id }),
-      startLabel: completed.length
-        ? t("Continuar aprendendo", "Continue learning")
-        : t("Começar primeira lição", "Start first lesson"),
-      lessonCount: profile.lessonIds.length,
+      pathway: t("Sua trilha", "Your pathway"),
+      hasLesson: Boolean(lesson),
+      lessonTitle: lesson ? local(lesson.title) : !finished
+        ? t("Diagnóstico", "Diagnostic") : t("Etapa concluída", "Stage complete"),
+      lessonSummary: lesson ? local(lesson.summary) : !finished
+        ? t("Responda às perguntas para receber suas lições.", "Answer the questions to get your lessons.")
+        : plan.length ? t("Você concluiu as lições recomendadas.", "You completed the recommended lessons.")
+        : t("Você demonstrou as três competências.", "You demonstrated all three skills."),
+      duration: lesson?.duration,
+      lessonUrl: lesson ? Pitaya.url("licao.html", { id: lesson.id }) : finished ? "aprender.html" : "diagnostico.html",
+      startLabel: lesson ? t("Abrir lição", "Open lesson") : finished
+        ? t("Ver trilha", "View pathway") : t("Continuar diagnóstico", "Continue diagnostic"),
+      lessonCount: plan.length,
+      lessonLabel: plan.length === 1 ? t("lição personalizada", "personalized lesson")
+        : t("lições personalizadas", "personalized lessons"),
       completedCount: completed.length,
     };
   },

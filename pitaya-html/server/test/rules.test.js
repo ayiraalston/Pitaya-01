@@ -141,7 +141,7 @@ for (const [message, ...expected] of [
   ["What is My Garden?", "My Garden", "never wilt"],
   ["How do I change the language?", "EN", "PT"],
   ["How do I make text bigger?", "A button", "Profile"],
-  ["Where are jobs?", "Opportunities", "not open vacancies"],
+  ["Where are jobs?", "Opportunities", "Gupy"],
   ["How do I get a credential?", "80%", "no public verification"],
   ["Where is the teleport switch?", "Which button or page"],
 ])

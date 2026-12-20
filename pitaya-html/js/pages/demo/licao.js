@@ -2,49 +2,100 @@
 Pitaya.page({
   setup(ctx) {
     const { t, local, demo } = Pitaya;
-    const { questionsForCompetency, parseWorkValue } = PitayaData;
-    const lesson = demo.lesson();
-    const questions = questionsForCompetency(lesson.competencyId);
-    let index = 0;
+    const { lessonExamples } = PitayaData;
+    const lesson = demo.blueprint(demo.lesson().id);
+    const example = lessonExamples[lesson.competencyId];
+    const questions = demo.practice(lesson.competencyId);
+    const previous = demo.practiceProgress?.[lesson.id];
+    let index = previous?.index ?? 0;
+    let streak = previous?.streak ?? 0;
+    let mistakes = previous?.mistakes ?? 0;
     let selected = "";
-    let workValue = "";
     let checked = false;
+    let correct = false;
 
+    let tip = null;
+    let loadingTip = false;
+
+    async function explain() {
+      if (loadingTip || !checked || correct) return;
+      loadingTip = true;
+      ctx.update();
+      const question = questions[index];
+      const focus = {
+        "XLS-03-Q003": 1, "XLS-05-Q002": 3, "SEC-01-Q001": 3, "SEC-01-DEMO": 3,
+        "SEC-05-Q001": 3, "SEC-05-DEMO": 3, "DIG-02-Q001": 1, "DIG-02-DEMO": 1,
+        "VDO-02-Q001": 1, "VDO-02-DEMO": 2, "DOC-05-Q001": 1, "DOC-05-Q002": 3,
+        "EML-03-Q004": 3, "JOB-04-Q002": 3, "WPP-03-Q002": 3, "POS-03-DEMO": 3,
+      };
+      const fallback = { step: focus[question.id] || 2, aiSelected: false };
+      tip = fallback;
+      try {
+        if (location.protocol !== "file:") {
+          const response = await Promise.race([
+            Pitaya.api("practiceHint", {
+              lessonId: lesson.id, questionId: questions[index].id, choice: selected,
+            }, { anonymous: true }),
+            new Promise(resolve => setTimeout(() => resolve(fallback), 4000)),
+          ]);
+          if (response.aiSelected && Number.isInteger(response.step) && example.steps[response.step - 1]) tip = response;
+        }
+      } catch {
+        // Offline demo uses the same approved example.
+      } finally {
+        loadingTip = false;
+        ctx.update();
+      }
+    }
+
+    // Practice never changes diagnostic evidence. A miss requires two different checks again.
     function next() {
-      if (!checked) checked = true;
-      else if (index < questions.length - 1) {
-        index += 1;
-        selected = "";
-        workValue = "";
-        checked = false;
-      } else {
+      if (!selected || loadingTip) return;
+      if (!checked) {
+        correct = demo.isCorrect(questions[index], selected);
+        checked = true;
+        streak = correct ? streak + 1 : 0;
+        if (!correct) mistakes++;
+      } else if (streak >= 2) {
+        delete demo.practiceProgress[lesson.id];
         demo.complete(lesson.id);
         return Pitaya.go("conclusao.html", { id: lesson.id });
+      } else {
+        index = (index + 1) % questions.length;
+        demo.practiceProgress[lesson.id] = { index, streak, mistakes };
+        demo.save();
+        tip = null;
+        selected = "";
+        checked = false;
       }
       ctx.update();
     }
 
     return () => {
       const question = questions[index];
-      const correct =
-        demo.isCorrect(question, selected) && demo.isWorkCorrect(question, workValue);
-      const needsValue =
-        question.workProduct && selected !== "D" && parseWorkValue(workValue) === undefined;
       return {
         title: local(lesson.title),
         summary: local(lesson.summary),
-        competencyId: lesson.competencyId,
-        number: index + 1,
-        total: questions.length,
+        situation: local(example.situation),
+        steps: example.steps.map(({ screen, action }, key) => ({
+          key, screen: local(screen), action: local(action), number: key + 1,
+        })),
+        progress: t(`Acertos seguidos: ${streak} de 2`, `Consecutive correct answers: ${streak} of 2`),
+        review: checked && !correct,
+        explain, loadingTip,
+        canExplain: checked && !correct && (!tip || loadingTip),
+        explainLabel: loadingTip ? t("Buscando dica…", "Finding a hint…") : t("Ver dica da Lia", "Get a hint from Lia"),
+        tip: tip && !loadingTip && [example.steps[tip.step - 1].screen, example.steps[tip.step - 1].action].map(local).join(" — "),
+        tipSource: tip?.aiSelected ? t("Passo selecionado por IA", "Step selected by AI")
+          : t("Dica do exemplo", "Hint from the example"),
+        hint: t("Revise o exemplo acima e tente outra pergunta sobre o mesmo tema.",
+          "Review the example above and try another question on the same topic."),
+        pause: mistakes >= 2 && streak < 2,
         question,
         selected,
         select: (id) => {
+          if (checked) return;
           selected = id;
-          ctx.update();
-        },
-        workValue,
-        setWorkValue: (value) => {
-          workValue = value;
           ctx.update();
         },
         checked,
@@ -53,13 +104,13 @@ Pitaya.page({
           ? t("Isso mesmo!", "That’s right!")
           : t("Vamos entender.", "Let’s understand."),
         explanation: local(question.explanation),
-        cannotContinue: !selected || Boolean(needsValue),
+        cannotContinue: !selected || loadingTip,
         next,
         nextLabel: !checked
           ? t("Verificar resposta", "Check answer")
-          : index === questions.length - 1
+          : streak >= 2
             ? t("Concluir lição", "Complete lesson")
-            : t("Continuar", "Continue"),
+            : correct ? t("Continuar", "Continue") : t("Praticar o mesmo tema", "Practice this topic again"),
       };
     };
   },

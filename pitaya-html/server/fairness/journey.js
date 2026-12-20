@@ -72,7 +72,7 @@ async function runJourney(person, extraAnswers = {}) {
         title: path.title,
         summary: path.summary,
         // The app has no ranking rule: every person sees the example jobs in the catalog's order.
-        jobs: content.demoJobs.map((job) => job.id),
+        jobs: content.currentJobs().map((job) => job.id),
       },
       pathwayRequest,
       requestHash: createHash("sha256").update(JSON.stringify(requests)).digest("hex"),
