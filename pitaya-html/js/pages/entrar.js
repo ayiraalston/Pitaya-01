@@ -1,6 +1,8 @@
 // Sign in.
 Pitaya.page({
-  setup(ctx) {
+  load: () => Pitaya.auth.resume(),
+  setup(ctx, resumed) {
+    if (resumed) return;
     const { t, api, auth } = Pitaya;
     const form = () => document.querySelector("#page form").elements;
     let message = "";

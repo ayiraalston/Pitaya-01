@@ -130,6 +130,7 @@ Pitaya.page({
       sendingFeedback: sending.busy,
       feedbackSent,
       deleteAccount,
+      signOut: Pitaya.auth.signOut,
     });
   },
 });

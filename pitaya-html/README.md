@@ -68,20 +68,32 @@ Consulte [o contrato de competências e resultados](SKILL_RESULTS.md) para integ
 
 ## Ligar as páginas com conta
 
-Requer Node.js 22.9 ou mais novo e o mesmo projeto Supabase do app original.
+Requer Node.js 22.9 ou mais novo. Não precisa de `npm install` nem de Supabase para começar:
+
+```sh
+cd server
+npm start
+```
+
+Depois abra http://localhost:3000. Abrir os arquivos com dois cliques não serve para as contas.
+
+Sem Supabase, cada pessoa cria a própria conta em `cadastro.html`, com e-mail e senha:
+
+- `server/local-accounts.js` guarda um hash scrypt com sal da senha, nunca a senha. O navegador guarda só o
+  código da sessão (`pitaya-session`), que vale 30 dias ou até "Sair da conta".
+- `server/local-database.js` salva contas e progresso em `server/data/pitaya.json`, fora do Git. Apagar esse
+  arquivo apaga todas as contas. Faça cópias antes de um evento.
+- Ainda não existem: confirmação do e-mail, "Esqueci minha senha" e entrada com Google.
+- Para uso real na internet, coloque o servidor atrás de HTTPS. Sem HTTPS, a senha viaja sem proteção na rede.
+
+### Usar o Supabase
 
 1. Em `js/config.js`, preencha `supabaseUrl` e `supabaseKey` (a chave pública).
 2. Copie `server/.env.example` para `server/.env` e preencha. Nunca publique esse arquivo.
 3. No Supabase, libere os endereços `confirmar-conta.html` e `redefinir-senha.html` em
    Authentication > URL Configuration > Redirect URLs.
-4. Rode:
+4. Em `server/`, rode `npm install` e `npm start`.
 
-```sh
-cd server
-npm install
-npm start
-```
-
-Depois abra http://localhost:3000.
+Preencha os dois arquivos juntos. As contas salvas neste computador não passam para o Supabase.
 
 Os gabaritos e as chaves secretas ficam só em `server/`. Não mova esse conteúdo para `js/`.

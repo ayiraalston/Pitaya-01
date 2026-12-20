@@ -1,5 +1,18 @@
-// Supabase connections. The library is loaded only when an account function needs it.
+// Where accounts and progress are saved: Supabase when server/.env has its address, or a file
+// on this computer. The Supabase library is loaded only when an account function needs it.
 "use strict";
+const path = require("node:path");
+const { openAccounts } = require("./local-accounts.js");
+
+let opened;
+/** The accounts saved on this computer, or null when Supabase is configured. */
+function local() {
+  if (process.env.SUPABASE_URL) return null;
+  opened ||= openAccounts(
+    process.env.PITAYA_DATA_FILE || path.join(__dirname, "data", "pitaya.json"),
+  );
+  return opened;
+}
 
 function connect(key, token) {
   const { SUPABASE_URL } = process.env;
@@ -22,10 +35,11 @@ function connect(key, token) {
   });
 }
 
-const admin = () => connect(process.env.SUPABASE_SERVICE_ROLE_KEY);
+const admin = () => (local() ? local().admin() : connect(process.env.SUPABASE_SERVICE_ROLE_KEY));
 
-/** Confirms the access token with Supabase and returns the learner's own connection. */
+/** Confirms the access token and returns the learner's own connection. */
 async function learner(token) {
+  if (local()) return local().learner(token);
   const supabase = connect(process.env.SUPABASE_PUBLISHABLE_KEY, token);
   const { data, error } = token ? await supabase.auth.getUser(token) : { error: true };
   if (error || !data.user)
@@ -33,4 +47,4 @@ async function learner(token) {
   return { supabase, userId: data.user.id };
 }
 
-module.exports = { admin, learner };
+module.exports = { admin, learner, local };
