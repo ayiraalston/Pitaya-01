@@ -67,7 +67,7 @@
       url: item.url,
       icon: item.icon,
       label: t(...item.name),
-      active: item.url === page,
+      active: item.url === (page === "agente.html" ? "oportunidades.html" : page),
     })),
     pageContext: `Demonstração: ${page.replace(".html", "")}`,
   });

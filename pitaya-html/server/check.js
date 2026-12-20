@@ -1,6 +1,6 @@
 // Small validators for data sent by the browser. Each returns the value or throws a 400 error.
 "use strict";
-const { questionnaireQuestions } = require("./content.js");
+const { questionnaireQuestions, competencies } = require("./content.js");
 
 function invalid(name) {
   return Object.assign(new Error(`Dado inválido: ${name}`), { status: 400 });
@@ -39,6 +39,8 @@ const knownOptions = {
       question.options.map((option) => option.id),
     ]),
   ),
+  // Skills the learner added from a job ad. They add lessons and never change the score.
+  toLearn: competencies.map((skill) => skill.id),
   // Saved as "area:level" by the old familiarity page. Question q6 replaced it; old answers still count.
   familiarity: ["documents", "spreadsheets", "files", "meetings"].flatMap((area) =>
     ["new", "some", "confident"].map((level) => `${area}:${level}`),

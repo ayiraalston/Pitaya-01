@@ -3,7 +3,12 @@ Pitaya.page({
   setup: () => () => {
     const { t, local, demo } = Pitaya;
     return {
-      lessons: demo.profile.lessonIds.map((id) => {
+      lessons: [
+        ...new Set([
+          ...demo.profile.lessonIds,
+          ...demo.toLearn.map((skillId) => PitayaData.getBlueprint(skillId).id),
+        ]),
+      ].map((id) => {
         const lesson = PitayaData.getBlueprint(id);
         const done = demo.completed.includes(id);
         return {

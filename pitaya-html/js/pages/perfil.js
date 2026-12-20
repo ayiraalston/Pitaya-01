@@ -16,6 +16,11 @@ Pitaya.page({
     const details = { ...data.questionnaire };
     const savingDetails = { update: () => ctx.update() };
     let detailsSaved = false;
+    let toLearn = data.questionnaire.toLearn || [];
+    const removeSkill = (skillId) =>
+      Pitaya.run(savingDetails, async () => {
+        ({ toLearn } = await api("setSkillToLearn", { skillId, wanted: false }));
+      });
     async function saveDetails() {
       detailsSaved = false;
       const answers = Object.fromEntries(
@@ -131,6 +136,12 @@ Pitaya.page({
       feedbackSent,
       deleteAccount,
       signOut: Pitaya.auth.signOut,
+      nothingToLearn: toLearn.length === 0,
+      toLearn: toLearn.map((id) => ({
+        key: id,
+        name: local(PitayaData.getCompetency(id).name),
+        remove: () => removeSkill(id),
+      })),
     });
   },
 });
