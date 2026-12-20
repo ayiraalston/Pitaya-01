@@ -10,15 +10,15 @@
 
   // What an ad says → the skill it needs.
   const SKILL_WORDS = {
-    "EML-03": /encaminhar e-mails/i,
-    "EML-04": /anexar/i,
+    "EML-03": /e-mails com dados/i,
+    "EML-04": /relatar problemas/i,
     "DOC-05": /em PDF/i,
-    "XLS-03": /\bsomar\b/i,
+    "XLS-03": /conferir (os )?totais/i,
     "XLS-05": /\bfiltrar\b/i,
-    "ERP-01": /sistema de pedidos/i,
+    "ERP-01": /acompanhar pedidos/i,
     "CLD-04": /somente leitura/i,
-    "VDO-02": /reuniões on-line/i,
-    "WPP-03": /respostas rápidas/i,
+    "VDO-02": /entrevista por vídeo/i,
+    "WPP-03": /reclamações/i,
     "CRM-01": /cadastro de clientes/i,
     "POS-03": /pagamentos por Pix/i,
     "INV-02": /atualizar o estoque/i,
@@ -37,13 +37,13 @@
   };
   const SKILL_SEARCH = {
     "EML-03": text("e-mails", "emails"),
-    "EML-04": text("anexar", "attach"),
+    "EML-04": text("relatar problemas", "report problems"),
     "DOC-05": text("PDF", "PDF"),
     "XLS-03": text("planilhas", "spreadsheets"),
     "XLS-05": text("filtrar", "filter"),
-    "ERP-01": text("sistema de pedidos", "order system"),
+    "ERP-01": text("pedidos", "orders"),
     "CLD-04": text("somente leitura", "view-only"),
-    "VDO-02": text("reuniões", "meetings"),
+    "VDO-02": text("entrevista por vídeo", "video interview"),
     "WPP-03": text("WhatsApp", "WhatsApp"),
     "CRM-01": text("cadastro de clientes", "customer registration"),
     "POS-03": text("caixa", "checkout"),

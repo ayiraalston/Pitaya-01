@@ -22,7 +22,7 @@ test("the agent changes its searches when the person's skills change", () => {
 test("the agent changes its searches when the ads change", () => {
   const [first] = sampleJobs;
   const easy = Array.from({ length: 5 }, (_, i) => ({ ...first, id: `x${i}`,
-    ad: { pt: i < 3 ? "Setor financeiro. Encaminhar e-mails." : "Setor financeiro. Encaminhar e-mails e somar totais.", en: "" } }));
+    ad: { pt: i < 3 ? "Setor financeiro. Enviar e-mails com dados." : "Setor financeiro. Enviar e-mails com dados e conferir totais.", en: "" } }));
   const run = runJobAgent(marlene, easy);
   assert.deepEqual(searches(run), ["financeiro"]);
   assert.ok(run.complete);
