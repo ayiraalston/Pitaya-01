@@ -8,6 +8,8 @@
 
   // Every demo question not listed here has "A" as its answer.
   const answers = {
+    "SEC-01-DEMO": "B", "SEC-05-DEMO": "B", "DIG-03-DEMO": "C",
+    "CLD-04-DEMO": "C", "POS-03-DEMO": "B", "INV-02-DEMO": "C",
     "XLS-03-W001": "B",
     "XLS-03-W002": "C",
     "XLS-03-W004": "B",
@@ -31,14 +33,25 @@
     /* Start again when the saved state cannot be read. */
   }
 
+  const defaults = () => ({
+    q1: ["return"], q4: ["admin", "finance"], q5: ["finance-assistant"],
+    q6: ["excel", "email"], q7: ["excel"], q11: ["combined"],
+  });
   const demo = (P.demo = {
+    answers: { ...defaults(), ...saved.answers },
+    responses: saved.responses || {},
+    resetQuiz(answers = demo.answers) {
+      demo.answers = answers;
+      demo.responses = {};
+      demo.save();
+    },
     profile: demoProfiles.find((item) => item.id === saved.profileId) || null,
     completed: saved.completed || [],
 
     start(profile) {
       demo.profile = profile;
       demo.completed = [];
-      demo.save();
+      demo.resetQuiz(defaults());
     },
     complete(lessonId) {
       if (!demo.completed.includes(lessonId)) demo.completed.push(lessonId);
@@ -46,7 +59,8 @@
     },
     save() {
       try {
-        const state = { profileId: demo.profile.id, completed: demo.completed };
+        const state = { profileId: demo.profile.id, completed: demo.completed,
+          answers: demo.answers, responses: demo.responses };
         localStorage.setItem(STORE, JSON.stringify(state));
       } catch {
         /* no-op */
@@ -58,7 +72,7 @@
     },
 
     /** The lesson in the address (?id=...), or the first one of the pathway. */
-    lesson: () => getBlueprint(P.param("id")) || getBlueprint(demoProfiles[0].lessonIds[0]),
+    lesson: () => getBlueprint(P.param("id")) || getBlueprint(demo.plan?.()[0]?.lessonId || "lesson-safe-recruitment"),
     isCorrect: (question, selected) => selected === (answers[question.id] || "A"),
     isWorkCorrect(question, text) {
       const expected = workValues[question.id];

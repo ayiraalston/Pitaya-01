@@ -1,21 +1,17 @@
-// Step 1: the onboarding questions with Marlene's answers already selected. Nothing is saved.
+// Marlene’s choices stay in this browser.
 Pitaya.page({
   setup(ctx) {
     const { t } = Pitaya;
     const questions = PitayaData.onboardingQuestions;
-    const answers = {
-      q1: ["return"],
-      q4: ["admin", "finance"],
-      q5: ["finance-assistant"],
-      q6: ["excel", "email"],
-      q7: ["excel"],
-      q11: ["combined"],
-    };
+    const answers = { ...Pitaya.demo.answers };
     let index = 0;
 
     function show(number) {
       Pitaya.stopSpeaking();
-      if (number === questions.length) return Pitaya.go("diagnostico.html");
+      if (number === questions.length) {
+        Pitaya.demo.resetQuiz(answers);
+        return Pitaya.go("diagnostico.html");
+      }
       index = number;
       ctx.update();
     }
@@ -32,6 +28,7 @@ Pitaya.page({
         number: index + 1,
         total: questions.length,
         first: index === 0,
+        skip: () => show(questions.length),
         cannotContinue: answers[question.id].length === 0,
         back: () => show(index - 1),
         next: () => show(index + 1),

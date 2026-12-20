@@ -21,8 +21,9 @@
     <div id="page" hidden>
       <div>
         <h1 class="text-4xl text-primary" data-en="Your pathway">Sua trilha</h1>
-        <p class="mt-3 text-muted-foreground" data-en="Selected from Marlene’s experience and goals.">Selecionada a partir da experiência e dos objetivos de Marlene.</p>
-        <a class="button-secondary mt-5" href="diagnostico.html" data-en="Try the visual diagnostic">Experimentar diagnóstico visual</a>
+        <p class="mt-3 text-muted-foreground" data-text="description"></p>
+        <button class="button-secondary mt-5" type="button" data-bind="onclick:quiz" data-text="quizLabel"></button>
+        <a class="button-secondary mt-5" href="questionario.html" data-en="Change topic">Mudar tema</a>
         <div class="mt-7 grid gap-5 md:grid-cols-2">
           <article data-each="lessons" class="card-botanical p-6">
             <div class="flex justify-between">
@@ -31,6 +32,7 @@
             </div>
             <h2 class="mt-3 text-2xl text-primary" data-text="title"></h2>
             <p class="mt-3 text-muted-foreground" data-text="summary"></p>
+            <p class="mt-3 font-semibold" data-text="reason"></p>
             <a class="button-main mt-5" data-bind="href:url"><span data-text="buttonLabel"></span><svg data-icon="arrow-right" class="size-5"></svg></a>
           </article>
         </div>
@@ -48,6 +50,7 @@
     <script src="../js/data/companion-help.js"></script>
     <script src="../js/components/companion.js"></script>
     <script src="../js/components/demo-state.js"></script>
+    <script src="../js/components/demo-course.js"></script>
     <script src="../js/components/demo-shell.js"></script>
     <script src="../js/pages/demo/aprender.js"></script>
   </body>

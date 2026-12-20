@@ -2,9 +2,10 @@
 Pitaya.page({
   setup(ctx) {
     const { t, local, demo } = Pitaya;
-    const { questionsForCompetency, parseWorkValue } = PitayaData;
-    const lesson = demo.lesson();
-    const questions = questionsForCompetency(lesson.competencyId);
+    const { lessonExamples, parseWorkValue } = PitayaData;
+    const lesson = demo.blueprint(demo.lesson().id);
+    const example = lessonExamples[lesson.competencyId];
+    const questions = demo.practice(lesson.competencyId);
     let index = 0;
     let selected = "";
     let workValue = "";
@@ -33,7 +34,10 @@ Pitaya.page({
       return {
         title: local(lesson.title),
         summary: local(lesson.summary),
-        competencyId: lesson.competencyId,
+        situation: local(example.situation),
+        steps: example.steps.map(({ screen, action }, key) => ({
+          key, screen: local(screen), action: local(action), number: key + 1,
+        })),
         number: index + 1,
         total: questions.length,
         question,
