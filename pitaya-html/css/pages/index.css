@@ -438,3 +438,13 @@
 }
 
 /* Add your own rules for this page below. They win over the classes above. */
+
+/* Phones and tablets: the illustration ends the top section, so keep the cards close below it. */
+@media (max-width: 63.99rem) {
+  .home-hero {
+    padding-bottom: 1.5rem;
+  }
+  .home-benefits {
+    padding-top: 1rem;
+  }
+}
