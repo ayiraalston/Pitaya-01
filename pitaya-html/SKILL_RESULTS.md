@@ -28,8 +28,8 @@ Join on `skillId`. It equals `competencies[].id` in `js/data/content.js`, the le
       "skillId": "XLS-03",
       "lessonId": "lesson-xls-sum",
       "why": {
-        "pt": "O diagnóstico indicou que vale praticar “Somar valores com SOMA” (1 de 2 acertos).",
-        "en": "Your diagnostic suggests practicing “Add values with SUM” (1 of 2 correct)."
+        "pt": "O diagnóstico indicou que vale praticar “Conferir totais em uma planilha” (1 de 2 acertos).",
+        "en": "Your diagnostic suggests practicing “Check totals in a spreadsheet” (1 of 2 correct)."
       }
     }
   ],
