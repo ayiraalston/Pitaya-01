@@ -6,14 +6,15 @@
   const { t, local, component, prefs } = P;
   const { runJobAgent, getCompetency, getBlueprint, jobAgentSkills, jobAgentAreas } = PitayaData;
 
-  // How long each step stays before the next one, in milliseconds. Decisions need reading time.
-  const WAIT = { goal: 2200, decision: 4200, search: 1600, read: 1300, finish: 0 };
+  // How long each step stays before the next one replaces it, in milliseconds. Long enough to read.
+  const WAIT = { goal: 2800, decision: 4200, search: 2200, read: 2600, finish: 0 };
+  // What the agent is doing, said the way an AI assistant shows its work in progress.
   const LOOK = {
-    goal: { icon: "eye", name: ["Objetivo", "Goal"] },
-    decision: { icon: "sparkles", name: ["Decisão", "Decision"] },
-    search: { icon: "search", name: ["Ferramenta: buscar vagas", "Tool: search jobs"] },
-    read: { icon: "file-text", name: ["Ferramenta: ler o anúncio", "Tool: read the ad"] },
-    finish: { icon: "check-circle", name: ["Fim", "Done"] },
+    goal: { icon: "eye", name: ["Definindo o objetivo", "Setting a goal"] },
+    decision: { icon: "sparkles", name: ["Decidindo o próximo passo", "Deciding what to do next"] },
+    search: { icon: "search", name: ["Buscando vagas", "Searching jobs"] },
+    read: { icon: "file-text", name: ["Lendo um anúncio", "Reading an ad"] },
+    finish: { icon: "check-circle", name: ["Busca concluída", "Search complete"] },
   };
   const RESULT = {
     ready: ["Serve agora", "Fits now"],
@@ -38,9 +39,6 @@
     function showNext() {
       shown += 1;
       ctx.update();
-      // Keeps the newest step in view without moving the keyboard focus.
-      const last = document.querySelector(".agent-steps > :last-child");
-      if (last) last.scrollIntoView({ block: "nearest", behavior: prefs.reducedMotion ? "auto" : "smooth" });
     }
     function play() {
       stopTimer();
@@ -143,10 +141,11 @@
           showNext();
         },
         showAll,
-        steps: steps.map((step, index) => {
+        // Only what the agent is doing now: each step replaces the one before.
+        current: steps.slice(-1).map((step) => {
           const look = LOOK[step.type];
           return {
-            key: index,
+            key: shown,
             kind: step.type,
             icons: [{ key: look.icon, icon: look.icon }],
             label: t(...look.name),
@@ -235,19 +234,19 @@
           <div data-if="working" class="agent-controls">
             <button class="button-secondary" type="button" data-bind="onclick:pause" data-text="pauseLabel"></button>
             <button class="button-secondary" type="button" data-bind="onclick:next" data-en="Next step">Próximo passo</button>
-            <button class="button-secondary" type="button" data-bind="onclick:showAll" data-en="Show everything">Mostrar tudo</button>
+            <button class="button-secondary" type="button" data-bind="onclick:showAll" data-en="Skip to the jobs">Pular para as vagas</button>
           </div>
         </div>
-        <ol class="agent-steps">
-          <li data-each="steps" data-bind="data-kind:kind data-tone:tone">
+        <div class="agent-now" aria-live="polite">
+          <div data-each="current" class="agent-now-item" data-bind="data-kind:kind data-tone:tone">
             <span class="agent-icon"><svg data-each="icons" data-bind="data-icon:icon" data-icon="leaf"></svg></span>
             <div>
-              <p class="agent-label" data-text="label"></p>
+              <p class="agent-label"><span data-text="label"></span><span data-if="playing" class="agent-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
               <p data-if="hasTitle"><strong data-text="title"></strong> <span data-if="hasResult" class="agent-result" data-text="result"></span></p>
               <p data-text="text"></p>
             </div>
-          </li>
-        </ol>
+          </div>
+        </div>
       </section>
       <p class="sr-status" role="status" data-text="status"></p>
 

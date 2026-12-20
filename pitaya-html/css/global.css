@@ -273,6 +273,23 @@
   }
 }
 
+@keyframes agent-now-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes agent-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
 @keyframes grow-in {
   from {
     opacity: 0;
@@ -604,34 +621,49 @@
       font-size: 1rem;
     }
   }
-  .agent-steps {
+  /* One line at a time: what the agent is doing now, replaced by the next thing. */
+  .agent-now {
     display: grid;
-    gap: 0.6rem;
     margin-top: 1rem;
-    > li {
-      display: flex;
-      gap: 0.85rem;
-      scroll-margin-block: 12rem 8rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--card);
-      padding: 0.75rem 1rem;
-      line-height: 1.45;
-      animation: grow-in 350ms ease-out both;
-    }
-    > [data-kind="goal"],
-    > [data-kind="finish"] {
-      border: 2px solid var(--leaf-dark);
-      background: var(--accent);
-    }
-    > [data-kind="decision"] {
+  }
+  .agent-now-item {
+    display: flex;
+    gap: 0.85rem;
+    min-height: 7.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    animation: agent-now-in 400ms ease-out both;
+    &[data-kind="decision"] {
       border-color: var(--primary);
       background: var(--primary);
       color: var(--primary-foreground);
-      font-size: 1.1rem;
     }
-    > [data-kind="read"] {
-      margin-left: clamp(0.75rem, 5vw, 3rem);
+    &[data-kind="finish"] {
+      border: 2px solid var(--leaf-dark);
+      background: var(--accent);
+    }
+  }
+  .agent-dots {
+    display: inline-flex;
+    gap: 0.25rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+    i {
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 50%;
+      background: currentColor;
+      animation: agent-dot 1.2s ease-in-out infinite;
+    }
+    i:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    i:nth-child(3) {
+      animation-delay: 0.4s;
     }
   }
   .agent-icon {
