@@ -675,29 +675,6 @@
     display: grid;
     gap: 2rem;
   }
-  .agent-table {
-    margin-block: 1rem 0.5rem;
-    overflow-x: auto;
-    padding: 0.5rem 1rem;
-    table {
-      width: 100%;
-    }
-    th,
-    td {
-      padding: 0.65rem 0.5rem;
-      text-align: left;
-      vertical-align: top;
-      line-height: 1.4;
-    }
-    tbody tr {
-      border-top: 1px solid var(--border);
-    }
-    td:last-child,
-    thead th:last-child {
-      color: var(--primary);
-      font-weight: 700;
-    }
-  }
   .agent-jobs {
     display: grid;
     gap: 1rem;

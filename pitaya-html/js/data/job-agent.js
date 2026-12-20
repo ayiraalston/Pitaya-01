@@ -161,7 +161,6 @@
       return Object.entries(times).map(([id, count]) => ({ id, count })).sort((a, b) => b.count - a.count);
     }
 
-    let firstSearch = [];
     for (let next = decide(); next; next = decide()) {
       step("decision", { text: next.why });
       const found = searchAds(jobs, next.words.pt);
@@ -187,7 +186,6 @@
         }[item.result]();
         step("read", { job, result: item.result, text: reason });
       }
-      if (tried.size === 1) firstSearch = found.map((job) => read.get(job.id));
     }
 
     const now = counts();
@@ -211,11 +209,6 @@
     return {
       steps, ready, stretch, complete, goal: GOAL, counts: now,
       bestSkill: best ? { id: best[0], jobs: best[1] } : null,
-      keyword: {
-        words: AREAS[area], total: firstSearch.length,
-        ready: firstSearch.filter((item) => item.result === "ready").length,
-        unsafe: firstSearch.filter((item) => item.result === "unsafe").length,
-      },
     };
   }
 

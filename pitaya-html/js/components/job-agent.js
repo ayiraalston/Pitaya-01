@@ -170,46 +170,6 @@
         status: done
           ? t("O agente terminou. Veja as vagas abaixo.", "The agent is done. See the jobs below.")
           : "",
-        compare: done
-          ? [
-              {
-                key: "start",
-                name: t("Começa com", "Starts from"),
-                keyword: t(`A palavra “${local(run.keyword.words)}”`, `The word “${local(run.keyword.words)}”`),
-                agent: t("O objetivo e as competências da pessoa", "The person’s goal and skills"),
-              },
-              {
-                key: "searches",
-                name: t("Buscas", "Searches"),
-                keyword: t("1, e para", "1, then it stops"),
-                agent: t(
-                  `${run.counts.searches}, escolhidas pelo que encontrou antes`,
-                  `${run.counts.searches}, each chosen from what it found before`,
-                ),
-              },
-              {
-                key: "read",
-                name: t("Quem lê os anúncios", "Who reads the ads"),
-                keyword: t(`Você lê os ${run.keyword.total}`, `You read all ${run.keyword.total}`),
-                agent: t(`O agente leu ${run.counts.read}`, `The agent read ${run.counts.read}`),
-              },
-              {
-                key: "unsafe",
-                name: t("Golpes", "Scams"),
-                keyword: t(
-                  `${run.keyword.unsafe} na lista, sem aviso`,
-                  `${run.keyword.unsafe} in the list, with no warning`,
-                ),
-                agent: t(`${run.counts.unsafe} bloqueados`, `${run.counts.unsafe} blocked`),
-              },
-              {
-                key: "ready",
-                name: t("Vagas que servem agora", "Jobs that fit now"),
-                keyword: String(run.keyword.ready),
-                agent: String(run.counts.ready),
-              },
-            ]
-          : [],
         ready: done ? run.ready.map(card) : [],
         stretch: done ? run.stretch.map(card) : [],
         hasReady: done && run.ready.length > 0,
@@ -292,16 +252,6 @@
       <p class="sr-status" role="status" data-text="status"></p>
 
       <div data-if="done" class="agent-outcome">
-        <section>
-          <h2 data-en="How is this different from a normal search?">Qual a diferença para uma busca comum?</h2>
-          <div class="card-botanical agent-table">
-            <table>
-              <thead><tr><td></td><th scope="col" data-en="One keyword search">Uma busca por palavra</th><th scope="col" data-en="This agent">Este agente</th></tr></thead>
-              <tbody><tr data-each="compare"><th scope="row" data-text="name"></th><td data-text="keyword"></td><td data-text="agent"></td></tr></tbody>
-            </table>
-          </div>
-          <p class="agent-muted" data-en="Both columns use the same sample ads and were counted in this run.">As duas colunas usam os mesmos anúncios de exemplo e foram contadas nesta execução.</p>
-        </section>
         <section data-if="hasReady">
           <h2 data-en="Jobs you can do now">Vagas que você já pode fazer</h2>
           <div class="agent-jobs">${jobCard(false)}
