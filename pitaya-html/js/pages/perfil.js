@@ -135,7 +135,6 @@ Pitaya.page({
       sendingFeedback: sending.busy,
       feedbackSent,
       deleteAccount,
-      signOut: Pitaya.auth.signOut,
       nothingToLearn: toLearn.length === 0,
       toLearn: toLearn.map((id) => ({
         key: id,

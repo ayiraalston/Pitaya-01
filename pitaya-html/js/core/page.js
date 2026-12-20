@@ -52,8 +52,6 @@
   P.page = async function ({ setup = () => () => ({}), load, account = false }) {
     translateHead();
     P.onPreferences(translateHead);
-    // The Back button can show a saved copy of a page after signing out: load it again.
-    if (account) window.addEventListener("pageshow", (event) => event.persisted && location.reload());
     if (P.startLayout) P.startLayout();
 
     const page = document.getElementById("page");

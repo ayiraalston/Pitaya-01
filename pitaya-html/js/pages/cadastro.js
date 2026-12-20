@@ -1,8 +1,6 @@
 // Create an account.
 Pitaya.page({
-  load: () => Pitaya.auth.resume(),
-  setup(ctx, resumed) {
-    if (resumed) return;
+  setup(ctx) {
     const { t, api, auth } = Pitaya;
     const form = () => document.querySelector("#page form");
     const language = () => (Pitaya.prefs.language === "pt" ? "pt-BR" : "en");

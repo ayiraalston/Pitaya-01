@@ -58,12 +58,9 @@ async function answerApi(request, response, name) {
     const { admin } = database;
     if (Object.hasOwn(publicFunctions, name))
       return sendJson(response, 200, await publicFunctions[name](input, { admin }));
-    const token = (request.headers.authorization || "").replace(/^Bearer\s+/i, "");
-    const local = database.local();
-    if (local && Object.hasOwn(local.functions, name))
-      return sendJson(response, 200, await local.functions[name](input, token));
     if (!Object.hasOwn(accountFunctions, name))
       return sendJson(response, 404, { error: "Unknown function" });
+    const token = (request.headers.authorization || "").replace(/^Bearer\s+/i, "");
     const learner = await database.learner(token);
     sendJson(response, 200, await accountFunctions[name](input, { ...learner, admin }));
   } catch (error) {
