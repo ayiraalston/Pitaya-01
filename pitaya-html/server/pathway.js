@@ -34,6 +34,8 @@ function buildPath(answers, rows) {
     .map(t => [t.skillId, t]));
   const preferred = interests[answers.q7?.[0]];
   if (preferred) skills.add(preferred);
+  const chosen = new Set(answers.toLearn ?? []); // Added by the learner from a job ad.
+  for (const id of chosen) skills.add(id);
   const goals = answers.q1 ?? [];
   if (goals.includes("business")) skills.add("WPP-03");
   const skipResume = goals.length > 0 && goals.every(g => ["current-job", "business"].includes(g))
@@ -57,7 +59,7 @@ function buildPath(answers, rows) {
   const priority = item => {
     if (item.status === "gap" && item.skillId.startsWith("SEC-")) return -1;
     if (item.status === "gap") return foundation.includes(item.skillId) ? 0 : 1;
-    if (item.skillId === preferred) return 2;
+    if (item.skillId === preferred || chosen.has(item.skillId)) return 2;
     return item.transferable ? 3 : 4;
   };
   const visited = new Set();
@@ -75,6 +77,10 @@ function buildPath(answers, rows) {
     else if (item.status === "gap") why = {
       pt: `O diagnóstico indicou que vale praticar “${name.pt}” (${item.correct} de ${item.answered} acertos).`,
       en: `Your diagnostic suggests practicing “${name.en}” (${item.correct} of ${item.answered} correct).`,
+    };
+    else if (chosen.has(skillId)) why = {
+      pt: `Você adicionou “${name.pt}” a partir de uma vaga.`,
+      en: `You added “${name.en}” from a job ad.`,
     };
     else if (preferred === skillId || !required.includes(skillId)) why = {
       pt: `“${name.pt}” ajuda você a praticar o tema escolhido no questionário.`,

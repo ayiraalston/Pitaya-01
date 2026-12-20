@@ -34,19 +34,26 @@
   const demo = (P.demo = {
     profile: demoProfiles.find((item) => item.id === saved.profileId) || null,
     completed: saved.completed || [],
+    toLearn: saved.toLearn || [], // Skills added from the job agent.
 
     start(profile) {
       demo.profile = profile;
       demo.completed = [];
+      demo.toLearn = [];
       demo.save();
     },
     complete(lessonId) {
       if (!demo.completed.includes(lessonId)) demo.completed.push(lessonId);
       demo.save();
     },
+    setSkillToLearn(skillId, wanted) {
+      demo.toLearn = demo.toLearn.filter((id) => id !== skillId);
+      if (wanted) demo.toLearn.push(skillId);
+      demo.save();
+    },
     save() {
       try {
-        const state = { profileId: demo.profile.id, completed: demo.completed };
+        const state = { profileId: demo.profile.id, completed: demo.completed, toLearn: demo.toLearn };
         localStorage.setItem(STORE, JSON.stringify(state));
       } catch {
         /* no-op */

@@ -58,7 +58,7 @@
       url: "oportunidades.html",
       icon: "briefcase",
       name: ["Oportunidades", "Opportunities"],
-      pages: ["vaga.html"],
+      pages: ["vaga.html", "agente.html"],
     },
     { url: "perfil.html", icon: "user", name: ["Perfil", "Profile"], pages: [] },
   ];
