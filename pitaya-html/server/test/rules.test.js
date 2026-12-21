@@ -14,7 +14,7 @@ const ids = (questions) => questions.map((question) => question.id);
 
 test("professional goals choose the pathway", () => {
   assert.equal(engine.inferPathway({ q5: ["finance-assistant"] }), "finance");
-  assert.equal(engine.inferPathway({ q4: ["retail"], q5: ["customer-service"] }), "retail");
+  assert.equal(engine.inferPathway({ q4: ["retail"], q5: ["customer-service"] }), "service");
   assert.ok(engine.buildDiagnosticQueue("finance").includes("XLS-03-Q001"));
   assert.ok(engine.buildDiagnosticQueue("retail").includes("WPP-03-Q001"));
 });
@@ -36,7 +36,7 @@ test("demonstrated knowledge needs two correct answers", () => {
 test("assessments pass at 80% and fail below it", () => {
   const answers = (correct) =>
     Object.fromEntries(
-      ["B", "A", "A", "A", "A"].map((key, index) => [
+      ["A", "A", "A", "A", "A"].map((key, index) => [
         `EML-03-Q00${index + 1}`,
         index < correct ? key : "C",
       ]),
@@ -141,7 +141,7 @@ for (const [message, ...expected] of [
   ["What is My Garden?", "My Garden", "never wilt"],
   ["How do I change the language?", "EN", "PT"],
   ["How do I make text bigger?", "A button", "Profile"],
-  ["Where are jobs?", "Opportunities", "not open vacancies"],
+  ["Where are jobs?", "Opportunities", "Gupy"],
   ["How do I get a credential?", "80%", "no public verification"],
   ["Where is the teleport switch?", "Which button or page"],
 ])

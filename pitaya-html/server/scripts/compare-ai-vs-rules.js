@@ -5,7 +5,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const content = require("../content.js");
-const engine = require("../engine.js");
+const { buildPath } = require("../pathway.js");
 const ai = require("../ai.js");
 const metering = require("../ai-metering.js");
 const { validateAndRepairPathway } = require("../ai-pathway.js");
@@ -147,10 +147,13 @@ function overlapPercent(a, b) {
 }
 
 function runDeterministic(profile) {
-  const pathway = engine.inferPathway(profile.answers);
-  const base = engine.recommendLessons(FALLBACK_PATHS[pathway], profile.answers);
-  const validated = validateAndRepairPathway(base, profile.competencies, base);
-  return { pathway, lessonIds: validated.lessonIds, skippedDemonstrated: validated.skippedDemonstrated };
+  const plan = buildPath(profile.answers, profile.competencies);
+  const validated = validateAndRepairPathway(plan.lessonIds, profile.competencies, plan.lessonIds);
+  return {
+    pathway: plan.pathwayType,
+    lessonIds: validated.lessonIds,
+    skippedDemonstrated: validated.skippedDemonstrated,
+  };
 }
 
 async function runAi(profile, ruleLessonIds) {

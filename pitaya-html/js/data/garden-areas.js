@@ -4,10 +4,10 @@
   "use strict";
   const data = (root.PitayaData = root.PitayaData || {});
   const gardenAreas = [
-    { id: "microsoft", name: { pt: "Ferramentas Microsoft", en: "Microsoft Tools" }, competencyIds: ["EML-03", "EML-04", "XLS-03", "XLS-05", "DOC-05"] },
+    { id: "microsoft", name: { pt: "Ferramentas de trabalho", en: "Work tools" }, competencyIds: ["EML-03", "EML-04", "XLS-03", "XLS-05", "DOC-05"] },
     { id: "data", name: { pt: "Análise de Dados", en: "Data Analysis" }, competencyIds: ["XLS-03", "XLS-05", "POS-03", "CRM-01", "ERP-01", "INV-02"] },
-    { id: "digital", name: { pt: "Alfabetização Digital", en: "Digital Literacy" }, competencyIds: ["DIG-02", "DIG-03", "SEC-01", "SEC-05", "CLD-04", "JOB-04", "WPP-03", "VDO-02"] },
-    { id: "ai", name: { pt: "Ferramentas de IA", en: "AI Tools" }, competencyIds: [] },
+    { id: "digital", name: { pt: "Alfabetização Digital", en: "Digital Literacy" }, competencyIds: ["DIG-02", "SEC-01", "SEC-05", "CLD-04", "JOB-04", "WPP-03", "VDO-02"] },
+    { id: "ai", name: { pt: "Ferramentas de IA", en: "AI Tools" }, competencyIds: ["DIG-03"] },
   ];
 
   // Category plants summarize existing evidence, without awarding new competencies.

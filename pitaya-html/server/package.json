@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
     "test": "node --test",
-    "compare:ai": "node --env-file-if-exists=.env scripts/compare-ai-vs-rules.js"
+    "compare:ai": "node --env-file-if-exists=.env scripts/compare-ai-vs-rules.js",
+    "fairness": "node fairness/report.js",
+    "fairness:ai": "node --env-file-if-exists=.env fairness/ai-runs.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1"

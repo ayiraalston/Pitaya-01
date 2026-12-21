@@ -9,7 +9,7 @@
       <aside class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r bg-card p-6 lg:flex">
         <a aria-label="Pitaya — Início" data-en-aria-label="Pitaya — Home" href="inicio.html">
           <span class="inline-flex items-center gap-3 text-primary">
-            <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="../img/pitaya-logo.svg" width="48" height="48">
+            <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="../img/pitaya-logo.png" width="48" height="48">
             <span class="font-display text-3xl tracking-tight">Pitaya</span>
           </span>
         </a>
@@ -27,7 +27,7 @@
         <header class="sticky top-0 z-30 flex min-h-20 items-center justify-between border-b bg-background/95 px-4 backdrop-blur sm:px-8">
           <a class="lg:hidden" aria-label="Pitaya — Início" data-en-aria-label="Pitaya — Home" href="inicio.html">
             <span class="inline-flex items-center gap-3 text-primary">
-              <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="../img/pitaya-logo.svg" width="48" height="48">
+              <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="../img/pitaya-logo.png" width="48" height="48">
             </span>
           </a>
           <p class="hidden text-sm text-muted-foreground lg:block" data-en="Local session · No personal data sent to external servers.">Sessão local · Nenhum dado pessoal enviado a servidores externos.</p>
@@ -76,7 +76,7 @@
         url: item.url,
         icon: item.icon,
         label: t(...item.name),
-        active: item.url === page,
+        active: item.url === (page === "agente.html" ? "oportunidades.html" : page),
       })),
       signOut: () => (P.auth ? P.auth.signOut() : P.go("../entrar.html")),
       pageContext: `Demonstração: ${page.replace(".html", "")}`,

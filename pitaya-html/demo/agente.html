@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-en="Job agent | Pitaya">Agente de vagas | Pitaya</title>
+    <meta name="description" content="Veja o agente de vagas procurar, ler e decidir passo a passo." data-en-content="Watch the job agent search, read and decide step by step.">
+    <meta property="og:site_name" content="Pitaya">
+    <meta property="og:title" content="Agente de vagas | Pitaya">
+    <meta property="og:description" content="Veja o agente de vagas procurar, ler e decidir passo a passo.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="../img/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/pages/demo/agente.css">
+  </head>
+  <body>
+    <p id="loading" class="page-loading" role="status">Carregando… / Loading…</p>
+    <div id="page" hidden>
+      <div>
+        <div data-if="needsPlan" class="card-botanical p-6">
+          <h1 class="text-4xl text-primary" data-en="Job agent">Agente de vagas</h1>
+          <p class="mt-4" data-en="The agent needs to know your goal and your skills. Finish the quiz and create your pathway first.">O agente precisa conhecer seu objetivo e suas competências. Antes, termine o quiz e crie sua trilha.</p>
+          <a class="button-main mt-5" href="trilha.html" data-en="Create my pathway">Criar minha trilha</a>
+        </div>
+        <div data-if="!needsPlan" data-component="job-agent" data-props="agent:agent"></div>
+      </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/core/app.js" data-root="../"></script>
+    <script src="../js/core/icons.js"></script>
+    <script src="../js/core/view.js"></script>
+    <script src="../js/core/page.js"></script>
+    <script src="../js/core/api.js"></script>
+    <script src="../js/data/workplace-lessons.js"></script>
+    <script src="../js/data/content.js"></script>
+    <script src="../js/components/job-location.js"></script>
+    <script src="../js/data/job-agent.js"></script>
+    <script src="../js/data/companion-help.js"></script>
+    <script src="../js/components/companion.js"></script>
+    <script src="../js/components/demo-state.js"></script>
+    <script src="../js/components/demo-course.js"></script>
+    <script src="../js/components/demo-shell.js"></script>
+    <script src="../js/components/job-agent.js"></script>
+    <script src="../js/pages/demo/agente.js"></script>
+  </body>
+</html>

@@ -52,7 +52,13 @@
               <h2 class="text-3xl text-primary" data-en="Watch the demonstration">Observe a demonstração</h2>
             </div>
             <ol class="mt-6 space-y-4">
-              <li data-each="demonstration" class="flex items-start gap-4 rounded-2xl bg-background p-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-primary" data-text="number"></span><span data-text="text"></span></li>
+              <li data-each="demonstration" class="flex items-start gap-4 rounded-2xl bg-background p-4"><span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-primary" data-text="number"></span>
+                <div>
+                  <strong data-if="focus" class="text-sm text-primary" data-en="Key step">Passo importante</strong>
+                  <div data-if="screen" class="rounded-2xl bg-secondary p-4 font-semibold" data-text="screen"></div>
+                  <p class="mt-3" data-text="text"></p>
+                </div>
+              </li>
             </ol>
             <p class="mt-5 text-sm text-muted-foreground" data-en="Practice screens are training recreations with sample data, not AI-fabricated screenshots.">As telas da prática são recriações educacionais com dados de exemplo, não capturas fabricadas por IA.</p>
           </div>

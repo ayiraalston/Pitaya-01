@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-en="Opportunities | Pitaya">Oportunidades | Pitaya</title>
-    <meta name="description" content="Compare competências com exemplos de vagas e encontre buscas externas." data-en-content="Compare competencies with job examples and find external searches.">
+    <meta name="description" content="Compare competências com vagas e encontre buscas externas." data-en-content="Compare competencies with jobs and find external searches.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Oportunidades | Pitaya">
-    <meta property="og:description" content="Compare competências com exemplos de vagas e encontre buscas externas.">
+    <meta property="og:description" content="Compare competências com vagas e encontre buscas externas.">
     <meta property="og:type" content="website">
     <link rel="icon" href="../img/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,19 +21,38 @@
     <div id="page" hidden>
       <div>
         <h1 class="text-4xl text-primary" data-en="Opportunities">Oportunidades</h1>
-        <p class="mt-3 rounded-2xl bg-secondary p-4 text-sm" data-en="The jobs below are demo examples, not open opportunities. Use the external buttons to search real jobs.">As vagas abaixo são exemplos de demonstração, não oportunidades abertas. Use os botões externos para buscar vagas reais.</p>
+        <p class="mt-3 rounded-2xl bg-secondary p-4 text-sm" data-en="Gupy listings checked December 20, 2026. Compare related skills here and confirm requirements and availability with the employer.">Vagas da Gupy consultadas em 20/12/2026. Compare competências relacionadas e confirme os requisitos e a disponibilidade com a empresa.</p>
+        <label class="block mt-4">
+          <span class="font-semibold" data-en="Career field">Área profissional</span>
+          <select id="job-area" class="block w-full rounded-xl border bg-background p-4" data-bind="value:area onchange:changeArea">
+            <option value="" data-en="All fields">Todas as áreas</option>
+            <option value="finance" data-en="Finance">Finanças</option>
+            <option value="administrative" data-en="Administration">Administração</option>
+            <option value="service" data-en="Customer service">Atendimento</option>
+            <option value="retail" data-en="Retail and stock">Varejo e estoque</option>
+          </select>
+        </label>
+        <div data-component="job-location" data-props="location:jobLocation"></div>
+        <section class="card-botanical agent-invite">
+          <div><h2 data-en="Let the job agent search for you">Deixe o agente de vagas procurar para você</h2><p data-en="It starts from your skills, reads each ad and changes its plan when the results do not fit.">Ele parte das suas competências, lê cada anúncio e muda de plano quando os resultados não servem.</p></div>
+          <a class="button-main" data-bind="href:agentUrl"><svg data-icon="sparkles" class="size-5"></svg><span data-en="Open the job agent">Abrir o agente de vagas</span></a>
+        </section>
+        <p data-if="empty"><a href="https://portal.gupy.io/" target="_blank" rel="noreferrer" data-en="These listings have expired. Search Gupy for new openings.">O prazo dessas vagas terminou. Busque novas vagas na Gupy.</a></p>
         <div class="mt-6 space-y-5">
           <article data-each="jobs" class="card-botanical p-6">
-            <span class="text-xs font-bold text-pitaya" data-en="DEMO JOB">VAGA DE DEMONSTRAÇÃO</span>
+            <span class="text-xs font-bold text-pitaya">Gupy</span>
+            <span class="text-sm" data-text="deadline"></span>
             <h2 class="mt-2 text-3xl text-primary" data-text="title"></h2>
-            <p class="text-muted-foreground"><span data-text="company"></span> · <span data-text="location"></span></p>
+            <p class="text-muted-foreground"><span data-text="company"></span> · <span data-text="location"></span> · <span data-text="mode"></span></p>
+            <p class="mt-3" data-text="description"></p>
+            <p class="mt-3 font-semibold" data-text="reason"></p>
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
-              <p class="rounded-xl bg-accent p-4 text-sm"><strong data-en="You already have:">Você já tem:</strong><br><span data-text="matched"></span></p>
-              <p class="rounded-xl bg-secondary p-4 text-sm"><strong data-en="You can develop:">Pode desenvolver:</strong><br><span data-text="toDevelop"></span></p>
+              <p class="rounded-xl bg-accent p-4 text-sm"><strong data-en="Demonstrated skills">Competências demonstradas</strong><br><span data-text="matched"></span></p>
+              <p class="rounded-xl bg-secondary p-4 text-sm"><strong data-en="Still to check or practice">A confirmar ou praticar</strong><br><span data-text="toDevelop"></span></p>
             </div>
             <div class="mt-5 flex flex-wrap gap-3">
               <a class="button-main" data-bind="href:cvUrl"><span data-en="Generate ATS CV for this job">Gerar currículo ATS para esta vaga</span><svg data-icon="arrow-right" class="size-4"></svg></a>
-              <a class="button-secondary" target="_blank" rel="noreferrer" data-bind="href:searchUrl"><span data-en="Search real jobs">Buscar vagas reais</span><svg data-icon="arrow-right" class="size-4"></svg></a>
+              <a class="button-secondary" target="_blank" rel="noreferrer" data-bind="href:searchUrl"><span data-en="View on Gupy">Ver na Gupy</span><svg data-icon="arrow-right" class="size-4"></svg></a>
             </div>
           </article>
         </div>
@@ -48,9 +67,11 @@
     <script src="../js/core/api.js"></script>
     <script src="../js/data/workplace-lessons.js"></script>
     <script src="../js/data/content.js"></script>
+    <script src="../js/components/job-location.js"></script>
     <script src="../js/data/companion-help.js"></script>
     <script src="../js/components/companion.js"></script>
     <script src="../js/components/demo-state.js"></script>
+    <script src="../js/components/demo-course.js"></script>
     <script src="../js/components/demo-shell.js"></script>
     <script src="../js/pages/demo/oportunidades.js"></script>
   </body>

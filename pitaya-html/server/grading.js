@@ -4,6 +4,17 @@ const { diagnosticQuestions } = require("./content.js");
 const { gradeAnswers } = require("./engine.js");
 
 const answerKey = {
+  "DIG-02-Q002": "B",
+  "DIG-03-Q002": "C",
+  "EML-04-Q002": "B",
+  "SEC-01-Q002": "C",
+  "SEC-05-Q002": "B",
+  "CLD-04-Q002": "C",
+  "VDO-02-Q002": "B",
+  "POS-03-Q002": "C",
+  "CRM-01-Q002": "B",
+  "ERP-01-Q002": "C",
+  "INV-02-Q002": "B",
   "XLS-03-W001": "B",
   "XLS-03-W002": "C",
   "XLS-03-W003": "A",
@@ -15,7 +26,7 @@ const answerKey = {
   "XLS-05-W004": "A",
   "DIG-02-Q001": "A",
   "DIG-03-Q001": "A",
-  "EML-03-Q001": "B",
+  "EML-03-Q001": "A",
   "EML-03-Q002": "A",
   "EML-03-Q003": "A",
   "EML-03-Q004": "A",

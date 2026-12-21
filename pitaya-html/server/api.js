@@ -12,11 +12,14 @@ const aiMetering = require("./ai-metering.js");
 const aiPrivacy = require("./ai-privacy.js");
 const aiPathway = require("./ai-pathway.js");
 const grading = require("./grading.js");
+const diagnostic = require("./diagnostic.js");
+const { buildPath } = require("./pathway.js");
 const engine = require("./engine.js");
 
 const ASSESSMENTS = ["EML-03", "XLS-03"];
 const now = () => new Date().toISOString();
-const lowerFirst = (text, locale) => text.charAt(0).toLocaleLowerCase(locale) + text.slice(1);
+const catalog = require("./lesson-catalog.js");
+const { practiceHint } = require("./practice-hint.js");
 
 /** Returns the data of a database answer or throws its error. */
 async function must(query) {
@@ -77,7 +80,7 @@ async function getBootstrap(input, { supabase, userId }) {
       evidenceCount: item.evidence_count,
       correctCount: item.correct_count,
     })),
-    learningPath: path && pathView(path),
+    learningPath: path && { id: path.id, ...planView(check.storedAnswers(questionnaire?.answers), competencies) },
     progress: progress.map((item) => ({
       lessonId: item.lesson_id,
       competencyId: item.lessons ? item.lessons.competency_id : "",
@@ -131,6 +134,21 @@ async function saveProfileAnswers(input, { supabase, userId }) {
   return { success: true };
 }
 
+/** Adds a skill found in a job ad to the learner's plan, or removes it. */
+async function setSkillToLearn(input, { supabase, userId }) {
+  const skillId = check.oneOf(input.skillId, "skillId", content.competencies.map((skill) => skill.id));
+  const wanted = check.oneOf(input.wanted, "wanted", [true, false]);
+  const answers = await readAnswers(supabase, userId);
+  const others = (answers.toLearn || []).filter((id) => id !== skillId);
+  answers.toLearn = wanted ? [...others, skillId] : others;
+  await must(
+    supabase
+      .from("questionnaire_responses")
+      .upsert({ user_id: userId, answers, updated_at: now() }),
+  );
+  return { toLearn: answers.toLearn };
+}
+
 async function updateAccessibility(input, { supabase, userId }) {
   const update = {
     accessibility: check.record(
@@ -171,7 +189,7 @@ async function deleteOwnAccount(input, { userId, admin }) {
 // ---------- Jobs ----------
 
 async function saveJob(input, { supabase, userId }) {
-  const job = content.demoJobs.find((item) => item.id === input.jobId);
+  const job = content.currentJobs().find((item) => item.id === input.jobId);
   if (!job) throw check.invalid("jobId");
   await must(
     supabase
@@ -189,17 +207,41 @@ async function removeSavedJob(input, { supabase, userId }) {
 
 // ---------- Diagnostic ----------
 
-function diagnosticView(attempt) {
+function readResponses(supabase, userId, attemptId) {
+  return must(supabase.from("diagnostic_responses")
+    .select("question_id,is_correct,selected_option")
+    .eq("user_id", userId).eq("attempt_id", attemptId));
+}
+
+async function diagnosticView(attempt, supabase, userId) {
+  const [answers, responses] = await Promise.all([
+    readAnswers(supabase, userId), readResponses(supabase, userId, attempt.id),
+  ]);
+  const tools = content.onboardingQuestions.find(q => q.id === "q6").options;
+  const reported = tools.filter(tool => !["none", "unsure"].includes(tool.id)
+    && answers.q6?.includes(tool.id)).map(tool => tool.label);
+  const areas = {
+    documents: { pt: "Documentos", en: "Documents" },
+    spreadsheets: { pt: "Planilhas", en: "Spreadsheets" },
+    meetings: { pt: "Reuniões", en: "Meetings" },
+    files: { pt: "Arquivos", en: "Files" },
+  };
+  for (const [area, label] of Object.entries(areas))
+    if (answers.familiarity?.some(value => value === area + ":some" || value === area + ":confident"))
+      reported.push(label);
   const questionId = attempt.question_ids[attempt.current_index];
+  const current = diagnostic.questions.find(q => q.id === questionId);
+  const question = current && { ...current };
+  if (question) delete question.explanation;
   return {
     attemptId: attempt.id,
     pathway: attempt.pathway,
     status: attempt.status,
     currentIndex: attempt.current_index,
     total: attempt.question_ids.length,
-    question: attempt.status === "completed" ? null : content.getQuestion(questionId) || null,
-    strengths: attempt.strengths,
-    focus: attempt.focus,
+    question: attempt.status === "completed" ? null : question || null,
+    reported,
+    ...diagnostic.summarize(attempt, responses),
   };
 }
 
@@ -210,7 +252,7 @@ async function readAnswers(supabase, userId) {
   return check.storedAnswers(row && row.answers);
 }
 
-async function getOrStartDiagnostic(input, { supabase, userId }) {
+async function getOrStartDiagnostic(input, { supabase, userId, diagnosticRandom }) {
   const latest = await must(
     supabase
       .from("diagnostic_attempts")
@@ -220,7 +262,7 @@ async function getOrStartDiagnostic(input, { supabase, userId }) {
       .limit(1)
       .maybeSingle(),
   );
-  if (latest) return diagnosticView(latest);
+  if (latest) return diagnosticView(latest, supabase, userId);
   const answers = await readAnswers(supabase, userId);
   const pathway = engine.inferPathway(answers);
   const familiar =
@@ -232,12 +274,12 @@ async function getOrStartDiagnostic(input, { supabase, userId }) {
       .insert({
         user_id: userId,
         pathway,
-        question_ids: engine.buildDiagnosticQueue(pathway, familiar),
+        question_ids: engine.buildDiagnosticQueue(pathway, familiar, diagnosticRandom),
       })
       .select("*")
       .single(),
   );
-  return diagnosticView(attempt);
+  return diagnosticView(attempt, supabase, userId);
 }
 
 async function submitDiagnosticResponse(input, { supabase, userId }) {
@@ -255,66 +297,43 @@ async function submitDiagnosticResponse(input, { supabase, userId }) {
       new Error("Esta pergunta não está ativa. Atualize a página para continuar."),
       { status: 409 },
     );
-  const question = content.getQuestion(active);
+  const question = diagnostic.questions.find(q => q.id === active);
   const option = question && question.options.find((item) => item.id === input.selectedOption);
   if (!option) throw check.invalid("selectedOption");
 
-  const correct = grading.isCorrectAnswer(question.id, option.id);
-  await must(
-    supabase.from("diagnostic_responses").insert({
-      attempt_id: attempt.id,
-      user_id: userId,
-      question_id: question.id,
-      competency_id: question.competencyId,
-      selected_option: option.id,
-      is_correct: correct,
-      knowledge_state:
-        option.label.pt === "Ainda não sei"
-          ? "learning_opportunity"
-          : correct
-            ? "correct"
-            : "practice",
-    }),
-  );
-
-  const existing = await must(
-    supabase
-      .from("user_competencies")
-      .select("*")
-      .eq("user_id", userId)
-      .eq("competency_id", question.competencyId)
-      .maybeSingle(),
-  );
-  const evidence = (existing ? existing.evidence_count : 0) + 1;
-  const correctCount = (existing ? existing.correct_count : 0) + (correct ? 1 : 0);
-  await must(
-    supabase.from("user_competencies").upsert(
-      {
-        user_id: userId,
-        competency_id: question.competencyId,
-        status: engine.knowledgeState(evidence, correctCount),
-        evidence_count: evidence,
-        correct_count: correctCount,
-        source: "diagnostic",
-        updated_at: now(),
-      },
-      { onConflict: "user_id,competency_id" },
-    ),
-  );
+  const responses = await readResponses(supabase, userId, attempt.id);
+  // Resume a partially saved submission without replacing its first answer.
+  let response = responses.find(row => row.question_id === active);
+  if (!response) {
+    const correct = grading.isCorrectAnswer(active, option.id);
+    response = {
+      attempt_id: attempt.id, user_id: userId, question_id: active,
+      competency_id: question.competencyId, selected_option: option.id, is_correct: correct,
+      knowledge_state: option.label.pt === "Ainda não sei" ? "learning_opportunity"
+        : correct ? "correct" : "practice",
+    };
+    await must(supabase.from("diagnostic_responses").insert(response));
+    responses.push(response);
+  }
 
   const nextIndex = attempt.current_index + 1;
   const completed = nextIndex >= attempt.question_ids.length;
-  let { strengths, focus } = attempt;
-  if (completed) {
-    const all = await must(
-      supabase
-        .from("user_competencies")
-        .select("competency_id,correct_count")
-        .eq("user_id", userId),
-    );
-    strengths = all.filter((item) => item.correct_count > 0).map((item) => item.competency_id);
-    focus = all.filter((item) => item.correct_count === 0).map((item) => item.competency_id);
-  }
+  const { strengths, focus, evidence } = diagnostic.summarize({
+    ...attempt, current_index: nextIndex, status: completed ? "completed" : "in_progress",
+  }, responses);
+  const { answered, correct } = evidence[question.competencyId];
+  const values = {
+    status: engine.knowledgeState(answered, correct),
+    evidence_count: answered, correct_count: correct, source: "diagnostic", updated_at: now(),
+  };
+  // Create missing rows without replacing credentials, including concurrent awards.
+  await must(supabase.from("user_competencies").upsert({
+    user_id: userId, competency_id: question.competencyId, ...values,
+  }, { onConflict: "user_id,competency_id", ignoreDuplicates: true }));
+  await must(supabase.from("user_competencies").update(values)
+    .eq("user_id", userId).eq("competency_id", question.competencyId)
+    .neq("status", "credential_earned"));
+
   const updated = await must(
     supabase
       .from("diagnostic_attempts")
@@ -322,8 +341,8 @@ async function submitDiagnosticResponse(input, { supabase, userId }) {
         question_ids: engine.adaptDiagnosticQueue(
           attempt.question_ids,
           attempt.current_index,
-          correct,
-          content.diagnosticQuestions,
+          response.is_correct,
+          diagnostic.questions,
         ),
         current_index: nextIndex,
         status: completed ? "completed" : "in_progress",
@@ -332,45 +351,29 @@ async function submitDiagnosticResponse(input, { supabase, userId }) {
         completed_at: completed ? now() : null,
       })
       .eq("id", attempt.id)
+      .eq("user_id", userId)
+      .eq("current_index", attempt.current_index)
       .select("*")
       .single(),
   );
-  return diagnosticView(updated);
+  return diagnosticView(updated, supabase, userId);
 }
 
 // ---------- Pathway ----------
 
-const fallbackPaths = {
-  finance: ["lesson-xls-sum", "lesson-xls-filter", "lesson-job-upload"],
-  administrative: ["lesson-eml-forward", "lesson-xls-sum", "lesson-doc-pdf", "lesson-job-upload"],
-  retail: ["lesson-wpp-replies", "lesson-eml-forward", "lesson-xls-sum", "lesson-job-upload"],
-  service: ["lesson-eml-forward", "lesson-wpp-replies", "lesson-doc-pdf", "lesson-job-upload"],
-  general: ["lesson-eml-forward", "lesson-xls-sum", "lesson-doc-pdf", "lesson-job-upload"],
-};
-const SUMMARY_EN =
-  "A short sequence that builds on your experience and develops the digital competencies most relevant to your goals.";
-const titleEn = (pathway) =>
-  pathway === "finance" ? "Your pathway back to finance" : "Your pathway to new opportunities";
-
-function pathView(path) {
+// Recompute on bootstrap so a newly earned credential immediately retires its lesson.
+function planView(answers, rows) {
+  const plan = buildPath(answers, rows);
+  const count = plan.lessonIds.length;
   return {
-    id: path.id,
-    pathwayType: path.pathway_type,
-    title: path.title,
-    titleEn: path.title_en || titleEn(path.pathway_type),
-    summary: path.summary,
-    summaryEn: path.summary_en || SUMMARY_EN,
-    lessonIds: path.lesson_ids,
-    aiGenerated: path.ai_generated,
+    ...plan, aiGenerated: false,
+    title: "Sua trilha personalizada", titleEn: "Your personalized pathway",
+    summary: count ? "Pratique as competências da sua área, começando pelas lacunas de base."
+      : "Não há outras lições revisadas para suas necessidades atuais.",
+    summaryEn: count ? "Practice skills for your field, starting with foundational gaps."
+      : "There are no additional reviewed lessons for your current needs.",
   };
 }
-
-// The only answers the AI sees: goal, timing, experience, interests, tools, topics, devices,
-// daily time, learning style and digital familiarity. Employment situation, internet access,
-// work conditions, location and accessibility needs stay on the server.
-const AI_QUESTIONS = ["q1", "q3", "q4", "q5", "q6", "q7", "q8", "q10", "q11", "familiarity"];
-const answersForAi = (answers) =>
-  Object.fromEntries(AI_QUESTIONS.filter((id) => answers[id]).map((id) => [id, answers[id]]));
 
 async function generateLearningPath(input, { supabase, userId }) {
   const [answers, competencies] = await Promise.all([
@@ -382,63 +385,7 @@ async function generateLearningPath(input, { supabase, userId }) {
         .eq("user_id", userId),
     ),
   ]);
-  const pathway = engine.inferPathway(answers);
-  const safeCompetencies = aiPrivacy.sanitizeCompetencyRows(competencies);
-  const fallbackLessonIds = engine.recommendLessons(fallbackPaths[pathway], answers);
-  const allowed = content.lessonBlueprints.map((item) => item.id);
-  let result = {
-    pathwayType: pathway,
-    title:
-      pathway === "finance"
-        ? "Sua trilha para retomar as finanças"
-        : "Sua trilha para novas oportunidades",
-    titleEn: titleEn(pathway),
-    summary:
-      "Uma sequência curta que aproveita sua experiência e desenvolve as competências digitais mais relevantes para seus objetivos.",
-    summaryEn: SUMMARY_EN,
-    lessonIds: fallbackLessonIds,
-  };
-  let aiGenerated = false;
-  try {
-    const text = { type: "string" };
-    const proposed = await ai.generateStructured({
-      feature: "generateLearningPath",
-      actorKey: userId,
-      aiEnabledOverride: input && input.noAi === true ? false : undefined,
-      instructions: ai.educatorInstructions,
-      input: `Create a personalized learning pathway in Brazilian Portuguese and English. Choose only from these approved lesson IDs: ${allowed.join(", ")}. The pathway types are career_specific, general_readiness, or rapid_upskilling. Select 3 to 4 lessons. Do not repeat demonstrated skills unless needed as a prerequisite. Learner questionnaire: ${JSON.stringify(answersForAi(answers))}. Competency evidence: ${JSON.stringify(safeCompetencies)}. Return pathwayType, lessonIds, Portuguese title and summary, plus faithful English titleEn and summaryEn translations.`,
-      schema: {
-        type: "object",
-        properties: {
-          pathwayType: {
-            type: "string",
-            enum: ["career_specific", "general_readiness", "rapid_upskilling"],
-          },
-          title: text,
-          titleEn: text,
-          summary: text,
-          summaryEn: text,
-          lessonIds: {
-            type: "array",
-            items: { type: "string", enum: allowed },
-            minItems: 3,
-            maxItems: 4,
-          },
-        },
-        required: ["pathwayType", "title", "titleEn", "summary", "summaryEn", "lessonIds"],
-        additionalProperties: false,
-      },
-    });
-    const validated = aiPathway.validateAndRepairPathway(
-      proposed.lessonIds,
-      safeCompetencies,
-      fallbackLessonIds,
-    );
-    result = { ...proposed, lessonIds: validated.lessonIds };
-    aiGenerated = true;
-  } catch (error) {
-    console.error("Reviewed pathway used instead of AI:", error.message);
-  }
+  const result = planView(answers, competencies);
   const path = await must(
     supabase
       .from("learning_paths")
@@ -450,7 +397,7 @@ async function generateLearningPath(input, { supabase, userId }) {
         summary: result.summary,
         summary_en: result.summaryEn,
         lesson_ids: result.lessonIds,
-        ai_generated: aiGenerated,
+        ai_generated: result.aiGenerated,
       })
       .select("*")
       .single(),
@@ -461,50 +408,51 @@ async function generateLearningPath(input, { supabase, userId }) {
       .update({ onboarding_step: "learning", updated_at: now() })
       .eq("user_id", userId),
   );
-  return pathView(path);
+  return { id: path.id, ...result };
 }
 
 // ---------- Lessons ----------
 
-const explanationPt = (objective) =>
-  `Nesta lição, você vai ${lowerFirst(objective, "pt-BR")} Observe o exemplo e pratique sem pressa.`;
-const explanationEn = (objective) =>
-  `In this lesson, you will ${lowerFirst(objective, "en-US")} Observe the example and practise at your own pace.`;
-const relevanceEn = (category) =>
-  `This competency supports real ${category.toLocaleLowerCase("en-US")} tasks and helps you communicate your experience in digital workplaces.`;
-const stepsPt = [
-  "Observe os nomes dos controles e leia a situação apresentada.",
-  "Compare cada opção com o objetivo da tarefa.",
-  "Escolha uma resposta e leia a explicação antes de continuar.",
-];
-const stepsEn = [
-  "Observe the control names and read the situation.",
-  "Compare each option with the task objective.",
-  "Choose an answer and read the explanation before continuing.",
-];
+// Only a presentation choice crosses the AI boundary. All copy comes from the catalog.
+async function chooseFocus(blueprint, answers, steps) {
+  const choices = steps.map((_, i) => String(i + 1));
+  try {
+    const result = await ai.generateStructured({
+      instructions: "Choose one approved step to highlight. Return only the supplied lesson ID and a step number.",
+      input: JSON.stringify({
+        approvedLessonIds: content.lessonBlueprints.map(item => item.id),
+        lessonId: blueprint.id, steps, time: answers.q10, style: answers.q11, goals: answers.q7,
+      }),
+      schema: {
+        type: "object",
+        properties: {
+          lessonId: { type: "string", enum: [blueprint.id] },
+          step: { type: "string", enum: choices },
+        },
+        required: ["lessonId", "step"], additionalProperties: false,
+      },
+    });
+    if (result.lessonId === blueprint.id && choices.includes(result.step)) return Number(result.step);
+  } catch {
+    // The lesson also works offline, with no gateway or an invalid response.
+  }
+  return 1;
+}
 
-/** The lesson sent to the browser. Older records may have no English text, so it is completed here. */
-function lessonView(lesson, currentStep) {
-  const saved = lesson.content;
-  const blueprint = content.getBlueprint(lesson.competency_id);
-  const competency = content.getCompetency(lesson.competency_id);
-  const objectiveEn = competency ? competency.objective.en : saved.objective;
-  const category = competency ? competency.category.en : "digital workplace skills";
+function reviewedLesson(blueprint) {
+  const skill = content.getCompetency(blueprint.competencyId);
+  const assignment = content.spreadsheetAssignments[skill.id];
+  const example = catalog.examples[skill.id];
+  const practice = catalog.practice(skill.id);
+  if (practice.length < 2) throw new Error("Missing reviewed practice");
   return {
-    id: lesson.id,
-    competencyId: lesson.competency_id,
-    title: { pt: saved.title, en: saved.titleEn || (blueprint ? blueprint.title.en : saved.title) },
-    objective: { pt: saved.objective, en: saved.objectiveEn || objectiveEn },
-    relevance: { pt: saved.relevance, en: saved.relevanceEn || relevanceEn(category) },
-    explanation: { pt: saved.explanation, en: saved.explanationEn || explanationEn(objectiveEn) },
-    demonstrationSteps: saved.demonstrationSteps.map((pt, index) => ({
-      pt,
-      en: (saved.demonstrationStepsEn || [])[index] || stepsEn[index] || stepsEn[0],
-    })),
-    questions: content.questionsForCompetency(lesson.competency_id),
-    aiGenerated: lesson.ai_generated,
-    curriculumVersion: lesson.curriculum_version,
-    currentStep,
+    competencyId: skill.id, title: blueprint.title, objective: skill.objective,
+    relevance: assignment ? assignment.deliverable : example.situation,
+    explanation: assignment ? assignment.brief : practice[0].explanation,
+    demonstrationSteps: assignment ? assignment.background : example.steps.map(item => item.action),
+    screens: assignment ? [] : example.steps.map(item => item.screen),
+    questions: practice.map(({ explanation, ...question }) => question),
+    curriculumVersion: skill.curriculumVersion, aiGenerated: false,
   };
 }
 
@@ -524,6 +472,7 @@ async function getOrCreateLesson(input, { supabase, userId }) {
       .limit(1)
       .maybeSingle(),
   );
+  const reviewed = reviewedLesson(blueprint);
   if (existing) {
     const progress = await must(
       supabase
@@ -533,91 +482,30 @@ async function getOrCreateLesson(input, { supabase, userId }) {
         .eq("lesson_id", existing.id)
         .maybeSingle(),
     );
-    return lessonView(existing, progress ? progress.current_step : 0);
+    return { ...reviewed, id: existing.id, currentStep: progress?.current_step ?? 0,
+      focusStep: existing.content?.focusStep ?? 1 };
   }
 
   const answers = await readAnswers(supabase, userId);
-  const questions = content.questionsForCompetency(competency.id);
-  if (questions.length < 2) throw new Error("Not enough reviewed questions for this lesson");
-  const { objective, category } = competency;
-  let generated = {
-    title: blueprint.title.pt,
-    titleEn: blueprint.title.en,
-    relevance: `Esta competência apoia tarefas reais de ${category.pt.toLocaleLowerCase("pt-BR")} e ajuda você a comunicar sua experiência em ambientes digitais.`,
-    relevanceEn: relevanceEn(category.en),
-    explanation: explanationPt(objective.pt),
-    explanationEn: explanationEn(objective.en),
-    demonstrationSteps: stepsPt,
-    demonstrationStepsEn: stepsEn,
-  };
-  let aiGenerated = false;
-  const preferences = { time: answers.q10, style: answers.q11, goals: answers.q7 };
-  const cacheKey = aiCache.lessonCacheKey({
-    competencyId: competency.id,
-    curriculumVersion: competency.curriculumVersion,
-    preferences,
-  });
-  const cachedLesson =
-    input && input.noAi === true ? null : aiCache.getCached(cacheKey);
-  if (cachedLesson) {
-    aiMetering.recordAiUsage({
-      feature: "getOrCreateLesson",
-      actorKey: userId,
-      success: true,
-      cacheHit: true,
-    });
-    generated = cachedLesson;
-    aiGenerated = true;
-  } else {
-    try {
-      const text = { type: "string" };
-      const steps = { type: "array", items: text, minItems: 2, maxItems: 4 };
-      const properties = {
-        title: text,
-        titleEn: text,
-        objective: text,
-        objectiveEn: text,
-        relevance: text,
-        relevanceEn: text,
-        explanation: text,
-        explanationEn: text,
-        demonstrationSteps: steps,
-        demonstrationStepsEn: steps,
-      };
-      generated = await ai.generateStructured({
-        feature: "getOrCreateLesson",
-        actorKey: userId,
-        aiEnabledOverride: input && input.noAi === true ? false : undefined,
-        instructions: ai.educatorInstructions,
-        input: `Create the explanatory part of one lesson in Brazilian Portuguese with faithful English translations. Approved competency: ${JSON.stringify(competency)}. Reviewed lesson titles: ${blueprint.title.pt} / ${blueprint.title.en}. Approved objectives: ${objective.pt} / ${objective.en}. Official reference: ${competency.sourceLabel} ${competency.sourceUrl}. Learning preferences: ${JSON.stringify(preferences)}. Do not create question answers or controls. Return title, objective, relevance, explanation and 2-4 demonstrationSteps in Portuguese, plus matching titleEn, objectiveEn, relevanceEn, explanationEn and demonstrationStepsEn in English.`,
-        schema: {
-          type: "object",
-          properties,
-          required: Object.keys(properties),
-          additionalProperties: false,
-        },
-      });
-      aiCache.setCached(cacheKey, generated);
-      aiGenerated = true;
-    } catch (error) {
-      console.error("Reviewed lesson used instead of AI:", error.message);
-    }
-  }
+  const focusStep = await chooseFocus(blueprint, answers, reviewed.demonstrationSteps);
   const lesson = await must(
     supabase
       .from("lessons")
       .insert({
         user_id: userId,
         competency_id: competency.id,
-        title: generated.title,
-        // The reviewed objective always wins over the generated one.
+        title: blueprint.title.pt,
         content: {
-          ...generated,
-          objective: objective.pt,
-          objectiveEn: objective.en,
-          questionIds: questions.map((question) => question.id),
+          blueprintId: blueprint.id, focusStep,
+          title: reviewed.title.pt, titleEn: reviewed.title.en,
+          objective: reviewed.objective.pt, objectiveEn: reviewed.objective.en,
+          relevance: reviewed.relevance.pt, relevanceEn: reviewed.relevance.en,
+          explanation: reviewed.explanation.pt, explanationEn: reviewed.explanation.en,
+          demonstrationSteps: reviewed.demonstrationSteps.map(step => step.pt),
+          demonstrationStepsEn: reviewed.demonstrationSteps.map(step => step.en),
+          questionIds: reviewed.questions.map(question => question.id),
         },
-        ai_generated: aiGenerated,
+        ai_generated: false,
         curriculum_version: competency.curriculumVersion,
       })
       .select("*")
@@ -632,11 +520,11 @@ async function getOrCreateLesson(input, { supabase, userId }) {
       updated_at: now(),
     }),
   );
-  return lessonView(lesson, 0);
+  return { ...reviewed, id: lesson.id, focusStep, currentStep: 0 };
 }
 
 async function gradePractice(input) {
-  const question = [...content.diagnosticQuestions, ...content.workplaceQuestions].find(
+  const question = [...diagnostic.questions, ...content.workplaceQuestions].find(
     (item) => item.id === input.questionId,
   );
   if (!question || !question.options.some((item) => item.id === input.selectedOption))
@@ -651,17 +539,26 @@ async function gradePractice(input) {
 }
 
 async function saveLessonProgress(input, { supabase, userId }) {
+  const lessonId = check.uuid(input.lessonId, "lessonId");
+  const lesson = await must(supabase.from("lessons").select("competency_id")
+    .eq("user_id", userId).eq("id", lessonId).maybeSingle());
+  if (!lesson) throw check.invalid("lessonId");
+  const questions = catalog.practice(lesson.competency_id);
+  const next = check.integer(input.currentStep, "currentStep", 1, questions.length + 2);
+  const previous = await must(supabase.from("lesson_progress").select("current_step,status,score")
+    .eq("user_id", userId).eq("lesson_id", lessonId).maybeSingle());
+  if (previous?.status === "completed" || previous?.current_step === next) return { success: true };
+  if (next !== (previous?.current_step ?? 0) + 1) throw check.invalid("currentStep");
+  // Store earned points as a fraction of all practice items so refresh preserves earlier answers.
+  let correct = Math.round(((previous?.score ?? 0) * questions.length) / 100);
+  const question = questions[next - 3];
+  if (question && (await gradePractice({ ...input, questionId: question.id })).correct) correct++;
   const progress = {
-    user_id: userId,
-    lesson_id: check.uuid(input.lessonId, "lessonId"),
-    current_step: check.integer(input.currentStep, "currentStep", 0, 20),
-    status: check.oneOf(input.status, "status", ["in_progress", "completed"]),
-    updated_at: now(),
+    user_id: userId, lesson_id: lessonId, current_step: next,
+    status: next === questions.length + 2 ? "completed" : "in_progress",
+    score: Math.round(100 * correct / questions.length), updated_at: now(),
   };
-  if (input.score !== undefined) progress.score = check.integer(input.score, "score", 0, 100);
-  await must(
-    supabase.from("lesson_progress").upsert(progress, { onConflict: "user_id,lesson_id" }),
-  );
+  await must(supabase.from("lesson_progress").upsert(progress, { onConflict: "user_id,lesson_id" }));
   return { success: true };
 }
 
@@ -828,6 +725,7 @@ module.exports = {
   publicFunctions: {
     verifyCredential,
     askDemoCompanion,
+    practiceHint,
     generateDemoPracticeQuestion,
     generateDemoResume,
     explainDemoSimpler,
@@ -838,6 +736,7 @@ module.exports = {
     getBootstrap,
     saveQuestionnaire,
     saveProfileAnswers,
+    setSkillToLearn,
     updateAccessibility,
     submitFeedback,
     deleteOwnAccount,

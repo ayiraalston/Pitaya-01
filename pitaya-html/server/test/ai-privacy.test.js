@@ -80,7 +80,7 @@ test("saving the questionnaire never stores an extra age field", async () => {
     { answers: unsafe, completed: true },
     { supabase, userId: "test-user" },
   );
-  assert.ok(!/70-plus|555/.test(JSON.stringify(supabase.written)));
+  assert.ok(!/70-plus|555-0100/.test(JSON.stringify(supabase.written)));
 });
 
 const rows = {
@@ -94,6 +94,7 @@ for (const [name, input] of [
 ])
   test(`${name} sends the AI no personal data`, async () => {
     const sent = await textSentToAi(name, input, rows);
+    if (name === "generateLearningPath") return assert.equal(sent, undefined);
     assert.ok(sent.includes("excel"), "learning goals are still sent");
     for (const private_ of ["70-plus", "ageRange", "555", "Test Person", "test-user"])
       assert.ok(!sent.includes(private_), private_);

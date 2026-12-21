@@ -32,27 +32,17 @@
             </button>
           </div>
         </header>
-        <section class="card-botanical mb-8 p-5 sm:p-7">
-          <div data-component="lifecycle" data-props="current:stage"></div>
-        </section>
-        <div class="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+        <div class="grid gap-6">
           <section class="card-botanical relative overflow-hidden p-6 sm:p-8">
             <div class="relative z-10 max-w-xl">
               <p class="mb-2 text-sm font-bold uppercase tracking-widest text-pitaya" data-en="Recommended for today">Recomendado para hoje</p>
               <h2 class="text-3xl text-primary" data-text="lessonTitle"></h2>
               <p class="mt-3 text-muted-foreground" data-text="lessonSummary"></p>
-              <div class="mt-5 flex items-center gap-2 text-sm font-semibold"><svg data-icon="clock" class="size-5 text-leaf-dark"></svg><span data-text="duration"></span> <span data-en="minutes">minutos</span></div>
+              <div data-if="hasLesson" class="mt-5 flex items-center gap-2 text-sm font-semibold"><svg data-icon="clock" class="size-5 text-leaf-dark"></svg><span data-text="duration"></span> <span data-en="minutes">minutos</span></div>
               <a class="button-main mt-6" data-bind="href:nextUrl"><span data-text="nextLabel"></span><svg data-icon="arrow-right" class="size-5"></svg></a>
             </div>
             <div class="pointer-events-none absolute -bottom-10 -right-8 w-52 opacity-20">
               <img class="object-contain w-full" alt="Lia, guia do Pitaya" data-en-alt="Lia, Pitaya’s guide" title="Desenho estilizado com formas orgânicas e textura suave de uma mulher brasileira madura, com bob preto ondulado, flor de pitaya, blusa rosa e cardigã verde." data-en-title="A stylized drawing with organic shapes and soft texture of a mature Brazilian woman with a wavy black bob, a pitaya blossom, pink blouse and green cardigan." decoding="async" src="img/lia.svg" width="1173" height="1341" fetchpriority="auto">
-            </div>
-          </section>
-          <section class="card-botanical flex items-center gap-4 bg-secondary p-6">
-            <img class="object-contain w-32 shrink-0" alt="Lia, guia do Pitaya" data-en-alt="Lia, Pitaya’s guide" title="Desenho estilizado com formas orgânicas e textura suave de uma mulher brasileira madura, com bob preto ondulado, flor de pitaya, blusa rosa e cardigã verde." data-en-title="A stylized drawing with organic shapes and soft texture of a mature Brazilian woman with a wavy black bob, a pitaya blossom, pink blouse and green cardigan." decoding="async" src="img/lia.svg" width="1173" height="1341" fetchpriority="auto">
-            <div>
-              <p class="font-display text-2xl text-primary">Lia</p>
-              <p class="mt-2 text-base" data-en="“You don’t need to start over. Let’s build on everything you already know.”">“Você não precisa começar de novo. Vamos aproveitar tudo o que você já sabe.”</p>
             </div>
           </section>
         </div>
@@ -87,7 +77,6 @@
     <script src="js/data/content.js"></script>
     <script src="js/data/companion-help.js"></script>
     <script src="js/components/companion.js"></script>
-    <script src="js/components/lifecycle.js"></script>
     <script src="js/components/app-shell.js"></script>
     <script src="js/pages/inicio.js"></script>
   </body>

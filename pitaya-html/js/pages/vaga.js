@@ -1,9 +1,9 @@
-// One job example: vaga.html?id=demo-finance-01
+// Details for a current Gupy posting.
 Pitaya.page({
   account: true,
   setup: () => () => {
-    const { demoJobs, jobForLanguage } = PitayaData;
-    const original = demoJobs.find((job) => job.id === Pitaya.param("id"));
+    const { currentJobs, jobForLanguage } = PitayaData;
+    const original = currentJobs().find((job) => job.id === Pitaya.param("id"));
     if (!original) return { found: false };
     const job = jobForLanguage(original, Pitaya.prefs.language);
     const keywords = encodeURIComponent(`${original.title} São Paulo`);
@@ -16,7 +16,7 @@ Pitaya.page({
       employmentType: job.employmentType,
       text: job.description,
       skills: job.requiredSkills.map((name) => ({ key: name, name })),
-      linkedinUrl: job.applicationUrl,
+      applicationUrl: job.applicationUrl,
       glassdoorUrl: `https://www.glassdoor.com.br/Vaga/index.htm?query=${keywords}`,
       source: job.source,
     };

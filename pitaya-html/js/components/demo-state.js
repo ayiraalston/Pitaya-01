@@ -8,13 +8,14 @@
 
   // Every demo question not listed here has "A" as its answer.
   const answers = {
+    "SEC-01-DEMO": "B", "SEC-05-DEMO": "B", "DIG-03-DEMO": "C",
+    "CLD-04-DEMO": "C", "POS-03-DEMO": "B", "INV-02-DEMO": "C",
     "XLS-03-W001": "B",
     "XLS-03-W002": "C",
     "XLS-03-W004": "B",
     "XLS-03-W005": "C",
     "XLS-05-W002": "B",
     "XLS-05-W003": "C",
-    "EML-03-Q001": "B",
   };
   const workValues = {
     "XLS-03-W002": 750,
@@ -55,25 +56,43 @@
     "lesson-wpp-replies",
   ];
 
+  const defaults = () => ({
+    q1: ["return"], q4: ["admin", "finance"], q5: ["finance-assistant"],
+    q6: ["excel", "email"], q7: ["excel"], q11: ["combined"],
+  });
   const demo = (P.demo = {
+    answers: { ...defaults(), ...saved.answers },
+    responses: saved.version === 2 ? saved.responses || {} : {},
+    resetQuiz(answers = demo.answers) {
+      demo.answers = answers;
+      demo.responses = {};
+      demo.save();
+    },
     profile: withSessionName(demoProfiles.find((item) => item.id === saved.profileId) || null),
-    completed:
-      Array.isArray(saved.completed) && saved.completed.length > 0
-        ? saved.completed
-        : [...DEFAULT_COMPLETED],
+    completed: saved.completed || [],
+    practiceProgress: saved.practiceProgress || {},
+    toLearn: saved.toLearn || [], // Skills added from the job agent.
 
     start(profile) {
       demo.profile = withSessionName(profile);
-      demo.completed = [...DEFAULT_COMPLETED];
-      demo.save();
+      demo.completed = [];
+      demo.practiceProgress = {};
+      demo.toLearn = [];
+      demo.resetQuiz(defaults());
     },
     complete(lessonId) {
       if (!demo.completed.includes(lessonId)) demo.completed.push(lessonId);
       demo.save();
     },
+    setSkillToLearn(skillId, wanted) {
+      demo.toLearn = demo.toLearn.filter((id) => id !== skillId);
+      if (wanted) demo.toLearn.push(skillId);
+      demo.save();
+    },
     save() {
       try {
-        const state = { profileId: demo.profile.id, completed: demo.completed };
+        const state = { profileId: demo.profile.id, completed: demo.completed,
+          version: 2, practiceProgress: demo.practiceProgress, toLearn: demo.toLearn, answers: demo.answers, responses: demo.responses };
         localStorage.setItem(STORE, JSON.stringify(state));
       } catch {
         /* no-op */
@@ -85,7 +104,7 @@
     },
 
     /** The lesson in the address (?id=...), or the first one of the pathway. */
-    lesson: () => getBlueprint(P.param("id")) || getBlueprint(demoProfiles[0].lessonIds[0]),
+    lesson: () => getBlueprint(P.param("id")) || getBlueprint(demo.plan?.()[0]?.lessonId || "lesson-safe-recruitment"),
     isCorrect: (question, selected) => selected === (answers[question.id] || "A"),
     isWorkCorrect(question, text) {
       const expected = workValues[question.id];

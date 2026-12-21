@@ -59,6 +59,20 @@ npm install
 npm test
 ```
 
+## Verificação de equidade por idade
+
+`npm run fairness` (em `server/`) compara 48 casos sintéticos e escreve `server/fairness/RESULTS.md`.
+As chamadas reais à IA exigem orçamento aprovado: veja o início de `server/fairness/ai-runs.js`.
+A seleção de lições usa sempre regras determinísticas. O teste de IA preserva o cenário histórico para comparação.
+Consulte [o contrato de competências e resultados](SKILL_RESULTS.md) para integrar as recomendações.
+
+## Agente de vagas (conceito)
+
+`demo/agente.html` e `agente.html` mostram um agente que busca, lê anúncios e muda de plano. As vagas são
+inventadas (`js/data/sample-jobs.js`) e não existe acordo com a Maturi. As decisões são regras em
+`js/data/job-agent.js`, não um modelo de IA: ele roda de verdade a cada vez, sem passos gravados. Ele não recebe
+idade, nome nem e-mail. "Adicionar ao que vou aprender" salva `toLearn` nas respostas e inclui a lição na trilha.
+
 ## Ligar as páginas com conta
 
 Requer Node.js 22.9 ou mais novo e o mesmo projeto Supabase do app original.
