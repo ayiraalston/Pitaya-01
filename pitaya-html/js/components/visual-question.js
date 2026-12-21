@@ -129,18 +129,14 @@
         </div>
         <div data-component="listen-button" data-props="text:spoken"></div>
       </div>
+      <div data-if="chat" class="rounded-2xl bg-secondary p-4">
+        <p class="font-bold text-primary" data-text="sender"></p>
+        <p data-each="messages" class="mt-3 rounded-xl bg-card p-3" data-text="text"></p>
+      </div>
       <div data-if="hasVisual">
-        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <p class="text-sm text-muted-foreground" data-en="Training recreation with sample data">Recriação educacional com dados de exemplo</p>
-          <div class="flex gap-2" aria-label="Controles de zoom" data-en-aria-label="Zoom controls">
-            <button class="button-secondary !min-h-11 !px-3" type="button" aria-label="Redefinir zoom" data-en-aria-label="Reset zoom" data-bind="onclick:zoomReset">
-              <svg data-icon="rotate-ccw" class="size-5"></svg>
-            </button>
-          </div>
-        </div>
         <div data-zoom>
           <div>
-            <div class="mb-3 flex justify-end gap-2">
+            <div class="mb-3 flex justify-end gap-2" role="group" aria-label="Zoom da imagem" data-en-aria-label="Image zoom">
               <button class="button-secondary !min-h-11 !px-3" type="button" aria-label="Diminuir zoom" data-en-aria-label="Zoom out" data-bind="onclick:zoomOut">
                 <svg data-icon="minus" class="size-5"></svg>
               </button>
@@ -149,7 +145,7 @@
               </button>
               <button class="button-secondary !min-h-11 !px-3" type="button" data-bind="onclick:zoomReset" data-en="Fit">Ajustar</button>
             </div>
-            <div class="touch-none overflow-hidden rounded-2xl border bg-card">
+            <div class="touch-none overflow-hidden rounded-2xl border bg-card" role="group" data-bind="aria-label:visualDescription">
               <div data-zoom-content data-keep-style class="w-full">
                 <div class="relative aspect-[16/9] w-full min-w-[540px]">
                   <div data-if="isEmail" class="absolute inset-0 bg-card text-left text-foreground">
@@ -165,7 +161,7 @@
                     </div>
                   </div>
                   <div data-if="isSpreadsheet" class="absolute inset-0 bg-card p-[4%] text-left training-text">
-                    <div class="font-bold" data-en="Spreadsheets · Sample expenses">Planilhas · Exemplo de despesas</div>
+                    <div class="font-bold" data-en="Spreadsheets · Expenses">Planilhas · Despesas</div>
                     <div class="grid grid-cols-3 border-l border-t text-center">
                       <span data-each="cells" class="border-b border-r sheet-cell" data-text="text"></span>
                     </div>
@@ -186,7 +182,7 @@
             </div>
           </div>
         </div>
-        <p class="mt-3 text-sm text-muted-foreground"><span data-text="visualDescription"></span> <span data-if="sourceUrl"><span data-en="Action reference">Fonte das ações</span>: <a class="underline" target="_blank" rel="noreferrer" data-bind="href:sourceUrl" data-text="sourceName"></a>.</span></p>
+        <p class="mt-3 text-sm text-muted-foreground"><span data-if="sourceUrl"><span data-en="Action reference">Fonte das ações</span>: <a class="underline" target="_blank" rel="noreferrer" data-bind="href:sourceUrl" data-text="sourceName"></a>.</span></p>
       </div>
       <div class="grid gap-3 sm:grid-cols-2" role="group" aria-label="Opções de resposta" data-en-aria-label="Answer options">
         <button data-each="options" class="flex min-h-16 items-center gap-4 rounded-2xl border-2 p-4 text-left font-semibold transition" data-class="active ? border-pitaya bg-secondary text-primary : border-border bg-card hover:border-pitaya" type="button" data-bind="disabled:disabled onclick:choose aria-pressed:pressed"><span class="flex size-9 shrink-0 items-center justify-center rounded-full" data-class="active ? bg-primary text-primary-foreground : bg-secondary text-primary" data-text="id"></span><span data-text="label"></span></button>
@@ -194,7 +190,11 @@
       <div data-component="voice-answer" data-props="name:key options:spokenOptions onPick:pick disabled:disabled"></div>
     </div>`,
     data: ({ question, selected, onSelect, disabled }) => {
-      const { visual } = question;
+      const chat = question.id === "SEC-01-Q001";
+      const visual = question.type === "visual_hotspot" ? question.visual : null;
+      const messages = chat ? question.visual.items.slice(1).map((item, key) => ({ key, text: local(item.text) })) : [];
+      const prompt = chat ? t("Como você responde a esta mensagem?", "How would you respond to this message?") : local(question.prompt);
+      const context = chat ? "" : local(question.context);
       const option = (item) => ({
         key: item.id,
         id: item.id,
@@ -206,13 +206,13 @@
       return {
         key: question.id,
         disabled: Boolean(disabled),
-        prompt: local(question.prompt),
+        chat, messages, prompt,
+        sender: t("Recrutamento · Logo da empresa", "Recruitment · Company logo"),
         options: question.options.map(option),
-        context: local(question.context),
+        context,
         // Read aloud: situation, question, picture description and answers.
         spoken: [
-          local(question.context),
-          local(question.prompt),
+          context, prompt, ...messages.map(message => message.text),
           visual ? `${t("Imagem:", "Picture:")} ${local(visual.alt)}` : "",
           ...question.options.map((item) => `${item.id}: ${local(item.label).replace(/\.?$/, ".")}`),
         ]

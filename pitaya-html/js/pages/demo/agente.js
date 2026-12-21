@@ -1,4 +1,4 @@
-// The job agent with Marlene. Her skills can be switched on and off to see the plan change.
+// Use the learner’s quiz and completed practice automatically.
 Pitaya.page({
   setup(ctx) {
     const { demo, jobAgent } = Pitaya;
@@ -6,9 +6,9 @@ Pitaya.page({
     const agent = jobAgent(ctx, {
       area: Object.hasOwn(PitayaData.jobAgentAreas, area) ? area : demo.area,
       experience: demo.answers.q4,
-      have: demo.demonstrated(),
+      have: demo.jobSkills(),
       name: demo.profile.name,
-      canChange: true,
+      canChange: false,
       toLearn: () => demo.toLearn,
       setSkillToLearn: (id, wanted) => demo.setSkillToLearn(id, wanted),
     });

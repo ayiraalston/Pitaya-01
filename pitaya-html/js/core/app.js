@@ -168,8 +168,8 @@
     },
     toggleLanguage: () =>
       Pitaya.setPreferences({ language: prefs.language === "pt" ? "en" : "pt" }),
-    increaseText: () =>
-      Pitaya.setPreferences({ fontScale: prefs.fontScale >= 1.25 ? 1 : prefs.fontScale + 0.125 }),
+    get fontScale() { return prefs.fontScale; },
+    setFontScale: event => Pitaya.setPreferences({ fontScale: Number(event.target.value) }),
     readPage(event) {
       if (Pitaya.isSpeaking()) return Pitaya.stopSpeaking(); // A second press stops it.
       const header = event.currentTarget.closest("header");

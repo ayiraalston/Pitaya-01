@@ -119,7 +119,7 @@
         person: t(`O que o agente sabe sobre ${profile.name}`, `What the agent knows about ${profile.name}`),
         areaText: t(`Objetivo: trabalhar em “${areaName}”.`, `Goal: “${areaName}” work.`),
         canChange: Boolean(profile.canChange),
-        skills: (profile.canChange ? jobAgentSkills : jobAgentSkills.filter((id) => have.includes(id))).map(
+        skills: (profile.canChange ? jobAgentSkills : have.filter(id => getCompetency(id))).map(
           (id) => ({
             key: id,
             name: skillName(id),
@@ -129,7 +129,7 @@
             toggle: () => toggleSkill(id),
           }),
         ),
-        noSkills: !profile.canChange && !jobAgentSkills.some((id) => have.includes(id)),
+        noSkills: !profile.canChange && !have.length,
         waiting: !run,
         started: Boolean(run),
         working: Boolean(run) && !done,
@@ -228,6 +228,7 @@
         <div data-component="job-location" data-props="location:jobLocation"></div>
         <p data-if="canChange" data-en="Turn a skill on or off and run it again. The agent will make different choices.">Ligue ou desligue uma competência e rode de novo. O agente vai fazer outras escolhas.</p>
         <p data-if="noSkills" data-en="No job skills shown in the quiz yet. The agent will look for places to start.">O quiz ainda não mostrou competências para vagas. O agente vai procurar por onde começar.</p>
+        <p data-if="!canChange" data-en="Your quiz results and completed lessons are included automatically.">Os resultados do diagnóstico e as lições concluídas entram automaticamente.</p>
         <div class="agent-chips">
           <button data-each="skills" type="button" data-class="on ? is-on" data-bind="aria-pressed:pressed disabled:fixed onclick:toggle"><svg data-if="on" data-icon="check"></svg><svg data-if="!on" data-icon="plus"></svg><span data-text="name"></span></button>
         </div>

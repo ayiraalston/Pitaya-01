@@ -1,8 +1,13 @@
-// Marlene’s choices stay in this browser.
+// Collect the learner’s goals before selecting diagnostic topics.
 Pitaya.page({
   setup(ctx) {
     const { t } = Pitaya;
-    const questions = PitayaData.onboardingQuestions;
+    const questions = ["q5", "q7", "q4", "q6"].map(id => {
+      const question = PitayaData.onboardingQuestions.find(q => q.id === id);
+      return id === "q5" ? { ...question, multiple: false,
+        title: { pt: "Em que você quer trabalhar?", en: "What kind of work would you like to do?" },
+        hint: { pt: "Escolha uma área para começar.", en: "Choose one area to start." } } : question;
+    });
     const answers = { ...Pitaya.demo.answers };
     let index = 0;
 
@@ -13,6 +18,7 @@ Pitaya.page({
         return Pitaya.go("diagnostico.html");
       }
       index = number;
+      window.scrollTo?.(0, 0);
       ctx.update();
     }
 
@@ -28,7 +34,6 @@ Pitaya.page({
         number: index + 1,
         total: questions.length,
         first: index === 0,
-        skip: () => show(questions.length),
         cannotContinue: answers[question.id].length === 0,
         back: () => show(index - 1),
         next: () => show(index + 1),

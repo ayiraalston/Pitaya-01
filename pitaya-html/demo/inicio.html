@@ -32,33 +32,29 @@
             <a class="button-main mt-6" data-bind="href:lessonUrl"><span data-text="startLabel"></span><svg data-icon="arrow-right" class="size-5"></svg></a>
           </section>
         </div>
-        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        <div data-component="ai-practice" data-props="panel:practicePanel"></div>
+        <div data-if="showProgress" class="mt-6 grid gap-4 sm:grid-cols-3">
           <a class="card-botanical p-5 text-left" href="aprender.html">
             <svg data-icon="book-open" class="mb-3 size-6 text-pitaya"></svg>
             <strong><span data-text="lessonCount"></span> <span data-text="lessonLabel"></span></strong>
           </a>
           <a class="card-botanical p-5 text-left" href="jardim.html">
             <svg data-icon="flower" class="mb-3 size-6 text-leaf-dark"></svg>
-            <strong><span data-text="completedCount"></span> <span data-en="plants grew">plantas cresceram</span></strong>
+            <strong><span data-text="completedCount"></span> <span data-en="lessons completed">lições concluídas</span></strong>
           </a>
           <a class="card-botanical p-5 text-left" href="oportunidades.html">
             <svg data-icon="briefcase" class="mb-3 size-6 text-pitaya"></svg>
             <strong data-en="Compare opportunities">Compare oportunidades</strong>
           </a>
         </div>
-        <div class="mt-6 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
+        <div class="mt-6 grid gap-6">
           <section class="card-botanical p-7">
             <p class="text-sm font-bold uppercase tracking-widest text-pitaya" data-en="Ready for ATS · Age-blind">Pronto para ATS · Sem idade</p>
             <h2 class="mt-3 text-3xl text-primary" data-en="Build your ATS-ready résumé with AI">Crie seu currículo pronto para ATS</h2>
             <p class="mt-3 text-muted-foreground" data-en="Turn your completed lessons and prior work experience into a clean, age-blind résumé formatted to pass automated ATS filters.">Transforme seus aprendizados e sua experiência anterior em um currículo limpo, sem idade e otimizado com palavras-chave para passar em filtros ATS.</p>
             <a class="button-main mt-6" href="passaporte.html"><span data-en="Create ATS résumé">Criar currículo ATS</span><svg data-icon="arrow-right" class="size-5"></svg></a>
           </section>
-          <section class="card-botanical p-7">
-            <p class="text-sm font-bold uppercase tracking-widest text-pitaya" data-en="Adaptive study">Prática com IA</p>
-            <h2 class="mt-3 text-3xl text-primary" data-en="AI-generated practice questions">Questões geradas por IA</h2>
-            <p class="mt-3 text-muted-foreground" data-en="Practice with workplace scenarios adapted to your prior experience and hear simpler explanations anytime.">Pratique com questões criadas na hora para a sua área de experiência e peça explicações mais simples quando quiser.</p>
-            <a class="button-secondary mt-6" href="licao.html?id=lesson-xls-sum"><span data-en="Try AI questions">Testar questões com IA</span><svg data-icon="arrow-right" class="size-5"></svg></a>
-          </section>
+
         </div>
       </div>
     </div>
@@ -75,6 +71,7 @@
     <script src="../js/components/companion.js"></script>
     <script src="../js/components/demo-state.js"></script>
     <script src="../js/components/demo-course.js"></script>
+    <script src="../js/components/ai-practice.js"></script>
     <script src="../js/components/demo-shell.js"></script>
     <script src="../js/pages/demo/inicio.js"></script>
   </body>

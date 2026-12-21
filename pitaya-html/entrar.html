@@ -47,6 +47,14 @@
                 <p class="mt-2 text-sm text-muted-foreground" data-en="You can leave this blank. Pitaya won’t save or send this number.">Pode deixar em branco. O Pitaya não salva nem envia esse número.</p>
               </div>
 
+              <label class="block mt-4">
+                <span class="block font-semibold mb-2" data-en="Text size">Tamanho do texto</span>
+                <select id="font-scale" class="w-full rounded-xl border bg-background p-4" data-bind="value:fontScale onchange:setFontScale">
+                  <option value="1" data-en="Standard">Padrão</option>
+                  <option value="1.125" data-en="Large">Grande</option>
+                  <option value="1.25" data-en="Extra large">Muito grande</option>
+                </select>
+              </label>
               <label class="flex min-h-12 items-start gap-3 rounded-xl border bg-background p-3 text-sm">
                 <input id="lgpd-consent" class="mt-0.5 size-5 shrink-0" type="checkbox" required data-bind="checked:consent onchange:setConsent">
                 <span data-en="I agree to store my name and progress in this browser (LGPD). Signing out clears this session and its progress.">Concordo em salvar meu nome e progresso neste navegador (LGPD). Ao sair, apago esta sessão e seu progresso.</span>

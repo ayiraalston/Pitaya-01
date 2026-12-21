@@ -1,4 +1,4 @@
-// Marlene's demo: progress saved only in this browser, and local answers.
+// Learner progress and practice answers stay in this browser.
 // Account answer keys stay on the server (server/grading.js).
 (function () {
   "use strict";
@@ -49,17 +49,14 @@
     return customName ? { ...profile, name: customName } : profile;
   }
 
-  const DEFAULT_COMPLETED = [
-    "lesson-eml-forward",
-    "lesson-xls-sum",
-    "lesson-xls-filter",
-    "lesson-wpp-replies",
-  ];
-
-  const defaults = () => ({
-    q1: ["return"], q4: ["admin", "finance"], q5: ["finance-assistant"],
-    q6: ["excel", "email"], q7: ["excel"], q11: ["combined"],
-  });
+  const defaults = () => ({ q1: [], q4: [], q5: [], q6: [], q7: [], q11: [] });
+  // Earlier sign-ins preloaded four example lessons before the first quiz.
+  if (!saved.version && sessionName() && !saved.answers && saved.completed?.join(",") ===
+      "lesson-eml-forward,lesson-xls-sum,lesson-xls-filter,lesson-wpp-replies") {
+    saved = { profileId: "learner" };
+  }
+  const profile = saved.profileId === "learner" ? { id: "learner" }
+    : demoProfiles.find(item => item.id === saved.profileId);
   const demo = (P.demo = {
     answers: { ...defaults(), ...saved.answers },
     responses: saved.version === 2 ? saved.responses || {} : {},
@@ -68,7 +65,14 @@
       demo.responses = {};
       demo.save();
     },
-    profile: withSessionName(demoProfiles.find((item) => item.id === saved.profileId) || null),
+    profile: withSessionName(profile),
+    get configured() { return this.answers.q5.length > 0 && this.answers.q7.length > 0; },
+    get started() { return Object.keys(this.responses).length > 0; },
+    get experienceArea() {
+      const areas = { finance: "finance", customer: "service", food: "service", retail: "retail",
+        entrepreneur: "retail", admin: "administrative", logistics: "logistics" };
+      return this.answers.q4.map(id => areas[id]).find(Boolean) || this.area || "administrative";
+    },
     completed: saved.completed || [],
     practiceProgress: saved.practiceProgress || {},
     toLearn: saved.toLearn || [], // Skills added from the job agent.
@@ -104,8 +108,8 @@
     },
 
     /** The lesson in the address (?id=...), or the first one of the pathway. */
-    lesson: () => getBlueprint(P.param("id")) || getBlueprint(demo.plan?.()[0]?.lessonId || "lesson-safe-recruitment"),
-    isCorrect: (question, selected) => selected === (answers[question.id] || "A"),
+    lesson: () => getBlueprint(P.param("id")) || getBlueprint(demo.plan?.()[0]?.lessonId || demo.queue?.[0]?.competencyId || "EML-03"),
+    isCorrect: (question, selected) => selected === (question.correctChoice || answers[question.id] || "A"),
     isWorkCorrect(question, text) {
       const expected = workValues[question.id];
       const value = parseWorkValue(text);

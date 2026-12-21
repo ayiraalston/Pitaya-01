@@ -24,6 +24,7 @@
         <p class="mt-3 text-muted-foreground" data-text="description"></p>
         <p data-if="skipped" class="mt-3 font-semibold" data-text="skipped"></p>
         <button class="button-secondary mt-5" type="button" data-bind="onclick:quiz" data-text="quizLabel"></button>
+        <a data-if="finished" class="button-secondary mt-5" href="diagnostico.html" data-en="Diagnostic results">Resultados do diagnóstico</a>
         <a class="button-secondary mt-5" href="questionario.html" data-en="Change topic">Mudar tema</a>
         <div class="mt-7 grid gap-5 md:grid-cols-2">
           <article data-each="lessons" class="card-botanical p-6">
@@ -35,6 +36,7 @@
             <p class="mt-3 text-muted-foreground" data-text="summary"></p>
             <p class="mt-3 font-semibold" data-text="reason"></p>
             <a class="button-main mt-5" data-bind="href:url"><span data-text="buttonLabel"></span><svg data-icon="arrow-right" class="size-5"></svg></a>
+            <button data-if="fromJob" class="button-secondary mt-3" data-bind="onclick:remove" data-en="Remove from pathway">Remover da trilha</button>
           </article>
         </div>
       </div>
