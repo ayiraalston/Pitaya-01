@@ -11,6 +11,9 @@ const DEFAULT_BASE_URL = "https://api.openai.com/v1";
 const DEFAULT_MODEL = "gpt-4o-mini";
 
 function providerConfig() {
+  if (process.env.GROQ_API_KEY && !process.env.AI_API_KEY && !process.env.AI_BASE_URL) {
+    return { baseUrl: "https://api.groq.com/openai/v1", model: "openai/gpt-oss-20b", apiKey: process.env.GROQ_API_KEY };
+  }
   const baseUrl = String(process.env.AI_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, "");
   const model = String(process.env.AI_MODEL || DEFAULT_MODEL).trim();
   const apiKey = String(process.env.AI_API_KEY || "").trim();
@@ -82,10 +85,11 @@ async function generateStructured({
 
     const response = await fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
+      signal: AbortSignal.timeout(10000),
       headers,
       body: JSON.stringify({
         model,
-        max_tokens: maxTokens,
+        ...(model === "openai/gpt-oss-20b" ? { reasoning_effort: "low", max_completion_tokens: maxTokens + 512 } : { max_tokens: maxTokens }),
         temperature: 0.2,
         response_format: {
           type: "json_schema",
@@ -445,9 +449,7 @@ async function generateAgeBlindResume(
     headline: safeRole,
     summary: tailoredSummary,
     transferableSkills: tpl.bullets,
-    demonstratedSkills: safeSkills.length
-      ? safeSkills
-      : [isPt ? "Encaminhar e-mails profissionais" : "Forward professional emails"],
+    demonstratedSkills: safeSkills,
     atsKeywords: defaultAtsKeywords,
     atsChecklist: safeJobReqs.length
       ? isPt

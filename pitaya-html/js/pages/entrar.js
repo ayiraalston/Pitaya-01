@@ -156,8 +156,8 @@ Pitaya.page({
 
         // Step 2 bindings
         sentToText: t(
-          `Enviamos um código de 4 números para o celular terminado em ${last4}. Digite sem pressa.`,
-          `We sent a 4-digit code to the mobile ending in ${last4}. Take your time.`,
+          `Demonstração local para o número final ${last4}. Digite o código abaixo. Nenhum SMS será enviado.`,
+          `Local demo for the number ending in ${last4}. Enter the code below. No SMS will be sent.`,
         ),
         displayCode: expectedCode.split("").join(" "),
         enteredCode,

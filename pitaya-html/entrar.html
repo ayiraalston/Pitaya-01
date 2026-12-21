@@ -62,6 +62,7 @@
             <!-- Step 2: Accessible 4-digit phone verification -->
             <form data-if="isStep2" id="code-verify-form" class="mt-7 space-y-4" data-bind="onsubmit:verifyCode">
               <p class="rounded-xl bg-secondary p-3 text-sm font-semibold text-primary" role="status" data-text="sentToText"></p>
+              <p class="text-center text-3xl font-bold" data-text="displayCode"></p>
 
               <div>
                 <label class="mb-2 block font-semibold" for="phone-code" data-en="Enter the 4-digit code">Digite os 4 números do código</label>

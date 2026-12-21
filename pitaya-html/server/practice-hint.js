@@ -1,5 +1,6 @@
 // The public demo can request a single reviewed step, never new curriculum or an answer key.
 "use strict";
+const { groqStructured } = require("./groq.js");
 const ai = require("./ai.js");
 const check = require("./check.js");
 const content = require("./content.js");
@@ -55,19 +56,8 @@ function makePracticeHint({ enabled, generate, dailyLimit = 30, clock = Date.now
   };
 }
 
-async function groqHint({ instructions, input, schema }, apiKey, request = fetch) {
-  const response = await request("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST",
-    signal: AbortSignal.timeout(3500),
-    headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "openai/gpt-oss-20b", reasoning_effort: "low", max_completion_tokens: 512,
-      messages: [{ role: "system", content: instructions }, { role: "user", content: input }],
-      response_format: { type: "json_schema", json_schema: { name: "practice_step", strict: true, schema } },
-    }),
-  });
-  if (!response.ok) throw new Error("Hint unavailable");
-  return JSON.parse((await response.json()).choices[0].message.content);
+function groqHint(args, apiKey, request) {
+  return groqStructured({ ...args, name: "practice_step" }, apiKey, request);
 }
 
 const practiceHint = makePracticeHint({

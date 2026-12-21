@@ -11,22 +11,18 @@ Pitaya.page({
       administrative: { pt: "Atuação em Rotinas Administrativas e Escritório", en: "Administrative & Office Operations" },
     };
 
-    const JOB_AREA = {
-      "demo-finance-01": "finance",
-      "demo-service-01": "service",
-      "demo-admin-01": "administrative",
-    };
+    const jobs = PitayaData.currentJobs();
 
     const completedIds = (Pitaya.demo ? Pitaya.demo.completed : [])
       .map((id) => PitayaData.getBlueprint(id))
       .filter(Boolean)
       .map((bp) => bp.competencyId);
-    const selectedSkills = new Set(["EML-03", "XLS-03", "SEC-01", ...completedIds]);
+    const selectedSkills = new Set([...Pitaya.demo.demonstrated(), ...completedIds]);
 
     const paramJobId = Pitaya.param("vaga");
     let selectedJobId =
-      PitayaData.demoJobs.some((j) => j.id === paramJobId) ? paramJobId : "demo-finance-01";
-    let experienceArea = JOB_AREA[selectedJobId] || "finance";
+      jobs.some(j => j.id === paramJobId) ? paramJobId : (jobs.find(j => j.area === Pitaya.demo.area)?.id || jobs[0]?.id || "custom");
+    let experienceArea = Pitaya.demo.area || "finance";
     let targetRole = "";
     let city = "São Paulo/SP, Brasil";
     let customJobDesc = "";
@@ -37,14 +33,13 @@ Pitaya.page({
 
     function activeJob() {
       if (selectedJobId === "custom") return null;
-      const found = PitayaData.demoJobs.find((j) => j.id === selectedJobId);
+      const found = jobs.find((j) => j.id === selectedJobId);
       return found ? PitayaData.jobForLanguage(found, prefs.language) : null;
     }
 
     function applyJobDefaults() {
       const job = activeJob();
       if (!job) return;
-      experienceArea = JOB_AREA[job.id] || "finance";
       targetRole = job.title;
       city = job.location;
     }
@@ -97,7 +92,7 @@ Pitaya.page({
       const session = Pitaya.auth && Pitaya.auth.getSession ? Pitaya.auth.getSession() : null;
       const headerName = session ? session.name : Pitaya.demo.profile.name;
       const keywords = [
-        ...new Set([...(resume.demonstratedSkills || []), ...(resume.atsKeywords || [])]),
+        ...new Set([...(resume.demonstratedSkills || []), ]),
       ];
       return [
         headerName.toUpperCase(),
@@ -151,7 +146,7 @@ Pitaya.page({
     return () => {
       const session = Pitaya.auth && Pitaya.auth.getSession ? Pitaya.auth.getSession() : null;
       const candidateName = session ? session.name : Pitaya.demo.profile.name;
-      const skillOptions = FEATURED_SKILLS.map((id) => PitayaData.getCompetency(id))
+      const skillOptions = [...new Set([...FEATURED_SKILLS, ...completedIds, ...Pitaya.demo.demonstrated()])].map((id) => PitayaData.getCompetency(id))
         .filter(Boolean)
         .map((comp) => ({
           key: comp.id,
@@ -165,14 +160,14 @@ Pitaya.page({
         }));
 
       const uniqueProficiencies = resume
-        ? [...new Set([...(resume.demonstratedSkills || []), ...(resume.atsKeywords || [])])]
+        ? [...new Set([...(resume.demonstratedSkills || []), ])]
         : [];
 
       const u = metrics && metrics.measuredUsage;
       const metricsLine = u
         ? t(
-            `Chamadas reais à IA: ${u.providerCalls} (sucesso: ${u.successes}, falhas: ${u.failures}, cache: ${u.cacheHits}) · Tokens reais: ${u.totalTokens} · Limite diário demo: ${metrics.limits.demoDailyCalls}/dia · Custo free-tier: US$ 0.`,
-            `Live AI calls: ${u.providerCalls} (success: ${u.successes}, failures: ${u.failures}, cache hits: ${u.cacheHits}) · Real tokens: ${u.totalTokens} · Demo daily cap: ${metrics.limits.demoDailyCalls}/day · Free-tier cost: US$ 0.`,
+            `Chamadas reais à IA: ${u.providerCalls} (sucesso: ${u.successes}, falhas: ${u.failures}, cache: ${u.cacheHits}) · Tokens reais: ${u.totalTokens} · Limite diário demo: ${metrics.limits.demoDailyCalls}/dia.`,
+            `Live AI calls: ${u.providerCalls} (success: ${u.successes}, failures: ${u.failures}, cache hits: ${u.cacheHits}) · Real tokens: ${u.totalTokens} · Demo daily cap: ${metrics.limits.demoDailyCalls}/day.`,
           )
         : t(
             "Inicie o servidor local para ver o consumo real de chamadas e tokens em tempo real.",
@@ -182,12 +177,16 @@ Pitaya.page({
       const currentJob = activeJob();
       const jobReqPreview = currentJob
         ? t(
-            `Requisitos desta vaga usados no ATS: ${[...currentJob.requiredSkills, ...currentJob.preferredSkills].join(" · ")}`,
-            `Vacancy requirements matched for ATS: ${[...currentJob.requiredSkills, ...currentJob.preferredSkills].join(" · ")}`,
+            `Requisitos desta vaga usados no ATS: ${[...currentJob.requiredSkills, ...(currentJob.preferredSkills || [])].join(" · ")}`,
+            `Vacancy requirements matched for ATS: ${[...currentJob.requiredSkills, ...(currentJob.preferredSkills || [])].join(" · ")}`,
           )
         : "";
 
       return {
+        jobOptions: jobs.map(job => ({
+          key: job.id, id: job.id,
+          label: PitayaData.jobForLanguage(job, prefs.language).title + " — " + job.company,
+        })),
         selectedJobId,
         setSelectedJob: (event) => {
           selectedJobId = event.target.value;
