@@ -5,7 +5,6 @@
   const { t } = P;
   const template = `
     <div class="min-h-screen bg-background">
-      <div class="border-b bg-secondary px-4 py-2 text-center text-sm font-semibold text-primary" data-en="DEMO · Explore, learn and try it out. No personal data needed.">DEMONSTRAÇÃO · Explore, aprenda e experimente. Nenhum dado pessoal é necessário.</div>
       <aside class="fixed inset-y-0 left-0 z-40 hidden w-72 flex-col border-r bg-card p-6 lg:flex">
         <a aria-label="Pitaya — Início" data-en-aria-label="Pitaya — Home" href="inicio.html">
           <span class="inline-flex items-center gap-3 text-primary">
@@ -30,10 +29,8 @@
               <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="../img/pitaya-logo.png" width="48" height="48">
             </span>
           </a>
-          <p class="hidden text-sm text-muted-foreground lg:block" data-en="Local session · No personal data sent to external servers.">Sessão local · Nenhum dado pessoal enviado a servidores externos.</p>
           <div class="flex items-center gap-2">
             <span data-if="connectedName" class="inline-flex items-center gap-2 rounded-2xl bg-secondary px-4 py-2 text-sm font-semibold text-primary"><svg data-icon="user" class="size-4"></svg><span data-text="connectedName"></span></span>
-            <button class="button-secondary !min-h-11 !px-3" type="button" aria-label="Aumentar texto" data-en-aria-label="Increase text" data-bind="onclick:increaseText"><svg data-icon="plus" class="size-4"></svg>A</button>
             <button class="button-secondary !min-h-11 !px-4" type="button" data-bind="onclick:toggleLanguage" data-text="otherLanguage"></button>
             <button class="button-secondary !min-h-11 !px-3 text-sm" type="button" data-bind="onclick:signOut"><svg data-icon="log-out" class="size-4"></svg><span data-en="Sign out">Sair</span></button>
           </div>
@@ -69,7 +66,7 @@
       name: displayName,
       connectedName: displayName,
       role: session
-        ? t("Sessão local ativa (LGPD)", "Active local session (LGPD)")
+        ? t("Meu espaço", "My space")
         : t(P.demo.profile.role, P.demo.profile.roleEn),
       nav: nav.map((item) => ({
         key: item.url,

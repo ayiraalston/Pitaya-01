@@ -4,7 +4,7 @@ Pitaya.page({
     let area = demo.area;
     const jobLocation = Pitaya.jobLocation(() => ctx.update());
     return () => {
-      const jobs = PitayaData.matchOpportunities(demo.demonstrated(), Pitaya.prefs.language, undefined,
+      const jobs = PitayaData.matchOpportunities(demo.jobSkills(), Pitaya.prefs.language, undefined,
         { area, city: jobLocation.city });
       return {
         agentUrl: Pitaya.url("agente.html", { area }),
@@ -17,8 +17,8 @@ Pitaya.page({
           searchUrl: job.applicationUrl,
           description: job.description,
           deadline: t("Inscrições até ", "Apply by ") + job.expiresAt,
-          reason: t(`${job.matchedCompetencies.length} de ${job.skillCount} competências demonstradas`,
-                `${job.matchedCompetencies.length} of ${job.skillCount} skills demonstrated`),
+          reason: t(`${job.matchedCompetencies.length} de ${job.skillCount} competências praticadas ou demonstradas`,
+                `${job.matchedCompetencies.length} of ${job.skillCount} skills practiced or demonstrated`),
           matched: job.matchedCompetencies.join(" · ") || t("Nenhuma confirmada ainda", "None confirmed yet"),
           toDevelop: job.developmentSkills.join(" · ") || t("Todas demonstradas", "All demonstrated"),
         })),

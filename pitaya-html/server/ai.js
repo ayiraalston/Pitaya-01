@@ -222,82 +222,42 @@ async function generatePracticeQuestion(
   const area = EXPERIENCE_LABELS[experienceArea] || EXPERIENCE_LABELS.finance;
   const isPt = language !== "en";
 
-  const fallback = {
-    scenario: isPt
-      ? `No dia a dia de ${area.pt}, você precisa aplicar "${competency.name.pt}" com segurança.`
-      : `In daily ${area.en}, you need to apply "${competency.name.en}" safely.`,
-    prompt: isPt
-      ? `Qual ação melhor atende ao objetivo: ${competency.objective.pt}`
-      : `Which action best meets the objective: ${competency.objective.en}`,
-    options: isPt
-      ? [
-          { id: "A", label: "Seguir o procedimento revisado e conferir o resultado antes de concluir" },
-          { id: "B", label: "Pular a conferência para terminar mais rápido" },
-          { id: "C", label: "Compartilhar dados internos sem verificar" },
-          { id: "D", label: "Ainda não sei" },
-        ]
-      : [
-          { id: "A", label: "Follow the reviewed step and check the result before finishing" },
-          { id: "B", label: "Skip checking to finish faster" },
-          { id: "C", label: "Share internal data without verifying" },
-          { id: "D", label: "I don't know yet" },
-        ],
-    correctOption: "A",
-    explanation: isPt
-      ? `Revisar cada passo garante precisão em ${competency.name.pt}. (Exercício revisado de demonstração.)`
-      : `Checking each step ensures accuracy in ${competency.name.en}. (Reviewed demo exercise.)`,
+  // The model adapts the setting. Only the catalog supplies the task and answer key.
+  const { diagnosticQuestions } = require("./content.js");
+  const { isCorrectAnswer } = require("./grading.js");
+  const { randomInt } = require("node:crypto");
+  const items = diagnosticQuestions.filter(q => q.competencyId === competency.id && q.id.includes("-Q"));
+  const task = items[randomInt(items.length)];
+  const lang = isPt ? "pt" : "en";
+  const optionsList = task.options.filter(o => o.id !== "D");
+  for (let i = optionsList.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [optionsList[i], optionsList[j]] = [optionsList[j], optionsList[i]];
+  }
+  const practice = {
+    scenario: task.context?.[lang] || "",
+    prompt: task.prompt[lang],
+    options: optionsList.map((o, i) => ({ id: "ABC"[i], label: o.label[lang] })),
+    correctOption: "ABC"[optionsList.findIndex(o => isCorrectAnswer(task.id, o.id))],
+    explanation: task.explanation[lang],
     aiGenerated: false,
     model,
   };
-
+  practice.options.push({ id: "D", label: isPt ? "Ainda não sei" : "I don’t know yet" });
   try {
     const result = await generateStructured({
-      feature: "generateDemoPracticeQuestion",
-      actorKey,
-      aiEnabledOverride: options.aiEnabledOverride,
-      instructions: `${educatorInstructions} Create ONE original, practical multiple-choice study question (for practice only, never for credential grading) grounded in the supplied competency and realistic sample workplace context from ${area[isPt ? "pt" : "en"]}. Keep the prompt under 25 words and plain reading level. Provide exactly 3 options (A, B, C) with one clearly correct answer; option D will be added by the server as "Ainda não sei" / "I don't know yet". Never mention age or personal data.`,
-      input: `Language: ${isPt ? "Brazilian Portuguese" : "English"}. Competency: ${competency.id} — ${competency.name[isPt ? "pt" : "en"]}. Objective: ${competency.objective[isPt ? "pt" : "en"]}. Return JSON with scenario, prompt, optionA, optionB, optionC, correctOption (A, B, or C), and explanation.`,
-      schema: {
-        type: "object",
-        properties: {
-          scenario: { type: "string" },
-          prompt: { type: "string" },
-          optionA: { type: "string" },
-          optionB: { type: "string" },
-          optionC: { type: "string" },
-          correctOption: { type: "string", enum: ["A", "B", "C"] },
-          explanation: { type: "string" },
-        },
-        required: [
-          "scenario",
-          "prompt",
-          "optionA",
-          "optionB",
-          "optionC",
-          "correctOption",
-          "explanation",
-        ],
-        additionalProperties: false,
-      },
-      maxTokens: 700,
+      feature: "generateDemoPracticeQuestion", actorKey, aiEnabledOverride: options.aiEnabledOverride,
+      instructions: "Write one brief workplace introduction connecting the learner's prior field to this practice task. Use a concrete familiar responsibility. Do not repeat the task, add numbers, change its facts, suggest an answer, or claim personal history. Return only the introduction.",
+      input: JSON.stringify({ language: isPt ? "Brazilian Portuguese" : "English", field: area[lang],
+        skill: competency.name[lang], situation: practice.scenario, task: practice.prompt }),
+      schema: { type: "object", properties: { introduction: { type: "string" } },
+        required: ["introduction"], additionalProperties: false },
+      maxTokens: 300,
     });
-    return {
-      scenario: result.scenario,
-      prompt: result.prompt,
-      options: [
-        { id: "A", label: result.optionA },
-        { id: "B", label: result.optionB },
-        { id: "C", label: result.optionC },
-        { id: "D", label: isPt ? "Ainda não sei" : "I don't know yet" },
-      ],
-      correctOption: result.correctOption,
-      explanation: result.explanation,
-      aiGenerated: true,
-      model,
-    };
+    return { ...practice, scenario: [result.introduction, practice.scenario].filter(Boolean).join(" "), aiGenerated: true };
   } catch (error) {
-    console.error("Pitaya practice question fallback:", error.message);
-    return fallback;
+    return { ...practice, reason: error.code === "ai_disabled" ? "disabled"
+      : error.code === "missing_api_key" ? "unconfigured" : "unavailable" };
   }
 }
 

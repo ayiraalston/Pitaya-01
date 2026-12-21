@@ -22,7 +22,7 @@ Pitaya.page({
     const paramJobId = Pitaya.param("vaga");
     let selectedJobId =
       jobs.some(j => j.id === paramJobId) ? paramJobId : (jobs.find(j => j.area === Pitaya.demo.area)?.id || jobs[0]?.id || "custom");
-    let experienceArea = Pitaya.demo.area || "finance";
+    let experienceArea = Pitaya.demo.experienceArea;
     let targetRole = "";
     let city = "São Paulo/SP, Brasil";
     let customJobDesc = "";

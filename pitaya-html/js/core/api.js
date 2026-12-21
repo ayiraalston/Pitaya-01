@@ -61,20 +61,8 @@
         consentAt: new Date().toISOString(),
       };
       localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      if (!localStorage.getItem(DEMO_KEY)) {
-        localStorage.setItem(
-          DEMO_KEY,
-          JSON.stringify({
-            profileId: "finance",
-            completed: [
-              "lesson-eml-forward",
-              "lesson-xls-sum",
-              "lesson-xls-filter",
-              "lesson-wpp-replies",
-            ],
-          }),
-        );
-      }
+      // A new local session never inherits another learner's progress.
+      localStorage.setItem(DEMO_KEY, JSON.stringify({ profileId: "learner", version: 2 }));
       return session;
     },
 

@@ -27,7 +27,7 @@ Pitaya.page({
         event.preventDefault();
         if (!ready()) return;
         auth.signInLocal(name.trim());
-        auth.enter();
+        Pitaya.go("demo/questionario.html");
       },
     });
   },
