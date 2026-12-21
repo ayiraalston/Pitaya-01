@@ -3,6 +3,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const ai = require("../ai.js");
+const aiPrivacy = require("../ai-privacy.js");
 const check = require("../check.js");
 const { questionnaireQuestions } = require("../content.js");
 const { accountFunctions } = require("../api.js");
@@ -101,3 +102,27 @@ for (const [name, input] of [
     for (const id of ["q2", "q9", "q12", "q13", "q14"]) assert.ok(!sent.includes(`"${id}"`), id);
     assert.ok(!sent.includes("perus"), "location");
   });
+
+test("companion PII redaction strips email, CPF, phone, address, name and age mentions", () => {
+  const { input, redactedTypes } = aiPrivacy.sanitizeCompanionInput({
+    message:
+      "Meu nome é Maria Silva, tenho 64 anos, moro na Rua das Flores, 120 CEP 05204-000, CPF 123.456.789-00, tel (11) 98765-4321, email maria@example.com. Como abro Aprender?",
+    pageContext: "/inicio",
+    language: "pt",
+  });
+  assert.ok(!input.message.includes("Maria Silva"));
+  assert.ok(!input.message.includes("64 anos"));
+  assert.ok(!input.message.includes("123.456.789-00"));
+  assert.ok(!input.message.includes("98765-4321"));
+  assert.ok(!input.message.includes("maria@example.com"));
+  assert.ok(input.message.includes("Aprender"));
+  for (const kind of ["email", "cpf", "phone", "address", "name", "age"])
+    assert.ok(redactedTypes.includes(kind), kind);
+});
+
+test("payload safety guard blocks leaked email, CPF, location q13 or ageRange keys", () => {
+  assert.equal(aiPrivacy.checkPayloadSafety('{"ageRange":"60-69"}').ok, false);
+  assert.equal(aiPrivacy.checkPayloadSafety('{"q13":["perus"]}').ok, false);
+  assert.equal(aiPrivacy.checkPayloadSafety("contact maria@example.com").ok, false);
+  assert.equal(aiPrivacy.checkPayloadSafety('{"pathway":"finance"}').ok, true);
+});

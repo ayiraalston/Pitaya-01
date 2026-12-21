@@ -12,7 +12,9 @@ Pitaya.page({
         changeArea(event) { area = event.target.value; ctx.update(); },
         jobs: jobs.map(job => ({
           key: job.id, title: job.title, company: job.company, location: job.location,
-          mode: job.workMode, searchUrl: job.applicationUrl,
+          mode: job.workMode,
+          cvUrl: Pitaya.url("passaporte.html", { vaga: job.id }),
+          searchUrl: job.applicationUrl,
           description: job.description,
           deadline: t("Inscrições até ", "Apply by ") + job.expiresAt,
           reason: t(`${job.matchedCompetencies.length} de ${job.skillCount} competências demonstradas`,

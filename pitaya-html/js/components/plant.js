@@ -16,13 +16,13 @@
       </g>
       <path data-if="grown" d="M90 134C88 105 91 74 91 45" stroke="var(--leaf-dark)" stroke-width="7" stroke-linecap="round"></path>
       <path data-if="grown" d="M89 108C60 109 48 95 51 77c24-2 38 9 38 31ZM91 84c27 0 40-14 39-32-24-3-38 8-39 32Z" fill="var(--leaf)"></path>
-      <div data-if="grown" class="contents">
+      <g data-if="grown">
         <path data-if="leafy" d="M90 66C66 62 58 47 63 31c21 3 31 15 27 35Z" fill="var(--leaf)"></path>
-      </div>
-      <div data-if="grown" class="contents">
+      </g>
+      <g data-if="grown">
         <path data-if="bud" d="M92 45c-12-12-8-27 3-31 13 8 13 21-3 31Z" fill="var(--pitaya)"></path>
-      </div>
-      <div data-if="grown" class="contents">
+      </g>
+      <g data-if="grown">
         <g data-if="blooming" transform="translate(92 30)">
           <g data-if="flower" fill="var(--cream)" stroke="var(--border)">
             <ellipse rx="10" ry="25" transform="rotate(0) translate(0 -13)"></ellipse>
@@ -42,7 +42,7 @@
           </g>
           <circle data-if="flower" r="8" fill="var(--pitaya-soft)"></circle>
         </g>
-      </div>
+      </g>
     </svg>`,
     data: ({ stage = 2, label }) => {
       const level = Math.max(0, Math.min(5, Number(stage)));

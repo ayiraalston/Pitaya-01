@@ -32,6 +32,30 @@
     /* Start again when the saved state cannot be read. */
   }
 
+  function sessionName() {
+    try {
+      const session = JSON.parse(localStorage.getItem("pitaya:session") || "null");
+      return session && typeof session.name === "string" && session.name.trim()
+        ? session.name.trim()
+        : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function withSessionName(profile) {
+    if (!profile) return null;
+    const customName = sessionName();
+    return customName ? { ...profile, name: customName } : profile;
+  }
+
+  const DEFAULT_COMPLETED = [
+    "lesson-eml-forward",
+    "lesson-xls-sum",
+    "lesson-xls-filter",
+    "lesson-wpp-replies",
+  ];
+
   const defaults = () => ({
     q1: ["return"], q4: ["admin", "finance"], q5: ["finance-assistant"],
     q6: ["excel", "email"], q7: ["excel"], q11: ["combined"],
@@ -44,13 +68,13 @@
       demo.responses = {};
       demo.save();
     },
-    profile: demoProfiles.find((item) => item.id === saved.profileId) || null,
+    profile: withSessionName(demoProfiles.find((item) => item.id === saved.profileId) || null),
     completed: saved.completed || [],
     practiceProgress: saved.practiceProgress || {},
     toLearn: saved.toLearn || [], // Skills added from the job agent.
 
     start(profile) {
-      demo.profile = profile;
+      demo.profile = withSessionName(profile);
       demo.completed = [];
       demo.practiceProgress = {};
       demo.toLearn = [];

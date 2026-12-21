@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-en="Sign in | Pitaya">Entrar | Pitaya</title>
-    <meta name="description" content="Acesse seu jardim de aprendizagem Pitaya." data-en-content="Access your Pitaya learning garden.">
+    <meta name="description" content="Acesse o Pitaya sem senha, com confirmação simples pelo celular e privacidade LGPD." data-en-content="Access Pitaya without passwords, with simple phone confirmation and LGPD privacy.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Entrar | Pitaya">
-    <meta property="og:description" content="Acesse seu jardim de aprendizagem Pitaya.">
+    <meta property="og:description" content="Acesse o Pitaya sem senha, com confirmação simples pelo celular e privacidade LGPD.">
     <meta property="og:type" content="website">
     <link rel="icon" href="img/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,35 +32,60 @@
           </div>
           <div class="card-botanical p-6 sm:p-9">
             <a class="mb-6 inline-flex min-h-12 items-center gap-2 font-semibold text-primary" href="index.html"><svg data-icon="arrow-left" class="size-5"></svg><span data-en="Back home">Voltar ao início</span></a>
-            <p class="text-sm font-bold uppercase tracking-widest text-pitaya" data-en="Good to see you">Que bom ver você</p>
+            <p class="text-sm font-bold uppercase tracking-widest text-pitaya" data-text="stepLabel"></p>
             <h1 class="mt-2 text-4xl text-primary" data-en="Sign in to Pitaya">Entre no Pitaya</h1>
-            <p class="mt-3 text-muted-foreground" data-en="Your learning garden is waiting for you.">Seu jardim de aprendizagem está esperando por você.</p>
-            <form class="mt-7 space-y-4" data-bind="onsubmit:submit">
+            <p class="mt-3 text-muted-foreground" data-en="No password needed. Confirm with a simple 4-digit code on your phone—at your own pace, with no rush.">Sem precisar de senha. Confirme com um código simples de 4 números no celular — no seu ritmo, sem pressa.</p>
+
+            <!-- Step 1: Name + Mobile number + LGPD consent -->
+            <form data-if="isStep1" id="local-login-form" class="mt-7 space-y-4" data-bind="onsubmit:requestCode">
               <div>
-                <label class="mb-2 block font-semibold" for="email">E-mail</label>
-                <input id="email" class="min-h-14 w-full rounded-2xl border bg-background px-4" type="email" required autocomplete="email">
+                <label class="mb-2 block font-semibold" for="learner-name" data-en="Your name">Seu nome</label>
+                <input id="learner-name" class="min-h-14 w-full rounded-2xl border bg-background px-4" type="text" required minlength="2" maxlength="60" autocomplete="given-name" placeholder="Ex.: Marlene" data-bind="value:name oninput:setName">
               </div>
+
               <div>
-                <label class="mb-2 block font-semibold" for="password" data-en="Password">Senha</label>
-                <input id="password" class="min-h-14 w-full rounded-2xl border bg-background px-4" type="password" required minlength="6" autocomplete="current-password">
+                <label class="mb-2 block font-semibold" for="learner-phone" data-en="Mobile / WhatsApp number">Número do celular (WhatsApp ou SMS)</label>
+                <input id="learner-phone" class="min-h-14 w-full rounded-2xl border bg-background px-4" type="tel" inputmode="tel" required autocomplete="tel" placeholder="(11) 99999-9999" data-bind="value:phone oninput:setPhone">
+                <p class="mt-2 text-xs text-muted-foreground" data-en="Used only to confirm your 4-digit code now. It is discarded right after and never sent to external servers.">Usado só para gerar seu código de 4 números agora. É descartado logo depois e nunca enviado a servidores externos.</p>
               </div>
-              <p data-if="message" class="rounded-xl bg-secondary p-3 text-sm text-primary" role="alert" data-text="message"></p>
-              <button class="button-main w-full" type="submit" data-bind="disabled:busy" data-text="submitLabel"></button>
+
+              <label class="flex min-h-12 items-start gap-3 rounded-xl border bg-background p-3 text-sm">
+                <input id="lgpd-consent" class="mt-0.5 size-5 shrink-0" type="checkbox" data-bind="checked:consent onchange:setConsent">
+                <span data-en="I consent to start this local session (LGPD). I understand that no personal data is sent to external servers and I can erase everything anytime by clicking Sign out.">Concordo em iniciar esta sessão local (LGPD). Entendo que nenhum dado pessoal é enviado a servidores externos e que posso apagar tudo a qualquer momento clicando em Sair.</span>
+              </label>
+
+              <p data-if="errorMessage" class="rounded-xl border bg-secondary p-3 text-sm font-semibold text-pitaya" role="alert" data-text="errorMessage"></p>
+
+              <button class="button-main w-full" type="submit" data-bind="disabled:cannotRequestCode" data-text="requestCodeLabel"></button>
             </form>
-            <button class="mt-3 min-h-12 w-full text-center font-semibold text-primary underline" type="button" data-bind="onclick:resetPassword" data-en="Forgot my password">Esqueci minha senha</button>
-            <div class="my-5 flex items-center gap-3 text-sm text-muted-foreground"><span class="h-px flex-1 bg-border"></span><span data-en="or continue with">ou continue com</span><span class="h-px flex-1 bg-border"></span></div>
-            <div class="grid gap-3 sm:grid-cols-2">
-              <button class="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-[#747775] bg-white px-4 text-sm font-medium text-[#1F1F1F]" type="button" data-bind="disabled:busy onclick:signInWithGoogle"><svg class="size-[18px]" aria-hidden="true" viewbox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"></path><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"></path><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"></path><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"></path></svg><span data-en="Continue with Google">Continuar com Google</span></button>
-              <button class="button-secondary !min-h-13 text-sm" type="button" data-bind="disabled:busy onclick:signInWithLovable"><svg data-icon="heart" class="size-[18px]"></svg><span data-en="Continue with Lovable">Continuar com Lovable</span></button>
+
+            <!-- Step 2: Accessible 4-digit phone verification -->
+            <form data-if="isStep2" id="code-verify-form" class="mt-7 space-y-4" data-bind="onsubmit:verifyCode">
+              <p class="rounded-xl bg-secondary p-3 text-sm font-semibold text-primary" role="status" data-text="sentToText"></p>
+
+              <div>
+                <label class="mb-2 block font-semibold" for="phone-code" data-en="Enter the 4-digit code">Digite os 4 números do código</label>
+                <input id="phone-code" class="min-h-14 w-full rounded-2xl border bg-background px-4 text-center font-display text-3xl tracking-widest" type="text" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="0000" data-bind="value:enteredCode oninput:setEnteredCode">
+              </div>
+
+              <p data-if="errorMessage" class="rounded-xl border bg-secondary p-3 text-sm font-semibold text-pitaya" role="alert" data-text="errorMessage"></p>
+
+              <button class="button-main w-full" type="submit" data-bind="disabled:cannotVerify" data-text="verifyLabel"></button>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <button class="button-secondary !min-h-13 text-sm" type="button" data-bind="onclick:resendCode" data-en="Resend code">Reenviar código</button>
+                <button class="button-secondary !min-h-13 text-sm" type="button" data-bind="onclick:backToStep1" data-en="Change phone number">Trocar número</button>
+              </div>
+            </form>
+
+            <div class="mt-6 rounded-2xl border bg-background p-3 text-xs text-muted-foreground">
+              <p class="flex items-start gap-2 font-semibold text-primary"><svg data-icon="shield-check" class="mt-0.5 size-4 shrink-0"></svg><span data-en="Privacy by design (LGPD)">Privacidade desde a origem (LGPD)</span></p>
+              <p class="mt-2" data-en="We never request passwords, emails, CPF, addresses or facial recognition. Your phone number is discarded immediately after confirmation, and age never affects pathways or job ranking.">Nunca pedimos senha, e-mail, CPF, endereço ou reconhecimento facial. Seu número de celular é descartado logo após a confirmação, e a idade nunca define trilha ou ordem de vagas.</p>
             </div>
-            <p class="mt-6 text-center text-sm"><span data-en="New to Pitaya?">Ainda não tem conta?</span> <a class="ml-1 font-bold text-primary underline" href="cadastro.html" data-en="Create account">Criar conta</a></p>
-            <p class="mt-5 flex items-start gap-2 text-xs text-muted-foreground"><svg data-icon="shield-check" class="mt-0.5 size-4 shrink-0"></svg><span data-en="Age never determines difficulty, eligibility or job ranking.">A idade nunca define dificuldade, elegibilidade ou ranking de vagas.</span></p>
           </div>
         </div>
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/config.js"></script>
     <script src="js/core/app.js" data-root=""></script>
     <script src="js/core/icons.js"></script>

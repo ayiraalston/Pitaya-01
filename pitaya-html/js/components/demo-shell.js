@@ -20,7 +20,8 @@
         <nav class="mt-8 flex-1 space-y-2">
           <a data-each="nav" class="flex min-h-13 w-full items-center gap-3 rounded-2xl px-4 text-left font-semibold" data-class="active ? bg-secondary text-primary : hover:bg-muted" data-bind="href:url"><svg data-bind="data-icon:icon" data-icon="leaf" class="size-5"></svg><span data-text="label"></span></a>
         </nav>
-        <a class="flex min-h-12 items-center gap-2 font-semibold text-primary" href="../index.html"><svg data-icon="arrow-left" class="size-5"></svg><span data-en="Exit demo">Sair da demonstração</span></a>
+        <a class="mb-4 flex min-h-13 items-center gap-3 rounded-2xl bg-secondary px-4 font-semibold text-primary" href="passaporte.html"><svg data-icon="award" class="size-5"></svg><span data-en="ATS Résumé &amp; AI">Currículo ATS e IA</span></a>
+        <button class="flex min-h-12 items-center gap-2 font-semibold text-primary" type="button" data-bind="onclick:signOut"><svg data-icon="log-out" class="size-5"></svg><span data-en="Sign out">Sair</span></button>
       </aside>
       <div class="lg:pl-72">
         <header class="sticky top-0 z-30 flex min-h-20 items-center justify-between border-b bg-background/95 px-4 backdrop-blur sm:px-8">
@@ -29,10 +30,12 @@
               <img class="size-12 shrink-0 object-contain" alt="Pitaya" src="../img/pitaya-logo.png" width="48" height="48">
             </span>
           </a>
-          <p class="hidden text-sm text-muted-foreground lg:block" data-en="Locally curated demo content; Pitaya accounts use AI personalization.">Conteúdo curado localmente nesta demonstração; contas Pitaya usam personalização por IA.</p>
-          <div class="flex gap-2">
+          <p class="hidden text-sm text-muted-foreground lg:block" data-en="Local session · No personal data sent to external servers.">Sessão local · Nenhum dado pessoal enviado a servidores externos.</p>
+          <div class="flex items-center gap-2">
+            <span data-if="connectedName" class="inline-flex items-center gap-2 rounded-2xl bg-secondary px-4 py-2 text-sm font-semibold text-primary"><svg data-icon="user" class="size-4"></svg><span data-text="connectedName"></span></span>
             <button class="button-secondary !min-h-11 !px-3" type="button" aria-label="Aumentar texto" data-en-aria-label="Increase text" data-bind="onclick:increaseText"><svg data-icon="plus" class="size-4"></svg>A</button>
             <button class="button-secondary !min-h-11 !px-4" type="button" data-bind="onclick:toggleLanguage" data-text="otherLanguage"></button>
+            <button class="button-secondary !min-h-11 !px-3 text-sm" type="button" data-bind="onclick:signOut"><svg data-icon="log-out" class="size-4"></svg><span data-en="Sign out">Sair</span></button>
           </div>
         </header>
         <main data-outlet class="mx-auto max-w-7xl px-4 pb-32 pt-8 sm:px-8 lg:pb-16"></main>
@@ -58,19 +61,27 @@
   ];
   const page = location.pathname.split("/").pop();
 
-  const view = () => ({
-    ...companion(),
-    name: P.demo.profile.name,
-    role: t(P.demo.profile.role, P.demo.profile.roleEn),
-    nav: nav.map((item) => ({
-      key: item.url,
-      url: item.url,
-      icon: item.icon,
-      label: t(...item.name),
-      active: item.url === (page === "agente.html" ? "oportunidades.html" : page),
-    })),
-    pageContext: `Demonstração: ${page.replace(".html", "")}`,
-  });
+  const view = () => {
+    const session = P.auth && P.auth.getSession ? P.auth.getSession() : null;
+    const displayName = session ? session.name : P.demo.profile.name;
+    return {
+      ...companion(),
+      name: displayName,
+      connectedName: displayName,
+      role: session
+        ? t("Sessão local ativa (LGPD)", "Active local session (LGPD)")
+        : t(P.demo.profile.role, P.demo.profile.roleEn),
+      nav: nav.map((item) => ({
+        key: item.url,
+        url: item.url,
+        icon: item.icon,
+        label: t(...item.name),
+        active: item.url === (page === "agente.html" ? "oportunidades.html" : page),
+      })),
+      signOut: () => (P.auth ? P.auth.signOut() : P.go("../entrar.html")),
+      pageContext: `Demonstração: ${page.replace(".html", "")}`,
+    };
+  };
 
   let companionOpen = false;
   let shell;
