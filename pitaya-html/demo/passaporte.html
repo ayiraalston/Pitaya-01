@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title data-en="Digital Passport | Pitaya">Passaporte Digital | Pitaya</title>
-    <meta name="description" content="Suas microcredenciais Pitaya de conhecimento digital." data-en-content="Your Pitaya digital knowledge microcredentials.">
+    <title data-en="ATS-Ready Résumé | Pitaya">Currículo Pronto para ATS | Pitaya</title>
+    <meta name="description" content="Gere seu currículo pronto para ATS e sem idade com base nos seus aprendizados." data-en-content="Generate your ATS-ready age-blind résumé from your learned skills.">
     <meta property="og:site_name" content="Pitaya">
-    <meta property="og:title" content="Passaporte Digital | Pitaya">
-    <meta property="og:description" content="Suas microcredenciais Pitaya de conhecimento digital.">
+    <meta property="og:title" content="Currículo Pronto para ATS | Pitaya">
+    <meta property="og:description" content="Gere seu currículo pronto para ATS e sem idade com base nos seus aprendizados.">
     <meta property="og:type" content="website">
     <link rel="icon" href="../img/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,22 +19,133 @@
   <body>
     <p id="loading" class="page-loading" role="status">Carregando… / Loading…</p>
     <div id="page" hidden>
-      <div class="card-botanical mx-auto max-w-3xl p-8 text-center">
-        <svg class="mx-auto size-16" viewbox="0 0 48 48" role="img" aria-label="Pitaya">
-          <path d="M24 42C11 39 7 29 10 18c3-10 13-13 14-13s11 3 14 13c3 11-1 21-14 24Z" fill="var(--pitaya)"></path>
-          <path d="M13 12 8 5l9 4M35 12l5-7-9 4M24 6V1" fill="none" stroke="var(--leaf)" stroke-width="4" stroke-linecap="round"></path>
-          <path d="M24 34c-8-2-10-8-8-14 2-5 7-7 8-7s6 2 8 7c2 6 0 12-8 14Z" fill="var(--cream)"></path>
-          <g fill="var(--plum)">
-            <ellipse cx="21" cy="20" rx="1" ry="1.6"></ellipse>
-            <ellipse cx="27" cy="23" rx="1" ry="1.6"></ellipse>
-            <ellipse cx="21" cy="27" rx="1" ry="1.6"></ellipse>
-            <ellipse cx="26" cy="30" rx="1" ry="1.6"></ellipse>
-          </g>
-        </svg>
-        <svg data-icon="award" class="mx-auto mt-5 size-12 text-pitaya"></svg>
-        <h1 class="mt-4 text-4xl text-primary" data-en="Demo Digital Passport">Passaporte Digital de Demonstração</h1>
-        <p class="mt-4 text-muted-foreground" data-en="This passport exists only in this demo and has no public verification. Pitaya accounts issue real internal credentials on the server after 80% in independent assessment.">Este passaporte existe apenas nesta demonstração e não possui verificação pública. Em contas Pitaya, a emissão real é controlada pelo servidor após 80% na avaliação independente.</p>
-        <a class="button-main mt-6" href="inicio.html" data-en="Back to demo home">Voltar ao início da demonstração</a>
+      <div class="mx-auto max-w-3xl">
+        <section class="card-botanical no-print p-6 sm:px-8">
+          <p class="text-sm font-bold text-pitaya" data-en="ATS-ready · Anti-ageism by design">Pronto para ATS · Contra o etarismo por design</p>
+          <h1 class="mt-1 text-4xl text-primary" data-en="ATS-Ready Age-Blind Résumé">Currículo Pronto para ATS (sem Idade)</h1>
+          <p class="mt-3 text-muted-foreground" data-en="Built from your completed lessons and experience: clean single-column editorial layout and ATS keywords—without age, photo, birth date or graduation years.">Gerado com base nos seus aprendizados e experiência: layout editorial limpo em coluna única e palavras-chave para passar em sistemas ATS — sem idade, foto ou data de nascimento.</p>
+
+          <div class="mt-6 grid gap-3">
+            <div>
+              <label class="mb-2 block font-semibold" for="resume-job" data-en="Available vacancy to tailor your résumé">Vaga disponível para adaptar o currículo</label>
+              <select id="resume-job" class="min-h-12 w-full rounded-2xl border bg-background px-4" data-bind="value:selectedJobId onchange:setSelectedJob">
+                <option value="demo-finance-01" data-en="Finance Assistant — Comercial Horizonte (Perus, SP)">Auxiliar Financeiro — Comercial Horizonte (Perus, SP)</option>
+                <option value="demo-service-01" data-en="Chat Customer Service — Rede Bom Atendimento (São Paulo)">Atendente via Chat — Rede Bom Atendimento (São Paulo)</option>
+                <option value="demo-admin-01" data-en="Administrative Assistant — Instituto Crescer (Zona Norte, SP)">Auxiliar Administrativo — Instituto Crescer (Zona Norte, SP)</option>
+                <option value="custom" data-en="Another vacancy (fill in role and requirements)">Outra vaga (informar cargo e requisitos)</option>
+              </select>
+              <p data-if="jobReqPreview" class="mt-2 text-sm text-muted-foreground" data-text="jobReqPreview"></p>
+            </div>
+            <div>
+              <label class="mb-2 block font-semibold" for="resume-area" data-en="Prior work experience">Experiência profissional anterior</label>
+              <select id="resume-area" class="min-h-12 w-full rounded-2xl border bg-background px-4" data-bind="value:experienceArea onchange:setExperienceArea">
+                <option value="finance" data-en="Finance &amp; cashier">Finanças e caixa</option>
+                <option value="logistics" data-en="Inventory &amp; logistics">Estoque e logística</option>
+                <option value="retail" data-en="Retail &amp; sales">Comércio e vendas</option>
+                <option value="service" data-en="Customer service &amp; reception">Atendimento e recepção</option>
+                <option value="administrative" data-en="Administrative &amp; office">Administrativo e escritório</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-2 block font-semibold" for="resume-role" data-en="Target job role">Cargo da vaga</label>
+              <input id="resume-role" class="min-h-12 w-full rounded-2xl border bg-background px-4" type="text" maxlength="80" data-bind="value:targetRole oninput:setTargetRole" placeholder="Ex.: Auxiliar Financeiro">
+            </div>
+            <div data-if="isCustomJob">
+              <label class="mb-2 block font-semibold" for="resume-job-desc" data-en="Paste vacancy requirements (optional)">Cole os requisitos ou descrição da vaga (opcional)</label>
+              <textarea id="resume-job-desc" class="min-h-20 w-full rounded-2xl border bg-background p-4 text-sm" maxlength="600" data-bind="value:customJobDesc oninput:setCustomJobDesc" placeholder="Ex.: Excel intermediário, controle de notas, atendimento por e-mail e organização de planilhas."></textarea>
+            </div>
+            <div>
+              <label class="mb-2 block font-semibold" for="resume-city" data-en="City / Region (optional)">Cidade / Região (opcional)</label>
+              <input id="resume-city" class="min-h-12 w-full rounded-2xl border bg-background px-4" type="text" maxlength="60" data-bind="value:city oninput:setCity" placeholder="Ex.: São Paulo/SP, Brasil">
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <p class="mb-2 font-semibold" data-en="Competencies included from your learning garden:">Competências incluídas a partir do seu aprendizado:</p>
+            <div class="grid gap-2">
+              <label data-each="skillOptions" class="flex min-h-12 items-center gap-3 rounded-2xl border bg-background px-4 py-2 text-sm hover:bg-muted">
+                <input class="size-5 shrink-0" type="checkbox" data-bind="checked:checked onchange:toggle">
+                <span data-text="label"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button class="button-main" type="button" data-bind="disabled:busy onclick:generateResume" data-text="generateLabel"></button>
+            <button data-if="hasResume" class="button-secondary" type="button" data-bind="onclick:copyAtsText" data-text="copyLabel"></button>
+            <button data-if="hasResume" class="button-secondary" type="button" data-bind="onclick:downloadAtsTxt" data-en="Download .TXT (ATS)">Baixar .TXT (ATS)</button>
+            <button data-if="hasResume" class="button-secondary" type="button" data-bind="onclick:printResume" data-en="Save PDF (ATS)">Salvar PDF (ATS)</button>
+            <a class="button-secondary" href="inicio.html" data-en="Back to demo home">Voltar ao início</a>
+          </div>
+
+          <div data-if="hasResume" class="mt-5 rounded-2xl bg-secondary p-4 text-sm text-primary">
+            <strong data-en="ATS Compatibility Check:">Verificação de compatibilidade ATS:</strong>
+            <p class="mt-1" data-text="atsChecklist"></p>
+          </div>
+        </section>
+
+        <!-- Clean editorial ATS CV sheet (matches classic single-column ATS format) -->
+        <article data-if="hasResume" class="cv-sheet mt-6" aria-live="polite">
+          <div class="cv-header">
+            <div>
+              <h2 class="cv-name" data-text="candidateName"></h2>
+              <p class="cv-role" data-text="displayRole"></p>
+            </div>
+            <div class="cv-contact">
+              <p data-text="city"></p>
+              <p data-en="Age-blind ATS format · Pitaya">Currículo sem idade (ATS) · Pitaya</p>
+            </div>
+          </div>
+
+          <section class="cv-section">
+            <h3 class="cv-section-title" data-en="Professional Summary">Resumo Profissional</h3>
+            <p class="cv-summary" data-text="summary"></p>
+          </section>
+
+          <section class="cv-section">
+            <h3 class="cv-section-title" data-en="Professional Experience">Experiência Profissional</h3>
+            <div class="cv-entry">
+              <div class="cv-entry-head">
+                <div>
+                  <p class="cv-entry-org" data-text="experienceOrg"></p>
+                  <p class="cv-entry-role" data-text="displayRole"></p>
+                </div>
+                <p class="cv-entry-period" data-en="Consolidated practical experience">Experiência prática consolidada</p>
+              </div>
+              <ul class="cv-bullets">
+                <li data-each="transferableSkills" data-text="text"></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cv-section">
+            <h3 class="cv-section-title" data-en="Education &amp; Digital Qualifications">Formação e Qualificações</h3>
+            <div class="cv-entry">
+              <p class="cv-entry-org" data-en="Digital Workplace Competencies — Pitaya">Competências Digitais para o Trabalho — Pitaya</p>
+              <p class="cv-entry-role" data-text="trainingSubtitle"></p>
+            </div>
+          </section>
+
+          <section class="cv-section">
+            <h3 class="cv-section-title" data-en="Technical Proficiencies &amp; ATS Keywords">Proficiências Técnicas e Palavras-chave</h3>
+            <div>
+              <div data-each="proficiencyRows" class="cv-skill-row" data-text="text"></div>
+            </div>
+          </section>
+
+          <div class="cv-footer">
+            <span data-text="resumeBadge"></span>
+            <span data-en="Page 1 | 1">Página 1 | 1</span>
+          </div>
+        </article>
+
+        <section class="no-print mt-6 rounded-2xl border bg-card p-5 text-sm text-muted-foreground">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong class="text-primary" data-en="Live AI Transparency (this session)">Transparência da IA ao vivo (esta sessão)</strong>
+            <button class="button-secondary !min-h-11 !px-3 text-sm" type="button" data-bind="onclick:refreshMetrics" data-en="Refresh metrics">Atualizar métricas</button>
+          </div>
+          <p class="mt-3" data-text="metricsLine"></p>
+        </section>
       </div>
     </div>
 

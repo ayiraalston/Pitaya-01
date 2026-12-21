@@ -31,13 +31,40 @@
     /* Start again when the saved state cannot be read. */
   }
 
+  function sessionName() {
+    try {
+      const session = JSON.parse(localStorage.getItem("pitaya:session") || "null");
+      return session && typeof session.name === "string" && session.name.trim()
+        ? session.name.trim()
+        : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function withSessionName(profile) {
+    if (!profile) return null;
+    const customName = sessionName();
+    return customName ? { ...profile, name: customName } : profile;
+  }
+
+  const DEFAULT_COMPLETED = [
+    "lesson-eml-forward",
+    "lesson-xls-sum",
+    "lesson-xls-filter",
+    "lesson-wpp-replies",
+  ];
+
   const demo = (P.demo = {
-    profile: demoProfiles.find((item) => item.id === saved.profileId) || null,
-    completed: saved.completed || [],
+    profile: withSessionName(demoProfiles.find((item) => item.id === saved.profileId) || null),
+    completed:
+      Array.isArray(saved.completed) && saved.completed.length > 0
+        ? saved.completed
+        : [...DEFAULT_COMPLETED],
 
     start(profile) {
-      demo.profile = profile;
-      demo.completed = [];
+      demo.profile = withSessionName(profile);
+      demo.completed = [...DEFAULT_COMPLETED];
       demo.save();
     },
     complete(lessonId) {

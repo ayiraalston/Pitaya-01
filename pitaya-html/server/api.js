@@ -772,10 +772,67 @@ const askDemoCompanion = async (input) =>
     actorKey: "demo",
     aiEnabledOverride: input && input.noAi === true ? false : undefined,
   });
+
+const ALLOWED_AREAS = ["finance", "retail", "service", "administrative", "logistics"];
+
+async function generateDemoPracticeQuestion(input) {
+  const competency = content.getCompetency(check.text(input.competencyId, "competencyId", { max: 32 }));
+  if (!competency) throw check.invalid("competencyId");
+  const experienceArea = ALLOWED_AREAS.includes(input.experienceArea) ? input.experienceArea : "finance";
+  const language = check.oneOf(input.language || "pt", "language", ["pt", "en"]);
+  return ai.generatePracticeQuestion(
+    { competency, experienceArea, language },
+    { actorKey: "demo", aiEnabledOverride: input && input.noAi === true ? false : undefined },
+  );
+}
+
+async function generateDemoResume(input) {
+  const experienceArea = ALLOWED_AREAS.includes(input.experienceArea) ? input.experienceArea : "finance";
+  const targetRole = input.targetRole ? check.text(input.targetRole, "targetRole", { max: 80 }) : "";
+  const jobDescription = input.jobDescription
+    ? check.text(input.jobDescription, "jobDescription", { max: 600 })
+    : "";
+  const jobRequirements = Array.isArray(input.jobRequirements)
+    ? input.jobRequirements
+        .map((item) => String(item || "").trim().slice(0, 60))
+        .filter(Boolean)
+        .slice(0, 10)
+    : [];
+  const language = check.oneOf(input.language || "pt", "language", ["pt", "en"]);
+  const skillIds = Array.isArray(input.skillIds) ? input.skillIds.slice(0, 8) : [];
+  const demonstratedSkills = skillIds
+    .map((id) => content.getCompetency(String(id)))
+    .filter(Boolean)
+    .map((c) => c.name[language]);
+  return ai.generateAgeBlindResume(
+    { experienceArea, targetRole, jobRequirements, jobDescription, demonstratedSkills, language },
+    { actorKey: "demo", aiEnabledOverride: input && input.noAi === true ? false : undefined },
+  );
+}
+
+async function explainDemoSimpler(input) {
+  const topic = check.text(input.topic, "topic", { max: 120 });
+  const originalExplanation = check.text(input.originalExplanation, "originalExplanation", { max: 600 });
+  const experienceArea = ALLOWED_AREAS.includes(input.experienceArea) ? input.experienceArea : "finance";
+  const language = check.oneOf(input.language || "pt", "language", ["pt", "en"]);
+  return ai.explainSimpler(
+    { topic, originalExplanation, experienceArea, language },
+    { actorKey: "demo", aiEnabledOverride: input && input.noAi === true ? false : undefined },
+  );
+}
+
+const getDemoAiMetrics = async () => aiMetering.getAiUsageSummary();
 const getAiUsageSummary = async () => aiMetering.getAiUsageSummary();
 
 module.exports = {
-  publicFunctions: { verifyCredential, askDemoCompanion },
+  publicFunctions: {
+    verifyCredential,
+    askDemoCompanion,
+    generateDemoPracticeQuestion,
+    generateDemoResume,
+    explainDemoSimpler,
+    getDemoAiMetrics,
+  },
   accountFunctions: {
     ensureProfile,
     getBootstrap,

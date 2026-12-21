@@ -1,32 +1,33 @@
-// Account pages only: sign-in (Supabase Auth) and calls to the Pitaya server.
+// Local browser-only authentication (localStorage, zero Supabase/backend auth) + Pitaya server API helper.
 (function () {
   "use strict";
   const P = window.Pitaya;
   const config = window.PITAYA_CONFIG;
+  const SESSION_KEY = "pitaya:session";
+  const DEMO_KEY = "kare-demo-state";
 
   function offline(message) {
     return Object.assign(new Error(message), { code: "offline" });
   }
 
-  let client;
-  function supabase() {
-    if (client) return client;
-    if (!config.supabaseUrl || !config.supabaseKey)
-      throw offline("Fill in supabaseUrl and supabaseKey in js/config.js");
-    if (!window.supabase) throw offline("The Supabase library did not load");
-    client = window.supabase.createClient(config.supabaseUrl, config.supabaseKey);
-    return client;
+  function readSession() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed.name === "string" && parsed.name.trim() ? parsed : null;
+    } catch {
+      return null;
+    }
   }
 
-  async function token() {
-    const { data } = await supabase().auth.getSession();
-    return data.session ? data.session.access_token : "";
+  function loginPagePath() {
+    return location.pathname.includes("/demo/") ? "../entrar.html" : "entrar.html";
   }
 
-  /** Calls a function of server/api.js, for example Pitaya.api("saveJob", { jobId }). */
-  P.api = async function (name, data = {}, { anonymous = false } = {}) {
+  /** Calls a function of server/api.js, for example Pitaya.api("generateDemoResume", data, { anonymous: true }). */
+  P.api = async function (name, data = {}) {
     const headers = { "content-type": "application/json" };
-    if (!anonymous) headers.authorization = `Bearer ${await token()}`;
     let response;
     try {
       response = await fetch(`${config.apiUrl}/${name}`, {
@@ -45,34 +46,63 @@
   };
 
   P.auth = {
-    get client() {
-      return supabase().auth;
+    getSession: readSession,
+
+    /** Persists a local-only session in localStorage (no external server receives personal data). */
+    signInLocal(name, { phoneVerified = false } = {}) {
+      const cleanName = String(name || "").trim();
+      if (cleanName.length < 2) {
+        throw new Error(
+          P.t("Informe seu nome com pelo menos 2 letras.", "Please enter your name (at least 2 letters)."),
+        );
+      }
+      // Phone number is intentionally NOT stored after verification (LGPD data minimization).
+      const session = {
+        name: cleanName,
+        phoneVerified: Boolean(phoneVerified),
+        consentAt: new Date().toISOString(),
+      };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      if (!localStorage.getItem(DEMO_KEY)) {
+        localStorage.setItem(
+          DEMO_KEY,
+          JSON.stringify({
+            profileId: "finance",
+            completed: [
+              "lesson-eml-forward",
+              "lesson-xls-sum",
+              "lesson-xls-filter",
+              "lesson-wpp-replies",
+            ],
+          }),
+        );
+      }
+      return session;
     },
+
     async requireUser() {
-      const { data } = await supabase().auth.getUser();
-      if (data.user) return data.user;
-      location.replace("entrar.html");
+      const session = readSession();
+      if (session) return session;
+      location.replace(loginPagePath());
       return null;
     },
+
+    /** Clears all local session and progress data from the browser and returns to the entry screen. */
     async signOut() {
-      await supabase().auth.signOut();
-      location.replace("entrar.html");
+      try {
+        localStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(DEMO_KEY);
+        sessionStorage.clear();
+      } catch {
+        /* no-op */
+      }
+      location.replace(loginPagePath());
     },
-    /** Standard OAuth sign-in via Supabase (no third-party broker). */
-    async social(provider) {
-      const { error } = await supabase().auth.signInWithOAuth({
-        provider,
-        options: {
-          redirectTo: P.auth.pageUrl("confirmar-conta.html"),
-        },
-      });
-      if (error) throw error;
-    },
+
     pageUrl: (page) => new URL(page, location.href).href,
-    /** After signing in: continue learning, or start with the questionnaire. */
+
     async enter() {
-      const { profile } = await P.api("getBootstrap");
-      P.go(profile && profile.onboardingStep === "learning" ? "inicio.html" : "questionario.html");
+      P.go("demo/inicio.html");
     },
   };
 })();

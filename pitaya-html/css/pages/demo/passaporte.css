@@ -388,3 +388,117 @@
 }
 
 /* Add your own rules for this page below. They win over the classes above. */
+.cv-sheet {
+  background: #ffffff;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 8px);
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px -15px rgba(58, 17, 42, 0.14);
+}
+.cv-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.cv-name {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--primary);
+}
+.cv-role {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--pitaya);
+}
+.cv-contact {
+  text-align: right;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--pitaya);
+}
+.cv-summary {
+  margin-top: 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+.cv-section {
+  margin-top: 1.75rem;
+}
+.cv-section-title {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.4rem;
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+}
+.cv-entry {
+  margin-bottom: 1.25rem;
+}
+.cv-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.cv-entry-org {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--pitaya);
+}
+.cv-entry-role {
+  font-size: 0.9rem;
+  color: var(--primary);
+  margin-top: 0.125rem;
+}
+.cv-entry-period {
+  font-size: 0.85rem;
+  color: var(--pitaya);
+}
+.cv-bullets {
+  margin-top: 0.6rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+.cv-bullets li {
+  margin-bottom: 0.3rem;
+}
+.cv-skill-row {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+  color: var(--foreground);
+}
+.cv-footer {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--pitaya);
+}
+@media print {
+  aside, header, nav, .no-print, button.fixed {
+    display: none !important;
+  }
+  .lg\:pl-72 {
+    padding-left: 0 !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .cv-sheet {
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0.5rem;
+  }
+}

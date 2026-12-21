@@ -10,6 +10,7 @@ Pitaya.page({
         location: job.location,
         matched: job.matchedCompetencies.join(" · "),
         toDevelop: job.developmentSkills.join(" · "),
+        cvUrl: Pitaya.url("passaporte.html", { vaga: job.id }),
         searchUrl: job.applicationUrl,
       })),
   }),

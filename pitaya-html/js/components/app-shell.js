@@ -29,11 +29,13 @@
           </a>
           <div class="hidden text-sm text-muted-foreground lg:block" data-en="Learning at your pace, with no rush or comparison.">Aprendizado no seu ritmo, sem pressa e sem comparação.</div>
           <div class="flex items-center gap-2">
+            <span data-if="connectedName" class="inline-flex items-center gap-2 rounded-2xl bg-secondary px-4 py-2 text-sm font-semibold text-primary"><svg data-icon="user" class="size-4"></svg><span data-text="connectedName"></span></span>
             <button class="button-secondary !min-h-11 !px-3" type="button" aria-label="Aumentar tamanho do texto" data-en-aria-label="Increase text size" data-bind="onclick:increaseText">
               <svg data-icon="plus" class="size-4"></svg>
               <span class="font-display text-xl">A</span>
             </button>
             <button class="button-secondary !min-h-11 !px-4" type="button" aria-label="Mudar para inglês" data-en-aria-label="Switch to Portuguese" data-bind="onclick:toggleLanguage" data-text="otherLanguage"></button>
+            <button class="button-secondary !min-h-11 !px-3 text-sm" type="button" data-bind="onclick:signOut"><svg data-icon="log-out" class="size-4"></svg><span data-en="Sign out">Sair</span></button>
           </div>
         </header>
         <main id="main-content" data-outlet class="mx-auto max-w-7xl px-4 pb-32 pt-8 sm:px-8 lg:pb-16"></main>
@@ -64,19 +66,23 @@
   ];
   const page = location.pathname.split("/").pop();
 
-  const view = () => ({
-    ...companion(),
-    nav: nav.map((item) => ({
-      key: item.url,
-      url: item.url,
-      icon: item.icon,
-      label: t(...item.name),
-      active: item.url === page || item.pages.includes(page),
-    })),
-    signOut: () => P.auth.signOut(),
-    // The help guide recognizes assessments by this text and never gives hints there.
-    pageContext: `/${page.replace(".html", "")}`,
-  });
+  const view = () => {
+    const session = P.auth && P.auth.getSession ? P.auth.getSession() : null;
+    return {
+      ...companion(),
+      connectedName: session ? session.name : "",
+      nav: nav.map((item) => ({
+        key: item.url,
+        url: item.url,
+        icon: item.icon,
+        label: t(...item.name),
+        active: item.url === page || item.pages.includes(page),
+      })),
+      signOut: () => P.auth.signOut(),
+      // The help guide recognizes assessments by this text and never gives hints there.
+      pageContext: `/${page.replace(".html", "")}`,
+    };
+  };
 
   let companionOpen = false;
   let shell;
