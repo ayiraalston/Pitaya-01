@@ -732,6 +732,7 @@ module.exports = {
     getDemoAiMetrics,
   },
   accountFunctions: {
+    resumeDraft: require("./resume-draft.js").makeResumeDraft({ load: getBootstrap }),
     ensureProfile,
     getBootstrap,
     saveQuestionnaire,

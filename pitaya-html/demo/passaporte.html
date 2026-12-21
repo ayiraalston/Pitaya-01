@@ -29,9 +29,7 @@
             <div>
               <label class="mb-2 block font-semibold" for="resume-job" data-en="Available vacancy to tailor your résumé">Vaga disponível para adaptar o currículo</label>
               <select id="resume-job" class="min-h-12 w-full rounded-2xl border bg-background px-4" data-bind="value:selectedJobId onchange:setSelectedJob">
-                <option value="demo-finance-01" data-en="Finance Assistant — Comercial Horizonte (Perus, SP)">Auxiliar Financeiro — Comercial Horizonte (Perus, SP)</option>
-                <option value="demo-service-01" data-en="Chat Customer Service — Rede Bom Atendimento (São Paulo)">Atendente via Chat — Rede Bom Atendimento (São Paulo)</option>
-                <option value="demo-admin-01" data-en="Administrative Assistant — Instituto Crescer (Zona Norte, SP)">Auxiliar Administrativo — Instituto Crescer (Zona Norte, SP)</option>
+                <option data-each="jobOptions" data-bind="value:id" data-text="label"></option>
                 <option value="custom" data-en="Another vacancy (fill in role and requirements)">Outra vaga (informar cargo e requisitos)</option>
               </select>
               <p data-if="jobReqPreview" class="mt-2 text-sm text-muted-foreground" data-text="jobReqPreview"></p>
@@ -160,6 +158,7 @@
     <script src="../js/data/companion-help.js"></script>
     <script src="../js/components/companion.js"></script>
     <script src="../js/components/demo-state.js"></script>
+    <script src="../js/components/demo-course.js"></script>
     <script src="../js/components/demo-shell.js"></script>
     <script src="../js/pages/demo/passaporte.js"></script>
   </body>

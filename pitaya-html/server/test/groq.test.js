@@ -16,5 +16,5 @@ test("Groq uses a strict reviewed step schema and keeps provider errors private"
   assert.equal(format.strict, true);
   assert.deepEqual(format.schema, args.schema);
   assert.deepEqual(result, { step: "1" });
-  await assert.rejects(groqHint(args, "key", async () => ({ ok: false })), /Hint unavailable/);
+  await assert.rejects(groqHint(args, "key", async () => ({ ok: false })), /Groq unavailable/);
 });
