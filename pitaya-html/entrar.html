@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-en="Sign in | Pitaya">Entrar | Pitaya</title>
-    <meta name="description" content="Acesse o Pitaya sem senha, com confirmação simples pelo celular e privacidade LGPD." data-en-content="Access Pitaya without passwords, with simple phone confirmation and LGPD privacy.">
+    <meta name="description" content="Comece a usar o Pitaya com seu primeiro nome e consentimento." data-en-content="Get started with your first name and consent.">
     <meta property="og:site_name" content="Pitaya">
     <meta property="og:title" content="Entrar | Pitaya">
-    <meta property="og:description" content="Acesse o Pitaya sem senha, com confirmação simples pelo celular e privacidade LGPD.">
+    <meta property="og:description" content="Comece a usar o Pitaya com seu primeiro nome e consentimento.">
     <meta property="og:type" content="website">
     <link rel="icon" href="img/favicon.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,55 +32,32 @@
           </div>
           <div class="card-botanical p-6 sm:p-9">
             <a class="mb-6 inline-flex min-h-12 items-center gap-2 font-semibold text-primary" href="index.html"><svg data-icon="arrow-left" class="size-5"></svg><span data-en="Back home">Voltar ao início</span></a>
-            <p class="text-sm font-bold uppercase tracking-widest text-pitaya" data-text="stepLabel"></p>
-            <h1 class="mt-2 text-4xl text-primary" data-en="Sign in to Pitaya">Entre no Pitaya</h1>
-            <p class="mt-3 text-muted-foreground" data-en="No password needed. Confirm with a simple 4-digit code on your phone—at your own pace, with no rush.">Sem precisar de senha. Confirme com um código simples de 4 números no celular — no seu ritmo, sem pressa.</p>
+            <h1 class="mt-2 text-4xl text-primary" data-en="Welcome to Pitaya">Boas-vindas ao Pitaya</h1>
+            <p class="mt-3 text-muted-foreground" data-en="Enter your first name and check the consent box to start.">Digite seu primeiro nome e marque a caixa de consentimento para começar.</p>
 
-            <!-- Step 1: Name + Mobile number + LGPD consent -->
-            <form data-if="isStep1" id="local-login-form" class="mt-7 space-y-4" data-bind="onsubmit:requestCode">
+            <form id="local-login-form" class="mt-7 space-y-4" data-bind="onsubmit:start">
               <div>
-                <label class="mb-2 block font-semibold" for="learner-name" data-en="Your name">Seu nome</label>
+                <label class="mb-2 block font-semibold" for="learner-name" data-en="First name">Primeiro nome</label>
                 <input id="learner-name" class="min-h-14 w-full rounded-2xl border bg-background px-4" type="text" required minlength="2" maxlength="60" autocomplete="given-name" placeholder="Ex.: Marlene" data-bind="value:name oninput:setName">
               </div>
 
               <div>
-                <label class="mb-2 block font-semibold" for="learner-phone" data-en="Mobile / WhatsApp number">Número do celular (WhatsApp ou SMS)</label>
-                <input id="learner-phone" class="min-h-14 w-full rounded-2xl border bg-background px-4" type="tel" inputmode="tel" required autocomplete="tel" placeholder="(11) 99999-9999" data-bind="value:phone oninput:setPhone">
-                <p class="mt-2 text-xs text-muted-foreground" data-en="Used only to confirm your 4-digit code now. It is discarded right after and never sent to external servers.">Usado só para gerar seu código de 4 números agora. É descartado logo depois e nunca enviado a servidores externos.</p>
+                <label class="mb-2 block font-semibold" for="learner-phone" data-en="Mobile number (optional)">Celular (opcional)</label>
+                <input id="learner-phone" class="min-h-14 w-full rounded-2xl border bg-background px-4" type="tel" autocomplete="off" placeholder="(11) 99999-9999">
+                <p class="mt-2 text-sm text-muted-foreground" data-en="You can leave this blank. Pitaya won’t save or send this number.">Pode deixar em branco. O Pitaya não salva nem envia esse número.</p>
               </div>
 
               <label class="flex min-h-12 items-start gap-3 rounded-xl border bg-background p-3 text-sm">
-                <input id="lgpd-consent" class="mt-0.5 size-5 shrink-0" type="checkbox" data-bind="checked:consent onchange:setConsent">
-                <span data-en="I consent to start this local session (LGPD). I understand that no personal data is sent to external servers and I can erase everything anytime by clicking Sign out.">Concordo em iniciar esta sessão local (LGPD). Entendo que nenhum dado pessoal é enviado a servidores externos e que posso apagar tudo a qualquer momento clicando em Sair.</span>
+                <input id="lgpd-consent" class="mt-0.5 size-5 shrink-0" type="checkbox" required data-bind="checked:consent onchange:setConsent">
+                <span data-en="I agree to store my name and progress in this browser (LGPD). Signing out clears this session and its progress.">Concordo em salvar meu nome e progresso neste navegador (LGPD). Ao sair, apago esta sessão e seu progresso.</span>
               </label>
 
-              <p data-if="errorMessage" class="rounded-xl border bg-secondary p-3 text-sm font-semibold text-pitaya" role="alert" data-text="errorMessage"></p>
-
-              <button class="button-main w-full" type="submit" data-bind="disabled:cannotRequestCode" data-text="requestCodeLabel"></button>
-            </form>
-
-            <!-- Step 2: Accessible 4-digit phone verification -->
-            <form data-if="isStep2" id="code-verify-form" class="mt-7 space-y-4" data-bind="onsubmit:verifyCode">
-              <p class="rounded-xl bg-secondary p-3 text-sm font-semibold text-primary" role="status" data-text="sentToText"></p>
-              <p class="text-center text-3xl font-bold" data-text="displayCode"></p>
-
-              <div>
-                <label class="mb-2 block font-semibold" for="phone-code" data-en="Enter the 4-digit code">Digite os 4 números do código</label>
-                <input id="phone-code" class="min-h-14 w-full rounded-2xl border bg-background px-4 text-center font-display text-3xl tracking-widest" type="text" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="0000" data-bind="value:enteredCode oninput:setEnteredCode">
-              </div>
-
-              <p data-if="errorMessage" class="rounded-xl border bg-secondary p-3 text-sm font-semibold text-pitaya" role="alert" data-text="errorMessage"></p>
-
-              <button class="button-main w-full" type="submit" data-bind="disabled:cannotVerify" data-text="verifyLabel"></button>
-              <div class="grid gap-3 sm:grid-cols-2">
-                <button class="button-secondary !min-h-13 text-sm" type="button" data-bind="onclick:resendCode" data-en="Resend code">Reenviar código</button>
-                <button class="button-secondary !min-h-13 text-sm" type="button" data-bind="onclick:backToStep1" data-en="Change phone number">Trocar número</button>
-              </div>
+              <button class="button-main w-full" type="submit" data-bind="disabled:cannotStart" data-en="Get started">Começar</button>
             </form>
 
             <div class="mt-6 rounded-2xl border bg-background p-3 text-xs text-muted-foreground">
               <p class="flex items-start gap-2 font-semibold text-primary"><svg data-icon="shield-check" class="mt-0.5 size-4 shrink-0"></svg><span data-en="Privacy by design (LGPD)">Privacidade desde a origem (LGPD)</span></p>
-              <p class="mt-2" data-en="We never request passwords, emails, CPF, addresses or facial recognition. Your phone number is discarded immediately after confirmation, and age never affects pathways or job ranking.">Nunca pedimos senha, e-mail, CPF, endereço ou reconhecimento facial. Seu número de celular é descartado logo após a confirmação, e a idade nunca define trilha ou ordem de vagas.</p>
+              <p class="mt-2" data-en="We never request passwords, emails, CPF, addresses or facial recognition. Age never affects pathways or job ranking.">Nunca pedimos senha, e-mail, CPF, endereço ou reconhecimento facial. A idade nunca define trilha ou ordem de vagas.</p>
             </div>
           </div>
         </div>

@@ -49,17 +49,15 @@
     getSession: readSession,
 
     /** Persists a local-only session in localStorage (no external server receives personal data). */
-    signInLocal(name, { phoneVerified = false } = {}) {
+    signInLocal(name) {
       const cleanName = String(name || "").trim();
       if (cleanName.length < 2) {
         throw new Error(
           P.t("Informe seu nome com pelo menos 2 letras.", "Please enter your name (at least 2 letters)."),
         );
       }
-      // Phone number is intentionally NOT stored after verification (LGPD data minimization).
       const session = {
         name: cleanName,
-        phoneVerified: Boolean(phoneVerified),
         consentAt: new Date().toISOString(),
       };
       localStorage.setItem(SESSION_KEY, JSON.stringify(session));
