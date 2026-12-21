@@ -11,23 +11,40 @@ Pitaya.page({
       administrative: { pt: "Atuação em Rotinas Administrativas e Escritório", en: "Administrative & Office Operations" },
     };
 
-    const JOB_AREA = {
-      "demo-finance-01": "finance",
-      "demo-service-01": "service",
-      "demo-admin-01": "administrative",
-    };
-
     const completedIds = (Pitaya.demo ? Pitaya.demo.completed : [])
       .map((id) => PitayaData.getBlueprint(id))
       .filter(Boolean)
       .map((bp) => bp.competencyId);
     const selectedSkills = new Set(["EML-03", "XLS-03", "SEC-01", ...completedIds]);
 
+    function availableJobs() {
+      if (typeof PitayaData.matchOpportunities === "function") {
+        return PitayaData.matchOpportunities([], prefs.language) || [];
+      }
+      if (Array.isArray(PitayaData.currentJobs)) {
+        return PitayaData.currentJobs.map((j) => PitayaData.jobForLanguage(j, prefs.language));
+      }
+      return [];
+    }
+
+    function inferAreaFromJob(job) {
+      const text = `${job.title || ""} ${job.description || ""} ${job.pathway || ""}`.toLowerCase();
+      if (/financ|caixa|contab|fatur/.test(text)) return "finance";
+      if (/log[ií]st|estoq|exped/.test(text)) return "logistics";
+      if (/vend|varej|com[eé]rc|loja/.test(text)) return "retail";
+      if (/atend|sac|chat|recep|client/.test(text)) return "service";
+      return "administrative";
+    }
+
+    const initialJobs = availableJobs();
     const paramJobId = Pitaya.param("vaga");
-    let selectedJobId =
-      PitayaData.demoJobs.some((j) => j.id === paramJobId) ? paramJobId : "demo-finance-01";
-    let experienceArea = JOB_AREA[selectedJobId] || "finance";
-    let targetRole = "";
+    let selectedJobId = initialJobs.some((j) => j.id === paramJobId)
+      ? paramJobId
+      : initialJobs[0]
+        ? initialJobs[0].id
+        : "custom";
+    let experienceArea = "finance";
+    let targetRole = t("Auxiliar Financeiro", "Finance Assistant");
     let city = "São Paulo/SP, Brasil";
     let customJobDesc = "";
     let busy = false;
@@ -37,16 +54,15 @@ Pitaya.page({
 
     function activeJob() {
       if (selectedJobId === "custom") return null;
-      const found = PitayaData.demoJobs.find((j) => j.id === selectedJobId);
-      return found ? PitayaData.jobForLanguage(found, prefs.language) : null;
+      return availableJobs().find((j) => j.id === selectedJobId) || null;
     }
 
     function applyJobDefaults() {
       const job = activeJob();
       if (!job) return;
-      experienceArea = JOB_AREA[job.id] || "finance";
-      targetRole = job.title;
-      city = job.location;
+      experienceArea = inferAreaFromJob(job);
+      targetRole = job.title || targetRole;
+      city = job.location || city;
     }
     applyJobDefaults();
 
@@ -179,15 +195,32 @@ Pitaya.page({
             "Start the local server to view real-time AI call and token metrics.",
           );
 
+      const jobsList = availableJobs();
+      const jobOptions = [
+        ...jobsList.map((j) => ({
+          key: j.id,
+          id: j.id,
+          label: `${j.title} — ${j.company} (${j.location})`,
+        })),
+        {
+          key: "custom",
+          id: "custom",
+          label: t("Outra vaga (informar cargo e requisitos)", "Another vacancy (enter role and requirements)"),
+        },
+      ];
       const currentJob = activeJob();
-      const jobReqPreview = currentJob
+      const currentReqs = currentJob
+        ? [...new Set([...(currentJob.requiredSkills || []), ...(currentJob.preferredSkills || [])])]
+        : [];
+      const jobReqPreview = currentJob && currentReqs.length
         ? t(
-            `Requisitos desta vaga usados no ATS: ${[...currentJob.requiredSkills, ...currentJob.preferredSkills].join(" · ")}`,
-            `Vacancy requirements matched for ATS: ${[...currentJob.requiredSkills, ...currentJob.preferredSkills].join(" · ")}`,
+            `Requisitos desta vaga usados no ATS: ${currentReqs.join(" · ")}`,
+            `Vacancy requirements matched for ATS: ${currentReqs.join(" · ")}`,
           )
         : "";
 
       return {
+        jobOptions,
         selectedJobId,
         setSelectedJob: (event) => {
           selectedJobId = event.target.value;
