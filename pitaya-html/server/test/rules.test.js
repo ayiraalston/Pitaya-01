@@ -124,12 +124,15 @@ test("the only demo profile is the fictional Marlene", () => {
 // ---------- Garden ----------
 
 test("garden plants grow only in the related areas", () => {
+  const all = gardenAreas.flatMap((area) => area.competencyIds);
+  assert.equal(new Set(all).size, all.length, "each skill is in exactly one area");
+  assert.equal(all.length, content.competencies.length, "every skill has an area");
   const stages = (...progress) =>
     gardenAreas.map((area) => gardenAreaProgress(area, ...progress).stage);
-  assert.deepEqual(stages([], [], ["XLS-03"]), [3, 3, 1, 1]);
-  assert.deepEqual(stages([{ competencyId: "SEC-01", status: "demonstrated" }], [], []), [1, 1, 3, 1]);
-  assert.deepEqual(stages([], [{ competencyId: "DOC-05" }], []), [4, 1, 1, 1]);
-  assert.deepEqual(stages([{ competencyId: "CLD-04", status: "developing" }], [], []), [1, 1, 2, 1]);
+  assert.deepEqual(stages([], [], ["XLS-03"]), [1, 1, 1, 1, 3, 1, 1, 1]);
+  assert.deepEqual(stages([{ competencyId: "SEC-01", status: "demonstrated" }], [], []), [3, 1, 1, 1, 1, 1, 1, 1]);
+  assert.deepEqual(stages([], [{ competencyId: "DOC-05" }], []), [1, 1, 1, 1, 1, 4, 1, 1]);
+  assert.deepEqual(stages([{ competencyId: "CLD-04", status: "developing" }], [], []), [1, 1, 1, 1, 1, 2, 1, 1]);
 });
 
 // ---------- Lia's reviewed guide ----------
